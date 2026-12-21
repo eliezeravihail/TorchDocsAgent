@@ -129,3 +129,16 @@ def test_kill_switch(monkeypatch):
     assert not freshness.enabled()
     monkeypatch.delenv("TORCHDOCS_FRESHNESS")
     assert freshness.enabled()
+
+
+def test_unchanged_page_with_repeated_sections_is_not_drift(monkeypatch):
+    # regression: colliding keys left one row for two sections, so an untouched
+    # page looked changed on every visit and its answer was generated twice
+    from ingest.chunk_docs import chunk_page
+
+    units = chunk_page({"url": URL}, "# T\n\n## Example\n\none\n\n## Example\n\ntwo")
+    monkeypatch.setattr(freshness, "_live_units", lambda url: units)
+    stored = dict((chunk_key(u), u["content"]) for u in units)  # upsert: last wins
+    conn = FakeConn(list(stored.items()))
+    assert freshness.refresh_pages([URL], conn=conn) == set()
+    assert conn.updates == []

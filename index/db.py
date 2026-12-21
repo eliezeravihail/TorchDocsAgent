@@ -63,7 +63,7 @@ create extension if not exists vector;
 
 create table if not exists chunks (
     id            bigserial primary key,
-    chunk_key     text not null unique,   -- sha256(url#anchor#heading_path)
+    chunk_key     text not null unique,   -- sha256(url#anchor#heading_path[#partN][#occN])
     url           text not null,
     anchor        text not null default '',
     page_title    text not null default '',

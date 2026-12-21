@@ -241,3 +241,45 @@ def test_unsplit_sections_have_part_zero():
 
     units = chunk_page({"url": "https://x/p.html", "title": "T"}, "## A\n\nshort")
     assert [u["part"] for u in units] == [0]
+
+
+TWO_SAMPLES = """# Learning
+
+## Numpy
+
+```
+# Create data
+x = numpy.ones(3)
+```
+
+## Tensors
+
+```
+# Create data
+x = torch.ones(3)
+```
+"""
+
+
+def test_code_comments_are_not_headings():
+    sections = split_by_heading(TWO_SAMPLES)
+    assert [s.title for s in sections] == ["Learning", "Numpy", "Tensors"]
+    assert "# Create data\nx = torch.ones(3)" in sections[2].text
+
+
+def test_real_headings_survive_an_unbalanced_fence():
+    # a sample that itself contains a ``` line shifts the pairing; the Sphinx
+    # headerlink still identifies the heading
+    body = "```\na\n```\nb\n```\n\n## Real[#](#real)\n\ntext\n\n```\nc\n```"
+    assert "Real" in [s.title for s in split_by_heading(body)]
+    # an inline ``` in prose never hides a heading either
+    assert [s.title for s in split_by_heading("use ``` here\n\n## A\n\nx ``` y")] == ["", "A"]
+
+
+def test_repeated_sections_get_distinct_keys():
+    from index.embed import chunk_key
+
+    units = chunk_page(META, "# T\n\n## Example\n\none\n\n## Example\n\ntwo")
+    assert [u["content"] for u in units] == ["one", "two"]
+    assert [u["occurrence"] for u in units] == [0, 1]
+    assert len({chunk_key(u) for u in units}) == 2

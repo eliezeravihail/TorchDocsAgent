@@ -35,7 +35,7 @@ enumerate URLs    fetch + clean + snap    split by heading         embed + upser
 
 1. **discover** (`discover.py`) — for each seed in the tiered `SEEDS` map, fetch `objects.inv` (the Sphinx inventory: every documented symbol → exact page + anchor) and `sitemap.xml` (tutorials/guides no inventory covers). Returns `{library: set(page_url)}`. Only inventory entries ending in `.html`, and only sitemap URLs under the seed base, are kept.
 2. **crawl** (`crawl.py`) — for each discovered URL: `fetch_html` (following the meta-refresh redirect stubs `docs/stable/` serves), strip nav/chrome to the main content container, convert HTML → markdown, hash the body, and write `_corpus/<url-path>.md` with YAML frontmatter. If the `content_hash` matches what's already on disk, the page is skipped — nothing downstream re-runs.
-3. **chunk** (`chunk_docs.py`) — read each snapshot page, split it at every heading into `Section`s (code fences stay attached to their section), cut oversized sections at natural seams, and emit OKF unit dicts / files carrying the pointer metadata + a per-page synopsis.
+3. **chunk** (`chunk_docs.py`) — read each snapshot page, split it at every heading into `Section`s (code fences stay attached to their section, and a `# comment` inside one is not a heading), cut oversized sections at natural seams, and emit OKF unit dicts / files carrying the pointer metadata + a per-page synopsis.
 
 ## Design decisions & rationale
 
