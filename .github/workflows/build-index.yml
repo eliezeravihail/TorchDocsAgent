@@ -25,21 +25,22 @@ on:
         type: string
         default: "BAAI/bge-small-en-v1.5"
       provider:
-        description: "gloss LLM provider for new pages (openai-compat = OpenRouter/hy3
-          with credit; gemini free = 20/day per model). Falls through to the other."
+        description: "gloss LLM provider for new pages (gemini free = 20 calls/day
+          per model, and a weekly run needs only a handful; openai-compat =
+          OpenRouter). Falls through to the other."
         type: choice
-        options: [openai-compat, gemini]
-        default: openai-compat
+        options: [gemini, openai-compat]
+        default: gemini
       llm:
         description: "OpenRouter slugs for glossing/questions (fallback chain).
-          Default is FREE tencent/hy3:free — the scheduled weekly recrawl is
-          incremental (only the FEW new pages are glossed; already-glossed URLs
-          are skipped), so the free tier's throttle costs nothing that matters
-          and the run spends no credit. For a large one-off BACKFILL (thousands
-          of new pages), pass the PAID slug 'tencent/hy3' to remove the rate cap
-          and finish in minutes. The :free llama is the emergency fallback."
+          Used when provider is openai-compat, or as the fallback when gemini
+          fails. Default is OpenRouter's free-models router, which picks from
+          whatever is free right now — a pinned ':free' slug dies when it is
+          retired, as both previous defaults did. For a large one-off BACKFILL
+          (thousands of new pages), choose openai-compat with a PAID slug to
+          avoid the free-tier caps."
         type: string
-        default: "tencent/hy3:free,meta-llama/llama-3.3-70b-instruct:free"
+        default: "openrouter/free"
   schedule:
     - cron: "0 3 * * 5" # weekly recrawl, Fridays 03:00 UTC
 
@@ -82,14 +83,14 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           # schedule events carry no inputs → fall back to the defaults
-          TORCHDOCS_PROVIDER: ${{ inputs.provider || 'openai-compat' }}
+          TORCHDOCS_PROVIDER: ${{ inputs.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GOOGLE_API }}
           OPENAI_COMPAT_BASE_URL: https://openrouter.ai/api/v1
           OPENAI_COMPAT_API_KEY: ${{ secrets.OPENROUTER }}
-          TORCHDOCS_OPENAI_COMPAT_MODEL: ${{ inputs.llm || 'tencent/hy3:free,meta-llama/llama-3.3-70b-instruct:free' }}
-        # free hy3 on the scheduled run: the 429-retry honours the server's own
-        # Retry-After, so throttling self-paces without a proactive sleep — and a
-        # weekly recrawl only glosses the few new pages anyway. --push commits+
+          TORCHDOCS_OPENAI_COMPAT_MODEL: ${{ inputs.llm || 'openrouter/free' }}
+        # no proactive sleep: a weekly recrawl only glosses the few new pages,
+        # i.e. a handful of calls. A failed batch is skipped and picked up by
+        # the next run (resumable). --push commits+
         # pushes after every batch so a cancel/timeout mid-pass keeps everything
         # generated so far (the final commit step is a backstop).
         run: python scripts/generate_glosses.py --limit 0 --batch 30 --sleep 0 --push
@@ -97,17 +98,15 @@ jobs:
         continue-on-error: true # same contract as the gloss step
         env:
           PYTHONUNBUFFERED: "1"
-          TORCHDOCS_PROVIDER: ${{ inputs.provider || 'openai-compat' }}
+          TORCHDOCS_PROVIDER: ${{ inputs.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GOOGLE_API }}
           OPENAI_COMPAT_BASE_URL: https://openrouter.ai/api/v1
           OPENAI_COMPAT_API_KEY: ${{ secrets.OPENROUTER }}
-          TORCHDOCS_OPENAI_COMPAT_MODEL: ${{ inputs.llm || 'tencent/hy3:free,meta-llama/llama-3.3-70b-instruct:free' }}
-        # batch 50: hy3's 262k-token OUTPUT window is nowhere near the limit
-        # (~140 tokens/page × 50 = ~7k), so the real cap is JSON-parse
-        # reliability, not context. 50 halves the call count vs 25 and a bad
-        # batch is just skipped + re-run (resumable). free hy3 → the 429-retry
-        # self-paces on Retry-After, no proactive sleep needed for the few new
-        # pages a weekly run adds. --push commits+pushes after every batch so a
+          TORCHDOCS_OPENAI_COMPAT_MODEL: ${{ inputs.llm || 'openrouter/free' }}
+        # batch 50: a reply is only ~7k tokens (~140 tokens/page × 50), so the
+        # real cap is JSON-parse reliability, not context. 50 halves the call
+        # count vs 25 and a bad batch is just skipped + re-run (resumable).
+        # --push commits+pushes after every batch so a
         # stop mid-way never discards work already done.
         run: python scripts/generate_questions.py --limit 0 --batch 50 --sleep 0 --push
       - name: Commit any new enrichment (also on failure — partial progress is saved)
