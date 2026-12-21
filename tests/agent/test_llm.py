@@ -98,8 +98,6 @@ def test_openai_compat_valid_answer():
 
 
 def test_openai_compat_falls_back_to_next_model_on_429(monkeypatch):
-    import openai
-
     monkeypatch.setenv("TORCHDOCS_OPENAI_COMPAT_MODEL", "model-a,model-b")
 
     calls = {"n": 0}
@@ -107,8 +105,7 @@ def test_openai_compat_falls_back_to_next_model_on_429(monkeypatch):
     def create(**kwargs):
         calls["n"] += 1
         if kwargs["model"] == "model-a":
-            resp = SimpleNamespace(status_code=429, headers={}, request=SimpleNamespace())
-            raise openai.RateLimitError("429", response=resp, body=None)
+            raise _429()
         message = SimpleNamespace(content=Answer(**GOOD_PAYLOAD).model_dump_json())
         return SimpleNamespace(choices=[SimpleNamespace(message=message)])
 
@@ -263,9 +260,13 @@ def test_anthropic_no_tool_call_raises():
 
 
 def _429(headers=None):
+    import httpx
     import openai
 
-    resp = SimpleNamespace(status_code=429, headers=headers or {}, request=SimpleNamespace())
+    # a real response, not a stub: the SDK inspects request headers and redirect
+    # history when it builds the error
+    request = httpx.Request("POST", "https://example.test/v1/chat/completions")
+    resp = httpx.Response(429, headers=headers, request=request)
     return openai.RateLimitError("429", response=resp, body=None)
 
 
