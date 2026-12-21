@@ -36,7 +36,7 @@ The agent runs as a live web app on Hugging Face Spaces — nothing to install:
 
 Type a question in English and press **Ask** (or Enter):
 
-- Answers are served instantly from content stored in the index. The cited pages are then **revalidated against the live docs** in the background — the check is silent, so a clean answer just stands. If a page actually changed, the index **self-heals** and the answer is **regenerated in place** from the fresh content (with a brief "updating…" note), so what you read is never stale.
+- Answers are served instantly from content stored in the index. The cited pages are then **revalidated against the live docs** in the background — the check is silent, so a clean answer just stands. If a page actually changed, the index **self-heals** and the answer is **regenerated in place** from the fresh content (with a brief "updating…" note). The check is best-effort: time-bounded, and at most once an hour per page.
 - Every answer lists the **exact documentation pages** it used as clickable citations, plus a link to the source license.
 - Questions about implementation internals (source code) are **referred out** to GitHub / DeepWiki rather than guessed.
 
@@ -109,9 +109,14 @@ Each choice is a trade-off decided against measurements, not assumed:
 - **Doc-side enrichment to bridge the vocabulary gap.** Terse API signatures
   embed far from the descriptive questions users actually ask, so each page
   carries a synopsis, an LLM *gloss*, and hypothetical questions it answers
-  (Contextual Retrieval / QuOTE-style). This — not a reranker — is the lever
-  that moved recall: an ablation showed a cross-encoder reranker didn't change
-  recall/MRR, so it was **removed** rather than kept for show.
+  (Contextual Retrieval / QuOTE-style). Measured on an early index, synopsis
+  plus gloss gave a modest gain (recall@8 0.43 → 0.46); the hypothetical
+  questions were not measured in isolation.
+- **Removing a component that stopped earning its place.** A cross-encoder
+  reranker helped a lot on that early index (recall@8 0.46 → 0.84), but once the
+  index held the real page content an ablation put it at 0.81 with vs 0.79
+  without, with MRR unchanged at 0.62. That didn't justify a ~90 MB model and
+  0.3–0.5 s per query, so it was **removed**.
 - **Cost-aware routing.** A zero-LLM-call heuristic sends only multi-source
   questions (catalog / compare / recipe / internals) to the expensive agent
   loop and everything else to a single-shot pass — the loop's measured value is
@@ -146,8 +151,8 @@ oversold — the judge set in particular is still small.
 | Latency | **p50 ≈ 6 s**, p95 51 s, max 78 s | End-to-end question→answer, n=10. The tail is free-tier LLM rate-limiting, not the retrieval pipeline. |
 
 Two honest caveats worth keeping in view: the reranker was **removed** because
-an ablation showed it didn't move retrieval (recall/MRR identical with and
-without — [`retrieval_v1_norerank.jsonl`](eval/results/retrieval_v1_norerank.jsonl)),
+an ablation showed it barely moved retrieval (recall@8 0.81 with vs 0.79
+without, MRR 0.62 either way — [`retrieval_v1_norerank.jsonl`](eval/results/retrieval_v1_norerank.jsonl)),
 and the latency tail is dominated by a single slow free-tier LLM call, which a
 timeout+failover or a paid provider would cap.
 
