@@ -41,7 +41,7 @@ section).
 | Column | Purpose |
 |---|---|
 | `id` | `bigserial` surrogate key |
-| `chunk_key` | `sha256(url#anchor#heading_path[#partN])`, **unique** — the identity used for upsert, skip-unchanged, purge, and heal |
+| `chunk_key` | `sha256(url#anchor#heading_path[#partN][#occN])`, **unique** — the identity used for upsert, skip-unchanged, purge, and heal |
 | `url`, `anchor`, `page_title`, `heading_path`, `source_link` | The pointer — enough to render a live citation and a `[source]` referral without a lookup |
 | `library` | `core` / `vision` / `audio` / … — lets retrieval filter or route per question |
 | `kind` | `api` / `tutorial` / `guide` — the per-kind retrieval pools key off this |
@@ -198,7 +198,7 @@ The pass, step by step:
   + content (see `retrieval-gaps-and-improvements.md` for *why* — descriptive questions
   live in a different region of embedding space than terse reference pages). When that
   *shape* changes, the row-skip check would otherwise keep stale vectors, so the recipe
-  string (`v7-<model>-g<gloss_stamp>-q<questions_stamp>`) is stored in `index_meta`; any
+  string (`v8-<model>-g<gloss_stamp>-q<questions_stamp>`) is stored in `index_meta`; any
   change forces a one-time full re-embed. The gloss/question **content stamps** are
   hashes of the committed enrichment files, so editing an enrichment file (or its first
   arrival) forces the re-embed by itself — no manual version bump to forget. Folding the

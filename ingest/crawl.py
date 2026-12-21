@@ -121,6 +121,7 @@ def crawl(
                     time.sleep(delay)
             if save_page(url, library, html, corpus_dir):
                 count += 1
+                print(f"[crawl] changed: {url}")
         changed[library] = count
         print(f"[crawl] {library}: {count} pages changed")
     return changed

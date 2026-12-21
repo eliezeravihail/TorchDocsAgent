@@ -80,14 +80,16 @@ def _questions_stamp() -> str:
 
 # bump the version prefix when indexed_text()'s SHAPE changes → forces a
 # one-time full re-embed (dims same, so the row-skip check would otherwise keep
-# stale vectors). v7: QuOTE-style hypothetical questions join the indexed text
-# (v6 fixed synopsis extraction to read the Sphinx <dl> description line). The
+# stale vectors) — or when chunk BOUNDARIES change, since content_hash is
+# page-level and can't see that. v8: code comments no longer split sections, and
+# repeated sections keep separate rows. v7: QuOTE-style hypothetical questions
+# join the indexed text (v6 fixed synopsis extraction to read the Sphinx <dl> description line). The
 # model tag is folded in so swapping models is itself a recipe change: a
 # same-dims swap (e.g. two 768d models) still forces a re-embed, and index_meta
 # stays honest about which model's vectors are live (a dims change also
 # rebuilds the table outright — see index/db.ensure_schema). The gloss and
 # question stamps do the same for enrichment-content changes.
-EMBED_RECIPE = f"v7-{EMBED_MODEL.split('/')[-1]}-g{_gloss_stamp()}-q{_questions_stamp()}"
+EMBED_RECIPE = f"v8-{EMBED_MODEL.split('/')[-1]}-g{_gloss_stamp()}-q{_questions_stamp()}"
 
 
 def chunk_key(unit: dict) -> str:
@@ -97,6 +99,11 @@ def chunk_key(unit: dict) -> str:
     # size-capped parts embeds ONLY the new part-rows — no full re-embed.
     if unit.get("part", 0):
         raw += f"#part{unit['part']}"
+    # same rule for a repeated section: without this, two sections with the same
+    # anchor and heading overwrite each other in the DB, and the freshness check
+    # then sees the lost one as "changed" on every visit
+    if unit.get("occurrence", 0):
+        raw += f"#occ{unit['occurrence']}"
     return hashlib.sha256(raw.encode()).hexdigest()
 
 

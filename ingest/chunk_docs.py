@@ -29,6 +29,9 @@ HEADERLINK_RE = re.compile(r"\[[^\]]*\]\(#([^)\s\"]+)[^)]*\)")
 # section's URL+anchor, so citations stay exact.
 CHUNK_TARGET_CHARS = 2000
 _FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+# A fenced block as markdownify writes it: both fences alone on their line.
+# Stricter than _FENCE_RE so an inline ``` in prose can't hide real headings.
+_FENCE_BLOCK_RE = re.compile(r"^[ \t]*```[^`\n]*\n.*?^[ \t]*```[ \t]*$", re.DOTALL | re.MULTILINE)
 
 
 @dataclass
@@ -54,9 +57,26 @@ def clean_heading(raw_title: str) -> tuple[str, str]:
     return title, anchor
 
 
+def _heading_matches(markdown: str) -> list[re.Match]:
+    """Real headings only: a `# comment` line inside a code fence is not one.
+
+    Counting comments as headings cut code samples apart, cited anchors that
+    don't exist on the page, and gave repeated comments one shared identity. A
+    Sphinx headerlink proves a heading is real, so those are kept even if a
+    stray ``` inside a sample has thrown off the fence pairing.
+    """
+    fences = [m.span() for m in _FENCE_BLOCK_RE.finditer(markdown)]
+    return [
+        m
+        for m in HEADING_RE.finditer(markdown)
+        if HEADERLINK_RE.search(m.group(2))
+        or not any(start <= m.start() < end for start, end in fences)
+    ]
+
+
 def split_by_heading(markdown: str) -> list[Section]:
     """Split a page into sections at every heading; preamble becomes section 0."""
-    matches = list(HEADING_RE.finditer(markdown))
+    matches = _heading_matches(markdown)
     sections: list[Section] = []
     stack: list[tuple[int, str]] = []  # (level, title) breadcrumbs
 
@@ -206,8 +226,11 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
     Oversized sections are cut into parts (split_oversized); every part keeps
     the section's heading_path (its embedded "synopsis") and URL+anchor (its
     citation), and carries a `part` ordinal that makes its identity unique.
+    Sections that share both anchor and heading path (two "Example" headings
+    under one parent) are told apart by `occurrence`, their order on the page.
     """
     units = []
+    seen: dict[tuple[str, str], int] = {}
     kind = page_kind(meta["url"])
     # api pages only: tutorials/guides already retrieve well, and their first
     # sentence is prose anyway — the synopsis is the terse pages' rescue line
@@ -215,6 +238,9 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
     for section in split_by_heading(body):
         if not section.text:
             continue
+        identity = (section.anchor, " > ".join(section.heading_path))
+        occurrence = seen.get(identity, 0)
+        seen[identity] = occurrence + 1
         for part, content in enumerate(split_oversized(section.text)):
             units.append(
                 {
@@ -227,6 +253,7 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
                     "source_link": section.source_link,
                     "content_hash": meta.get("content_hash", ""),
                     "part": part,
+                    "occurrence": occurrence,
                     "synopsis": synopsis,
                     "content": content,
                 }
