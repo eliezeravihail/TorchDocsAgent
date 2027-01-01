@@ -4,6 +4,8 @@ Working document for execution. Every task is written so it can be picked up and
 For the architectural "how" behind these tasks — content extraction cadence, agent access levels, session lifecycle, LangChain vs LangGraph, and live-link mapping — see [docs/design-content-and-agent-flow.md](docs/design-content-and-agent-flow.md).
 Tasks marked `[CORE]` are mandatory; `[STRETCH]` — only if time remains. Do not start STRETCH work before all CORE tasks of that milestone are green.
 
+> **Current state (differs from the plan below):** `ask_source` returns only DeepWiki / GitHub referral links (no MCP call), the DB does store chunk text (`content` column), and the cross-encoder reranker has been removed.
+
 **Binding decisions (do not reopen during execution):**
 - **Always-latest, no version pinning:** the index tracks what the site serves under `docs.pytorch.org/docs/stable/` (which always points at the latest release) and the current tutorials. A PyTorch release is not a project event — it just shows up as a large hash-diff on the next recrawl and re-embeds automatically. Source referrals point at GitHub `main` (what you see when you open the repo today). `index_version` remains an internal crawl-build id (for cache invalidation and eval comparability), decoupled from PyTorch version numbers. **Non-goal:** answering per the user's installed version — one truth only, what the site and `main` say now.
 - **No code execution.** Answers are docs-grounded explanations with illustrative snippets, statically checked (parse, imports, symbols-exist-in-index) but never run. There is no sandbox, no Docker runner, no run-fix loop.

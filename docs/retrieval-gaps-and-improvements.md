@@ -28,6 +28,8 @@ per-kind pools ו־RRF, guard מבוסס מרחב־אמבדינג, grounding con
 checks, tool loop + LangGraph, ו־eval עם recall/MRR. הפערים כאן הם השכבה
 הבאה, לא תיקון של יסודות שבורים.
 
+> **Current state:** the cross-encoder reranker described below has since been removed.
+
 ## 1. הפער המרכזי — שליפה a-סימטרית על שאלות תיאוריות
 
 ### הראיה (מדוד, לא משוער)
@@ -129,7 +131,7 @@ CrossEntropyLoss — רנק dense ‏2,342 — התהפך ל־1.0: הגלוסה 
 
 **עיקרון על:** ב־RAG ה־retrieval הוא התקרה. אם העמוד הנכון לא ב־top-k,
 שום חוכמה של המחולל לא תשחזר אותו. הלולאה האג׳נטית ממסכת חלק מזה עם ניסוח
-מחדש — נמדד: agentic coverage ‎0.567‎ מול single-shot ‎0.133‎ (דלתא ‎+0.433‎,
+מחדש — נמדד: agentic coverage ‎0.42‎ מול single-shot ‎0.17‎ (דלתא ‎+0.25‎, ‏n=6, שאלות catalog בלבד,
 `eval/results/agentic_v1_first6.jsonl`) — אבל לא יכולה לרנדר עמוד שאף
 שאילתה לא מביאה.
 

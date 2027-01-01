@@ -12,7 +12,7 @@ Turns the live PyTorch documentation *site* into an on-disk knowledge snapshot: 
 
 `ingest/` produces the **source of truth** for retrieval: the on-disk `_corpus/` snapshot (one markdown file per page) and, from it, the OKF chunk units. That is the whole job — **it never touches the database.** Embedding, tsvector computation, and the upsert into Neon all live downstream in `index/embed.py`, which *consumes* what this package writes.
 
-The split is deliberate and load-bearing for the design's pointer-based storage (see `../design-content-and-agent-flow.md` §1.2): the DB stores only vectors, tsvectors, and pointers — **no page text**. At query time content is re-read ("hydrated") from the snapshot. So the snapshot isn't a scratch cache you can delete after indexing; it's a runtime dependency that ships with the deploy (PLAN.md M5). Keeping ingest DB-free means the crawl can run anywhere (a laptop, a CI runner) with no credentials, and the snapshot it emits is a plain, greppable, diff-able directory of markdown — the artifact a human can inspect to see exactly what the agent will ever be able to say.
+The split is deliberate and load-bearing for the design's pointer-based storage (see `../design-content-and-agent-flow.md` §1.2): the DB stores vectors, tsvectors, pointers, and a served copy of each chunk's text (the `content` column). The snapshot remains the crawl-time source of truth. Keeping ingest DB-free means the crawl can run anywhere (a laptop, a CI runner) with no credentials, and the snapshot it emits is a plain, greppable, diff-able directory of markdown — the artifact a human can inspect to see exactly what the agent will ever be able to say.
 
 ## The pipeline
 
@@ -43,7 +43,7 @@ enumerate URLs    fetch + clean + snap    split by heading         embed + upser
 
 **Code blocks are atoms.** `_atoms` walks the fenced-code regex so that the blank lines *inside* a `​```…```​` block never become split points. Half a code block is noise to embed; a fence is indivisible.
 
-**The snapshot is the source of truth.** Covered above under boundary — the DB stores no page text, so the crawl output is not disposable. `save_page` writes human-readable markdown + frontmatter precisely so the snapshot doubles as an auditable knowledge artifact, not an opaque blob.
+**The snapshot is the source of truth.** Covered above under boundary — the DB's `content` column is a copy of the crawl output. `save_page` writes human-readable markdown + frontmatter precisely so the snapshot doubles as an auditable knowledge artifact, not an opaque blob.
 
 **`content_hash` idempotency / incrementality.** `save_page` sha256's the *rendered markdown body* and short-circuits if the on-disk file already carries that hash (`return False`, "unchanged"). This is the chat-langchain record-manager lesson (design doc §Research grounding): a weekly recrawl over thousands of mostly-unchanged pages must be cheap. Because chunk identity is `(url, anchor)` and the hash rides through into every unit's frontmatter, an unchanged page re-chunks and re-embeds to nothing downstream. Hashing the *body* (not the raw HTML) is the right choice — it ignores chrome/timestamp churn that doesn't change meaning.
 
