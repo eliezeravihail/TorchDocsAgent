@@ -45,6 +45,16 @@ def pmap(fn, items):
         return [f.result() for f in [ex.submit(copy_context().run, fn, x) for x in items]]
 
 
+_turn = threading.Lock()
+
+
+def free_model_turn(per_minute: int = 18) -> None:
+    """Free models allow 20 calls a minute: wait for the next slot."""
+    if ":free" in os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"]:
+        with _turn:
+            time.sleep(60 / per_minute)
+
+
 def install() -> None:
     """Count LLM use, record what the answer writer saw, allow swapping the search."""
     import agent.grounded as grounded
@@ -55,6 +65,7 @@ def install() -> None:
     real_answer, real_search = grounded.answer_from_sections, ir.retrieve
 
     def counted(*a, **kw):
+        free_model_turn()
         response, mode = real_llm(*a, **kw)
         SPENT[0] += getattr(getattr(response, "usage", None), "cost", 0) or 0
         if (m := METER.get()) is not None:
@@ -121,7 +132,7 @@ def ask_judge(system: str, prompt: str) -> dict | None:
     return None
 
 
-def judge(r: dict) -> dict:
+def judge(r: dict, ground: bool = True) -> dict:
     from agent.grounded import build_context
 
     q, text = f"QUESTION:\n{r['question']}\n\n", f"ANSWER:\n{r['answer']}"
@@ -137,6 +148,8 @@ def judge(r: dict) -> dict:
             r["marks"] = marks
             r["answered"] = mean({"yes": 1.0, "partly": .5}.get(m, 0.0) for m in marks)
     shown = build_context(r.pop("_sections"))
+    if not ground:
+        return r
     got = ask_judge(GROUND, f"DOCUMENTATION TEXT:\n{shown}\n\n{q}{text}")
     if got and isinstance(got.get("claims"), int | float):
         bad = got.get("unsupported") or []
@@ -184,7 +197,11 @@ def main() -> None:
     p.add_argument("designs", nargs="+")
     p.add_argument("--set", default="steps,gap,absent")
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--model", default=os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"])
+    p.add_argument("--judge", default=JUDGE)
+    p.add_argument("--no-ground", action="store_true", help="skip the grounding check")
     a = p.parse_args()
+    os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = a.model
     install()
     _allow_no_thinking()
     low("warm up")  # build the keyword index once, before the threads start
@@ -202,10 +219,10 @@ def main() -> None:
         with ThreadPoolExecutor(WORKERS) as ex:
             rows = list(ex.map(lambda q, n=name: copy_context().run(run_one, n, q), questions))
         mid = time.time()
-        os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = JUDGE
+        os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = a.judge
         ok = [r for r in rows if "error" not in r]
         with ThreadPoolExecutor(WORKERS) as ex:
-            list(ex.map(judge, ok))
+            list(ex.map(lambda r: judge(r, not a.no_ground), ok))
         os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = answer_models
         results[name] = rows
         (OUT / f"agents_{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))

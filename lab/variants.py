@@ -221,7 +221,12 @@ def thinking(on: bool):
 def _llm_json(prompt: str, system: str, think: bool = True):
     from agent.llm import _raw_completion
 
-    with thinking(think):
+    try:
+        with thinking(think):
+            raw = _raw_completion(prompt, system=system)
+    except Exception:  # noqa: BLE001 - some models refuse to run without reasoning
+        if think:
+            raise
         raw = _raw_completion(prompt, system=system)
     found = re.search(r"[\[{].*[\]}]", raw, re.S)
     try:
