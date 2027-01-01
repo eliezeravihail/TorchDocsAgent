@@ -50,6 +50,7 @@ QUESTIONS_PATH = Path(__file__).parent.parent / "index" / "questions.jsonl"
 QUESTIONS_PER_PAGE = 5
 QUESTION_MAX_CHARS = 160
 
+# The LLM copies the example into the index, so it must never be an eval question.
 SYSTEM = (
     "You write search-bridging questions for PyTorch documentation reference "
     f"pages. For each numbered page (symbol/title + excerpt) write "
@@ -57,8 +58,8 @@ SYSTEM = (
     "user would ask that THIS page answers. Phrase them the way users talk "
     "about the TASK, in everyday ML vocabulary; at most one question may name "
     "the symbol itself — the rest must describe what it does or when you need "
-    "it (e.g. for Linear: 'What's the standard fully-connected layer that "
-    "applies a weight matrix and bias?'). Reply with a JSON array only, one "
+    "it (e.g. for Flatten: 'How do I turn a batch of feature maps into plain "
+    "vectors before the classifier head?'). Reply with a JSON array only, one "
     'item per page, no other text: [{"i": 0, "questions": ["...", ...]}, ...]'
 )
 
