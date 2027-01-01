@@ -308,7 +308,11 @@ def _interleave_pools(
 
 # --- reading the pages that were found --------------------------------------
 
-_LINK = re.compile(r"\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()\n]|\([^()\n]*\))*\)")
+# the link text may hold one pair of brackets: [[source]](url)
+_LINK = re.compile(
+    r"\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\((?:[^()\n]|\([^()\n]*\))*\)"
+)
+_PERMALINK = re.compile(r"\[#\]\(#[^()\n]*\)")
 
 
 def plain_text(markdown: str) -> str:
@@ -319,9 +323,10 @@ def plain_text(markdown: str) -> str:
     """
     parts = re.split(r"(```.*?```)", markdown, flags=re.S)
     for i in range(0, len(parts), 2):
+        parts[i] = _PERMALINK.sub("", parts[i])
         for _ in range(3):  # nested: [[int](url)](url)
             parts[i] = _LINK.sub(r"\1", parts[i])
-        parts[i] = re.sub(r"\[source\]|\[#\]|(?<=\w)#(?=\s|$)", "", parts[i])
+        parts[i] = parts[i].replace("[source]", "")
     return "".join(parts)
 
 
@@ -339,7 +344,8 @@ def read_pages(
     Finding the right page is not enough: the part that answers is often further
     down than the chunk that matched. So the picked chunks come first, then the
     chunks of all picked pages closest to any query, up to `budget` characters in
-    total. Passages repeated on alias pages are taken once. On the development
+    total. Passages repeated on alias pages are taken once, and the headings of
+    what was left out are listed. On the development
     questions the needed facts were in the model's context 0.71 of the time this
     way, against 0.39 for the picked chunks alone (lab/replay.py).
     """
@@ -388,5 +394,13 @@ def read_pages(
                 parts.append(f"## {path.split(' > ')[-1]}")
             parts.append(text)
         if parts:
+            # so the model knows what else the page documents: it can name an option
+            # it was not shown, and does not report a partial list as the whole
+            shown = {path for _, path, _ in taken[url]}
+            rest = sorted((pos, c["heading_path"]) for _, pos, c in chunks.values()
+                          if c["url"] == url and c["heading_path"] not in shown)
+            names = dict.fromkeys(path.split(" > ")[-1] for _, path in rest if path)
+            if names:
+                parts.append(f"Other sections of this page: {'; '.join(names)}"[:800])
             sections.append({**lead[url], "content": "\n\n".join(parts), "passages": True})
     return sections
