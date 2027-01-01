@@ -66,3 +66,23 @@ def test_parse_questions_caps_count_and_length():
 
 def test_parse_questions_non_json_is_empty():
     assert parse_questions("the pages look great", 1) == {}
+
+
+def test_no_eval_question_is_in_the_index_or_the_prompt():
+    """An eval question stored next to its own answer page measures nothing."""
+    import re
+    from pathlib import Path
+
+    from scripts.generate_questions import QUESTIONS_PATH, SYSTEM
+
+    def norm(text):
+        return re.sub(r"\W+", " ", text.lower()).strip()
+
+    evals = {
+        norm(json.loads(line)["question"])
+        for name in ("questions_v0", "questions_v1", "questions_v2", "agentic_v1", "agentic_v2")
+        for line in Path("eval", f"{name}.jsonl").open()
+    }
+    indexed = {norm(q) for line in QUESTIONS_PATH.open() for q in json.loads(line)["questions"]}
+    assert not evals & indexed
+    assert not [q for q in evals if q in norm(SYSTEM)]

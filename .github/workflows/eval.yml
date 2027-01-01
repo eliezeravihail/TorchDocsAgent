@@ -24,9 +24,10 @@ on:
         options: [retrieval+judge, retrieval, agentic, judge, all]
         default: retrieval+judge
       set:
-        description: "retrieval eval set (v1 = 100 questions, v0 = original 13)"
+        description: "retrieval sets, space-separated. v1 = 100 questions the
+          index was tuned against; v2 = 100 held-out ones, never tune on it."
         type: string
-        default: v1
+        default: "v1 v2"
       model:
         description: "embedding model to query with — MUST match the model the
           live index was built with, or the query vector width won't fit."
@@ -52,13 +53,13 @@ on:
         type: string
         default: "deepseek/deepseek-v4.1-flash,tencent/hy4.1-flash,openrouter/free"
       limit:
-        description: "agentic only: first N questions (0 = all 20)"
+        description: "agentic only: first N questions (0 = all)"
         type: string
         default: "0"
       judge_limit:
         description: "judge only: first N questions of the set (0 = all)"
         type: string
-        default: "30"
+        default: "0"
       judge_model:
         description: "judge only: OpenRouter slug of the grading model. Keep it
           a different family from `llm` — a model grades itself leniently."
@@ -89,10 +90,10 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           NEON_URL: ${{ secrets.NEON }}
-          TORCHDOCS_EVAL_SET: ${{ inputs.set }}
+          EVAL_SETS: ${{ inputs.set }}
           TORCHDOCS_EMBED_MODEL: ${{ inputs.model }}
           TORCHDOCS_RETRIEVAL_K: ${{ inputs.k }}
-        run: python -m eval.run_retrieval
+        run: for s in $EVAL_SETS; do TORCHDOCS_EVAL_SET=$s python -m eval.run_retrieval; done
       - name: Rank diagnostic (why do the known misses miss)
         env:
           PYTHONUNBUFFERED: "1"
@@ -140,7 +141,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f eval/results/agentic_v1*.jsonl
+          git add -f eval/results/agentic_*.jsonl
           git diff --cached --quiet || git commit -m "eval: agentic results from Actions run [skip ci]"
           git pull --rebase origin main  # main may have moved during the run
           git push
@@ -171,7 +172,7 @@ jobs:
           OPENAI_COMPAT_BASE_URL: https://openrouter.ai/api/v1
           OPENAI_COMPAT_API_KEY: ${{ secrets.OPENROUTER }}
           TORCHDOCS_OPENAI_COMPAT_MODEL: ${{ inputs.llm }}
-          TORCHDOCS_EVAL_SET: ${{ inputs.set }}
+          TORCHDOCS_EVAL_SET: v2 # v1 is sorted by type, so its first N are all api
           TORCHDOCS_JUDGE_LIMIT: ${{ inputs.judge_limit }}
           TORCHDOCS_JUDGE_MODEL: ${{ inputs.judge_model }}
           TORCHDOCS_RETRIEVAL_K: ${{ inputs.k }}
