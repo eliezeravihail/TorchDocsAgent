@@ -11,8 +11,8 @@ by the hybrid per-kind RRF retrieval (recall@8 0.88 over 100 questions).
 
 So: a zero-LLM-call heuristic sends multi-source shapes to the loop and
 everything else to the grounded single-shot path. The heuristic is allowed to
-be imperfect (held-out accuracy 0.80, n=20, eval/router_v1.jsonl). A misrouted simple
-question still gets a correct (slower) loop answer, and a grounded answer
+be imperfect (held-out accuracy 0.80, n=20, eval/router_v1.jsonl). A misrouted
+simple question still gets a correct (slower) loop answer, and a grounded answer
 that ends up with NO citations escalates to the loop instead of shipping an
 unsourced reply.
 
