@@ -1,0 +1,6 @@
+{"id": "d01", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
+{"id": "d02", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
+{"id": "d03", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
+{"id": "d04", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
+{"id": "d05", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
+{"id": "d06", "set": "steps", "error": "GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled."}
