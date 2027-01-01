@@ -37,7 +37,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from dotenv import load_dotenv
 
-from scripts.generate_glosses import api_pages, compact, git_checkpoint, pending_pages
+from scripts.generate_glosses import (
+    FAILURE_PAUSE,
+    api_pages,
+    compact,
+    git_checkpoint,
+    pending_pages,
+)
 
 QUESTIONS_PATH = Path(__file__).parent.parent / "index" / "questions.jsonl"
 
@@ -128,9 +134,10 @@ def main() -> int:
                 print(f"[questions] batch at {at} failed: {exc}", flush=True)
                 failed_batches += 1
                 if failed_batches >= 5:
-                    print("[questions] 5 failed batches — provider looks down, stopping",
+                    print("[questions] 5 failed batches in a row — provider looks down, stopping",
                           flush=True)
                     break
+                time.sleep(FAILURE_PAUSE)  # outlast a per-minute quota
                 continue
             sets = parse_questions(raw, len(batch))
             if not sets:
@@ -140,6 +147,7 @@ def main() -> int:
             for i, qs in sorted(sets.items()):
                 row = {"url": batch[i]["url"], "questions": qs, "source": batch[i]["source"]}
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            failed_batches = 0  # only a run of failures means the provider is down
             out.flush()  # checkpoint: kill/rate-limit here loses nothing
             written += len(sets)
             print(f"[questions] {at + len(batch)}/{len(todo)} pages seen, "
