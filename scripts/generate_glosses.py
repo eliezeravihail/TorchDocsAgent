@@ -48,9 +48,10 @@ SYSTEM = (
     "in plain English. Reference page: what it is/computes and what a user is "
     "trying to do when they need it. Tutorial or guide: what it teaches, on "
     "which task or model, and say that it is a tutorial or guide. Use "
-    "everyday ML vocabulary and likely paraphrases a user would search with (e.g. 'fully-connected layer' for "
-    "Linear, 'multi-class classification loss on raw logits' for "
-    "CrossEntropyLoss) — do not just restate the symbol name. Reply with a "
+    "everyday ML vocabulary and likely paraphrases a user would search with "
+    "(e.g. 'fully-connected layer' for Linear, 'multi-class classification "
+    "loss on raw logits' for CrossEntropyLoss) — do not just restate the "
+    "symbol name. Reply with a "
     "JSON array only, one item per page, no other text: "
     '[{"i": 0, "gloss": "..."}, ...]'
 )
