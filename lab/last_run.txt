@@ -1,12 +1,0 @@
-
-set v1, 100 questions, k=8
-variant             recall  MRR     better  worse   p      sec    by type
-[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4859.66it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-onepool_bm25_low    0.940   0.707   0       0       1.000  0.06   api=0.96  code=0.95  guide=0.90
-base                0.850   0.646   1       10      0.012  0.06   api=0.86  code=1.00  guide=0.73
-[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['deepseek/deepseek-v4.1-flash', 'tencent/hy4.1-flash']
-llm_multi           0.880   0.633   1       7       0.070  2.04   api=0.94  code=1.00  guide=0.70
-llm_pick            0.970   0.868   3       0       0.250  7.34   api=0.98  code=1.00  guide=0.93
-llm_multi_pick      0.980   0.860   4       0       0.125  7.98   api=0.98  code=1.00  guide=0.97

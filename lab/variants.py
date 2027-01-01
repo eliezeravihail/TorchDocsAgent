@@ -214,6 +214,30 @@ def _queries(question: str, headings: str) -> tuple[str, ...]:
     return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
 
 
+CONCEPT = (
+    "You help search the documentation of a machine-learning library you have never seen. "
+    "The user describes a symptom, a goal or a situation in their own words; the "
+    "documentation describes the underlying concept in technical terms. Work out what they "
+    "are really asking about. You may use general machine-learning and programming "
+    "vocabulary, but do not write names of classes, functions or arguments. Reply with "
+    "ONLY a json list of 3 short English search queries: the underlying concept in the usual "
+    "technical terms, the solution or behaviour the documentation would describe, and one "
+    "sentence as the documentation itself might put it."
+)
+
+
+@lru_cache(4096)
+def _concepts(question: str) -> tuple[str, ...]:
+    got = _llm_json(question, CONCEPT)
+    return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
+
+
+def concept_query(question: str, base, n: int = 20) -> list[dict]:
+    """Search for the concept behind the question, next to its own words."""
+    lists = [base(q)[:n] for q in (question, *_concepts(question))]
+    return dedup(fuse(lists))
+
+
 def multi_query(question: str, base, n: int = 20) -> list[dict]:
     first = base(question)[:n]
     headings = "\n".join(p["heading_path"] or p["page_title"] for p in first[:12])
@@ -276,6 +300,12 @@ SEARCH = {
     "ettin32_mix": _v(lambda q: rerank(q, candidates(q), ETTIN32, prior=1.0)),
     # a cheap LLM call before or after the search
     "llm_multi": _v(lambda q: multi_query(q, low)),
+    "llm_concept": _v(lambda q: concept_query(q, low)),
+    "llm_concept_dense": _v(lambda q: concept_query(q, lambda x: dedup(dense(x, 50)))),
+    "llm_concept_pick": _v(lambda q: llm_pick(q, concept_query(q, low)[:30])),
+    "llm_concept_pick50": _v(lambda q: llm_pick(q, concept_query(q, low, n=30)[:50])),
+    "low_top50": lambda q, k: low(q)[:50],
+    "concept_top50": lambda q, k: concept_query(q, low, n=50)[:50],
     "llm_pick": _v(lambda q: llm_pick(q, candidates(q))),
     "llm_multi_pick": _v(
         lambda q: llm_pick(q, multi_query(q, low)[:30])),

@@ -30,8 +30,7 @@ def main() -> None:
     p.add_argument("--k", type=int, default=8)
     a = p.parse_args()
     OUT.mkdir(exist_ok=True)
-    questions = [q for q in map(json.loads, (ROOT / f"eval/questions_{a.set}.jsonl").open())
-                 if q.get("expected")]
+    questions = load(a.set)
     base = None
     print(f"\nset {a.set}, {len(questions)} questions, k={a.k}")
     print(f"{'variant':<20}{'recall':<8}{'MRR':<8}{'better':<8}{'worse':<8}"
@@ -61,6 +60,18 @@ def main() -> None:
               f"{sign_test(up, down):<7.3f}{median(s for _, s in found):<7.2f}{split}", flush=True)
         (OUT / f"search_{a.set}_{name}.jsonl").write_text(
             "".join(json.dumps(r) + "\n" for r in rows))
+
+
+def load(name: str) -> list[dict]:
+    """v1, or a development set of lab/sets: gap (wording differs from the docs) or
+    steps (the answer is spread over pages; each part counts as one expected group)."""
+    path = Path(__file__).parent / f"sets/{name}_dev.jsonl"
+    rows = [json.loads(x) for x in
+            (path if path.exists() else ROOT / f"eval/questions_{name}.jsonl").open()]
+    for r in rows:
+        if "parts" in r:
+            r["expected"], r["type"] = [p["pages"] for p in r["parts"]], r["kind"]
+    return [r for r in rows if r.get("expected")]
 
 
 def _mean(rows, key, kind=None):
