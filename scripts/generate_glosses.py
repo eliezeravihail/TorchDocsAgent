@@ -57,6 +57,7 @@ SYSTEM = (
 MIN_EXCERPT_CHARS = 40  # shorter than this is a stub, not a page to describe
 EXCERPT_CHARS = 700  # enough for signature + the first description sentence
 GLOSS_MAX_CHARS = 350
+FAILURE_PAUSE = 30.0  # seconds; free tiers meter requests per minute
 
 
 def page_excerpt(body: str) -> str:
@@ -236,8 +237,10 @@ def main() -> int:
                 print(f"[gloss] batch at {at} failed: {exc}", flush=True)
                 failed_batches += 1
                 if failed_batches >= 5:
-                    print("[gloss] 5 failed batches — provider looks down, stopping", flush=True)
+                    print("[gloss] 5 failed batches in a row — provider looks down, stopping",
+                          flush=True)
                     break
+                time.sleep(FAILURE_PAUSE)  # outlast a per-minute quota
                 continue
             glosses = parse_glosses(raw, len(batch))
             if not glosses:
@@ -247,6 +250,7 @@ def main() -> int:
             for i, gloss in sorted(glosses.items()):
                 row = {"url": batch[i]["url"], "gloss": gloss, "source": batch[i]["source"]}
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            failed_batches = 0  # only a run of failures means the provider is down
             out.flush()  # checkpoint: kill/rate-limit here loses nothing
             written += len(glosses)
             print(f"[gloss] {at + len(batch)}/{len(todo)} pages seen, "

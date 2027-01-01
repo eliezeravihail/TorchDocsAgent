@@ -193,7 +193,7 @@ split the difference blindly.
   exact code the app uses: `agent.guard`/`agent.loop` (ask), `index.retrieve`
   (search + calibrate), `index.embed`/`ingest.*` (build), `agent.llm._raw_completion`
   for the batch LLM calls. The batch jobs therefore ride the same provider
-  dispatch and fallback chain (OpenRouter/hy3 → Gemini) the workflows configure
+  dispatch and fallback chain (OpenRouter → Gemini) the workflows configure
   via env — nothing is stubbed, so a CLI green means the production path is green.
 - **`gradio_client`** in `smoke_space.py` to hit the Space through its real
   public API, tolerating the `hf_token`→`token` kwarg rename across versions.

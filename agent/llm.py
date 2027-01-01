@@ -45,16 +45,9 @@ GEMINI_MODEL = os.environ.get("TORCHDOCS_GEMINI_MODEL", "gemini-2.5-flash")
 ANTHROPIC_MODEL = os.environ.get("TORCHDOCS_ANTHROPIC_MODEL", "claude-sonnet-5")
 # any OpenAI-compatible host (OpenRouter, DeepInfra, Nebius, ...) — see .env.example.
 # comma-separated → fallback chain: if one model is rate-limited/gone, try the next.
-# Default is a chain of real OpenRouter free-tier slugs (org/model:free); an
-# invalid slug is the classic "OpenRouter never answers" bug — every call 404s.
-# deepseek-chat-v3-0324:free was retired to paid-only (404 as of 2026-07-08) —
-# a dead slug at the head of the chain costs a wasted call per request.
-# hy3 leads: with OpenRouter credit its free-tier daily cap is far wider than
-# gemini's 20/day, so it carries the deployment; llama-3.3-70b is the fallback.
-DEFAULT_COMPAT_MODELS = (
-    "tencent/hy3:free,"
-    "meta-llama/llama-3.3-70b-instruct:free"
-)
+# OpenRouter's router over whatever is free right now. Pinned ":free" slugs get
+# retired, and then every call 404s before falling through to another provider.
+DEFAULT_COMPAT_MODELS = "openrouter/free"
 OPENAI_COMPAT_MODEL = os.environ.get("TORCHDOCS_OPENAI_COMPAT_MODEL", DEFAULT_COMPAT_MODELS)
 
 

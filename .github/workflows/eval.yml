@@ -39,7 +39,7 @@ on:
         default: "8"
       provider:
         description: "agentic/judge: LLM provider. Default openai-compat = PAID
-          hy3 (account credit) — reliable, no daily cap. gemini free is only
+          llama-3.3-70b (account credit) — reliable, no daily cap. gemini free is only
           20 req/day per model, so it 429s (RESOURCE_EXHAUSTED) partway through
           the judge set; failures still fall through to the other provider."
         type: choice
@@ -47,10 +47,10 @@ on:
         default: openai-compat
       llm:
         description: "agentic/judge: OpenRouter slugs (fallback chain). Primary
-          is PAID tencent/hy3 (spends account credit) — no free-tier queue; the
-          :free llama stays as an emergency fallback only."
+          is a PAID slug (spends account credit) — no free-tier queue;
+          openrouter/free (whatever is free now) is the fallback."
         type: string
-        default: "tencent/hy3,meta-llama/llama-3.3-70b-instruct:free"
+        default: "meta-llama/llama-3.3-70b-instruct,openrouter/free"
       limit:
         description: "agentic only: first N questions (0 = all 20)"
         type: string

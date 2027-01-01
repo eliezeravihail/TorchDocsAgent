@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "LLM provider. openai-compat = OpenRouter (hy3 with credit
+        description: "LLM provider. openai-compat = OpenRouter (llama-3.3-70b with credit
           carries the full corpus); gemini free = 20 req/day per model. A failed
           provider falls through to the other (both keys set)."
         type: choice
@@ -30,11 +30,11 @@ on:
       model:
         description: "OpenRouter slugs (fallback chain) — used when provider
           is openai-compat or as the cross-provider fallback. Primary is PAID
-          tencent/hy3 (spends account credit): the :free tier throttles hard
+          llama-3.3-70b (spends account credit): the :free tier throttles hard
           and made the questions pass crawl for hours; paid removes the cap.
-          The :free llama stays as an emergency fallback only."
+          openrouter/free (whatever is free now) is the fallback."
         type: string
-        default: "tencent/hy3,meta-llama/llama-3.3-70b-instruct:free"
+        default: "meta-llama/llama-3.3-70b-instruct,openrouter/free"
       limit:
         description: "cover at most N pages per pass this run (0 = all remaining)"
         type: string
@@ -72,17 +72,17 @@ jobs:
       - run: pip install -e .
       - name: Write glosses
         # batch 30 → ~121 calls for the whole corpus; the run is resumable, so
-        # each dispatch chips away at what's left. paid hy3 → no proactive sleep.
+        # each dispatch chips away at what's left. paid model → no proactive sleep.
         # --push commits+pushes after every batch (survives a cancel/timeout).
         run: python scripts/generate_glosses.py --limit "${{ inputs.limit }}" --batch 30 --sleep 0 --push
       - name: Write hypothetical questions (QuOTE-style)
         # a question failure must not throw away the glosses written above —
         # the commit step below runs regardless and both passes are resumable
         continue-on-error: true
-        # batch 50 = ~250 short questions/reply. hy3's 262k-token OUTPUT window
-        # is nowhere near that (~7k), so the cap is JSON-parse reliability, not
+        # batch 50 = ~250 short questions/reply. The model's output window
+        # is far beyond that (~7k), so the cap is JSON-parse reliability, not
         # context; 50 halves the calls vs 25 and a bad batch is skipped + re-run.
-        # paid hy3 → sleep 0 (no free-tier queue to pace around).
+        # paid model → sleep 0 (no free-tier queue to pace around).
         # --push commits+pushes after every batch (survives a cancel/timeout).
         run: python scripts/generate_questions.py --limit "${{ inputs.limit }}" --batch 50 --sleep 0 --push
       - name: Commit whatever was written (also on failure — the run is resumable)
