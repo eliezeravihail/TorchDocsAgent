@@ -150,3 +150,27 @@ def test_chunk_key_part_zero_keeps_the_legacy_format():
     assert chunk_key({**unit, "part": 0}) == chunk_key(unit)
     assert chunk_key({**unit, "part": 1}) != chunk_key(unit)
     assert chunk_key({**unit, "part": 1}) != chunk_key({**unit, "part": 2})
+
+
+def test_enrichment_goes_on_the_lead_chunk_only_and_fits_the_vector(monkeypatch):
+    from index import embed
+    from ingest.chunk_docs import chunk_page
+
+    url = "https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html"
+    monkeypatch.setattr(embed, "load_glosses", lambda: {url: "GLOSS " + "g" * 200})
+    monkeypatch.setattr(embed, "load_questions", lambda: {url: ["QUESTION " + "q" * 380]})
+    para = "Applies an affine linear transformation to the incoming data. " * 4
+    body = "crumbs\n\n# Linear\n\n" + "\n\n".join([para] * 20) + "\n\n## Notes\n\n" + para
+    units = chunk_page({"url": url, "title": "Linear"}, body)
+    texts = [embed.indexed_text(u) for u in units]
+    assert ["GLOSS" in t for t in texts] == [u["lead"] for u in units]
+    assert sum(u["lead"] for u in units) == 1
+    assert units[1]["lead"] and units[1]["heading_path"] == ["Linear"]  # not the crumbs
+    assert max(map(len, texts)) <= embed.MAX_EMBED_CHARS
+
+
+def test_iter_corpus_units_skips_utility_pages(tmp_path):
+    for name in ("genindex", "404", "search", "optim"):
+        save_page(f"https://docs.pytorch.org/docs/stable/{name}.html", "core", HTML, tmp_path)
+    urls = {u["url"] for u in iter_corpus_units(tmp_path)}
+    assert urls == {"https://docs.pytorch.org/docs/stable/optim.html"}

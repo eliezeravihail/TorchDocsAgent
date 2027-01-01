@@ -23,6 +23,7 @@ from pathlib import Path
 
 from ingest.chunk_docs import chunk_page
 from ingest.crawl import CORPUS_DIR, load_page
+from ingest.discover import is_utility_page
 
 EMBED_MODEL = os.environ.get("TORCHDOCS_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 # bge convention: queries get an instruction prefix, documents do not
@@ -81,15 +82,17 @@ def _questions_stamp() -> str:
 # bump the version prefix when indexed_text()'s SHAPE changes → forces a
 # one-time full re-embed (dims same, so the row-skip check would otherwise keep
 # stale vectors) — or when chunk BOUNDARIES change, since content_hash is
-# page-level and can't see that. v8: code comments no longer split sections, and
-# repeated sections keep separate rows. v7: QuOTE-style hypothetical questions
+# page-level and can't see that. v9: gloss + questions only on the page's
+# lead chunk, and api chunks sized so the prepended text fits the vector. v8:
+# code comments no longer split sections, and repeated sections keep separate
+# rows. v7: QuOTE-style hypothetical questions
 # join the indexed text (v6 fixed synopsis extraction to read the Sphinx <dl> description line). The
 # model tag is folded in so swapping models is itself a recipe change: a
 # same-dims swap (e.g. two 768d models) still forces a re-embed, and index_meta
 # stays honest about which model's vectors are live (a dims change also
 # rebuilds the table outright — see index/db.ensure_schema). The gloss and
 # question stamps do the same for enrichment-content changes.
-EMBED_RECIPE = f"v8-{EMBED_MODEL.split('/')[-1]}-g{_gloss_stamp()}-q{_questions_stamp()}"
+EMBED_RECIPE = f"v9-{EMBED_MODEL.split('/')[-1]}-g{_gloss_stamp()}-q{_questions_stamp()}"
 
 
 def chunk_key(unit: dict) -> str:
@@ -132,17 +135,22 @@ def indexed_text(unit: dict) -> str:
     step further for pages the gloss couldn't move: they put the QUESTION
     phrasing itself into both channels, so a user's descriptive query matches
     question→question instead of question→signature.
+
+    Gloss and questions go on the page's lead chunk only. They describe the
+    whole page, so repeating them on every chunk made a page's chunks compete
+    for the same question and pushed each chunk's own tail out of the vector.
     """
+    lead = unit.get("lead", True)
     parts = []
     symbol = symbol_from_url(unit["url"])
     if symbol:
         parts.append(symbol)
     if unit.get("synopsis"):
         parts.append(unit["synopsis"])
-    gloss = load_glosses().get(unit["url"], "")
+    gloss = load_glosses().get(unit["url"], "") if lead else ""
     if gloss:
         parts.append(gloss)
-    questions = load_questions().get(unit["url"], [])
+    questions = load_questions().get(unit["url"], []) if lead else []
     if questions:
         parts.append(" ".join(questions))
     heading = " > ".join(unit.get("heading_path", []))
@@ -156,6 +164,8 @@ def iter_corpus_units(corpus_dir: Path = CORPUS_DIR) -> Iterator[dict]:
     """Walk the snapshot and yield every chunk unit of every page."""
     for path in sorted(corpus_dir.rglob("*.md")):
         meta, body = load_page(path)
+        if is_utility_page(meta["url"]):  # a cached snapshot may still hold them
+            continue
         yield from chunk_page(meta, body)
 
 

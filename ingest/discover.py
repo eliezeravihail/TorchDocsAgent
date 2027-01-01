@@ -198,6 +198,15 @@ def _sitemap_pages(base: str, xml_text: str) -> set[str]:
     return pages
 
 
+# Sphinx utility pages: no documentation content, only noise in the index. The
+# core genindex alone was 708 chunks of bare symbol names filed as api pages.
+_UTILITY_PAGES = frozenset({"404.html", "genindex.html", "py-modindex.html", "search.html"})
+
+
+def is_utility_page(url: str) -> bool:
+    return url.rsplit("/", 1)[-1] in _UTILITY_PAGES
+
+
 def discover(seeds: dict[str, str] | None = None) -> dict[str, set[str]]:
     """Return {library: set of page URLs} for the whole corpus.
 
@@ -226,6 +235,7 @@ def discover(seeds: dict[str, str] | None = None) -> dict[str, set[str]]:
             print(f"[discover] {library}: no sitemap ({exc})")
         else:
             found.update(u for u in _sitemap_pages(base, sitemap) if u.startswith(base))
+        found = {u for u in found if not is_utility_page(u)}
         pages[library] = found
         print(f"[discover] {library}: {len(found)} pages")
     return pages

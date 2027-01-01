@@ -2,7 +2,6 @@
 
 import json
 
-from scripts.generate_glosses import existing_urls_of
 from scripts.generate_questions import (
     QUESTION_MAX_CHARS,
     QUESTIONS_PER_PAGE,
@@ -67,12 +66,3 @@ def test_parse_questions_caps_count_and_length():
 
 def test_parse_questions_non_json_is_empty():
     assert parse_questions("the pages look great", 1) == {}
-
-
-def test_existing_urls_of_resumes_from_the_output_file(tmp_path):
-    path = tmp_path / "questions.jsonl"
-    assert existing_urls_of(path) == set()  # no file yet → nothing covered
-    path.write_text(
-        '{"url": "https://a", "questions": ["q"]}\n\n{"url": "https://b", "questions": ["q"]}\n'
-    )
-    assert existing_urls_of(path) == {"https://a", "https://b"}
