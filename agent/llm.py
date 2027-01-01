@@ -48,7 +48,7 @@ ANTHROPIC_MODEL = os.environ.get("TORCHDOCS_ANTHROPIC_MODEL", "claude-sonnet-5")
 # A cheap paid model first, then OpenRouter's router over whatever is free right
 # now. Avoid pinned ":free" slugs: they get retired, and then every call 404s
 # before falling through.
-DEFAULT_COMPAT_MODELS = "tencent/hy4.1-flash,openrouter/free"
+DEFAULT_COMPAT_MODELS = "deepseek/deepseek-v4.1-flash,tencent/hy4.1-flash,openrouter/free"
 OPENAI_COMPAT_MODEL = os.environ.get("TORCHDOCS_OPENAI_COMPAT_MODEL", DEFAULT_COMPAT_MODELS)
 
 

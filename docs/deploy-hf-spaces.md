@@ -23,7 +23,7 @@ needs no `_corpus/` and no crawl** — only the Neon index (pointers) and an LLM
    - `OPENAI_COMPAT_API_KEY` — your OpenRouter key
    - `TORCHDOCS_PROVIDER` = `openai-compat`
    - `TORCHDOCS_OPENAI_COMPAT_MODEL` = a comma-separated model chain, tried in
-     order, e.g. `tencent/hy4.1-flash,openrouter/free`: a cheap paid model,
+     order, e.g. `deepseek/deepseek-v4.1-flash,tencent/hy4.1-flash,openrouter/free`: a cheap paid model,
      then whatever is free now. Avoid pinned `:free` slugs, they get retired.
 
 That's it — the Space boots, downloads bge-small once (~130 MB, then cached),
