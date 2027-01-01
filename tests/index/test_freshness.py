@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 
 from index import freshness
-from index.embed import chunk_key
+from index.embed import chunk_key, row_hash
 
 URL = "https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html"
 PAGE_HASH = "livehash123"
@@ -87,7 +87,7 @@ def test_drifted_chunks_are_healed_completely_and_in_place(monkeypatch):
     # would leave the embedding describing text that no longer exists
     assert len(conn.updates) == 1
     content, page_hash, vector, text, key = conn.updates[0]
-    assert content == "NEW text" and page_hash == PAGE_HASH and key == chunk_key(drifted)
+    assert content == "NEW text" and page_hash == row_hash(drifted) and key == chunk_key(drifted)
     assert vector == str([0.1, 0.2])
     assert "NEW text" in text  # indexed_text is built from the NEW content
     heal_sql = next(s for s in conn.sqls if s.lstrip().lower().startswith("update"))

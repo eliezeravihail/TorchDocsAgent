@@ -86,19 +86,6 @@ def test_indexed_text_prepends_the_pages_gloss_when_present(monkeypatch):
     assert gloss not in indexed_text({**unit, "url": url.replace("SGD", "Adam")})
 
 
-def test_gloss_stamp_changes_the_recipe_with_gloss_content(monkeypatch, tmp_path):
-    # any change to the committed gloss file must force the one-time full
-    # re-embed by itself — a stale recipe would silently keep old vectors
-    from index import embed
-
-    monkeypatch.setattr(embed, "GLOSSES_PATH", tmp_path / "glosses.jsonl")
-    assert embed._gloss_stamp() == "none"
-    embed.GLOSSES_PATH.write_text('{"url": "u", "gloss": "g"}\n')
-    first = embed._gloss_stamp()
-    embed.GLOSSES_PATH.write_text('{"url": "u", "gloss": "different"}\n')
-    assert first not in ("none", embed._gloss_stamp())
-
-
 def test_indexed_text_folds_in_the_pages_hypothetical_questions(monkeypatch):
     # QuOTE-style: the question phrasing itself joins both channels, so a
     # descriptive query matches question→question instead of question→signature
@@ -119,18 +106,6 @@ def test_indexed_text_folds_in_the_pages_hypothetical_questions(monkeypatch):
     assert text.index("torch.nn.Linear") < text.index(questions[0]) < text.index("in_features")
     # a page with no questions is unchanged
     assert questions[0] not in indexed_text({**unit, "url": url.replace("Linear", "GELU")})
-
-
-def test_questions_stamp_changes_the_recipe_with_question_content(monkeypatch, tmp_path):
-    # same contract as the gloss stamp: new/changed questions force the re-embed
-    from index import embed
-
-    monkeypatch.setattr(embed, "QUESTIONS_PATH", tmp_path / "questions.jsonl")
-    assert embed._questions_stamp() == "none"
-    embed.QUESTIONS_PATH.write_text('{"url": "u", "questions": ["q"]}\n')
-    first = embed._questions_stamp()
-    embed.QUESTIONS_PATH.write_text('{"url": "u", "questions": ["other"]}\n')
-    assert first not in ("none", embed._questions_stamp())
 
 
 def test_iter_corpus_units_walks_snapshot(tmp_path):
@@ -188,3 +163,20 @@ def test_a_tutorial_lead_chunk_leaves_room_for_its_enrichment(monkeypatch):
     texts = [embed.indexed_text(u) for u in units]
     assert "GLOSS" in texts[0] and not any("GLOSS" in t for t in texts[1:])
     assert len(texts[0]) <= embed.MAX_EMBED_CHARS
+
+
+def test_row_hash_changes_only_for_the_chunks_an_edit_touches(monkeypatch):
+    from index import embed
+
+    base = {"heading_path": ["A"], "content": "body"}
+    lead = {**base, "url": "u1", "lead": True}
+    rest = {**base, "url": "u1", "lead": False}
+    other = {**base, "url": "u2", "lead": True}
+    glosses = {"u1": "old"}
+    monkeypatch.setattr(embed, "load_glosses", lambda: glosses)
+    monkeypatch.setattr(embed, "load_questions", lambda: {})
+    before = [embed.row_hash(u) for u in (lead, rest, other)]
+    glosses["u1"] = "new"
+    after = [embed.row_hash(u) for u in (lead, rest, other)]
+    assert [a != b for a, b in zip(before, after, strict=True)] == [True, False, False]
+    assert embed.row_hash({**rest, "content": "edited"}) != after[1]
