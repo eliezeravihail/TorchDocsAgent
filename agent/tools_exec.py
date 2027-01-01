@@ -61,6 +61,7 @@ def execute_tool(
                     "anchor": "",
                     "heading_path": page.get("title", ""),
                     "content": page["content"],
+                    "full_page": True,
                 }
             )
             transcript.append(f"read_page({page['url']}) → full page added")
