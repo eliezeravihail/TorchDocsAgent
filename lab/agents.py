@@ -25,6 +25,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from eval.run_retrieval import group_rank
+from lab import variants
 from lab.search import OUT, load
 from lab.stats import sign_test
 from lab.variants import _allow_no_thinking, _concepts, low
@@ -199,10 +200,12 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--model", default=os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"])
     p.add_argument("--judge", default=JUDGE)
+    p.add_argument("--no-reasoning", action="store_true")
     p.add_argument("--no-ground", action="store_true", help="skip the grounding check")
     a = p.parse_args()
     os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = a.model
     install()
+    variants.NO_REASONING = a.no_reasoning
     _allow_no_thinking()
     low("warm up")  # build the keyword index once, before the threads start
     OUT.mkdir(exist_ok=True)

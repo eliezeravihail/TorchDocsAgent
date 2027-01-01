@@ -270,7 +270,40 @@ def concept_write(q, k=10, think=True, wide=False):
     return write(q, widen(sections) if wide else sections, think)
 
 
+# --- the app's own code (feat/understand-pick-read) --------------------------
+
+
+def app(q):
+    from agent.route import answer_routed
+
+    return answer_routed(q)
+
+
+def app_once(q):
+    """Without the second look."""
+    from agent.gather import gather
+    from agent.grounded import answer_from_sections
+
+    return answer_from_sections(q, gather(q))
+
+
+def app_loop(q):
+    """The planner loop as the second look, as in PR 122."""
+    from agent.gather import gather
+    from agent.grounded import answer_from_sections
+    from agent.loop import answer_agentic
+
+    sections = gather(q)
+    answer = answer_from_sections(q, sections, check_coverage=True)
+    if answer.citations and not answer.missing:
+        return answer
+    return answer_agentic(q, sections=sections, missing=answer.missing)
+
+
 DESIGNS = {
+    "app": (None, app),
+    "app_once": (None, app_once),
+    "app_loop": (None, app_loop),
     "r_grounded": (None, r_grounded),
     "r_write": (None, r_write),
     "r_write_nothink": (None, lambda q: r_write(q, think=False)),
