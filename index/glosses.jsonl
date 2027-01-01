@@ -4348,3 +4348,4 @@
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.func._random.normal.html", "gloss": "Generates normally distributed random values from a pseudo-random number generator key.", "source": "3a51200bcb7e"}
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.func._random.normal_.html", "gloss": "Fills an existing tensor in-place with normally distributed random values from a pseudo-random number generator key.", "source": "a3c2c071b7c4"}
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.func._random.randint.html", "gloss": "Generates uniform random integers within a specified range from a pseudo-random number generator key.", "source": "a0713516c72d"}
+{"url": "https://docs.pytorch.org/docs/stable/utils/mobile_optimizer.html", "gloss": "This is the main landing page for ExecuTorch documentation, helping users export PyTorch models and run them efficiently on mobile, edge, and embedded devices.", "source": "3f3fc7d21bc4"}
