@@ -26,7 +26,7 @@ reference when you're about to touch that package.
                                    │
    index/    embed → Neon (pgvector + tsvector)  storage + hybrid retrieval
                                    │  pointers + hydrated sections
-   agent/    guard → grounded → (loop if incomplete) → llm → Answer   the answering brain
+   agent/    guard → gather → answer → (again for what is missing) → Answer   the answering brain
                                    │
    app/      Gradio Space: stream the reasoning, render the answer + citations
                                    │
@@ -47,7 +47,7 @@ sections with clickable citations.
 |---|---|---|
 | **`ingest/`** | The crawl → snapshot → chunk pipeline that turns the live docs site into a heading-chunked corpus. Touches no DB. | [docs/ingest/](ingest/README.md) |
 | **`index/`** | The Neon/pgvector storage + retrieval layer: embeddings, hybrid search, DB-served hydration, and the self-healing freshness pass. | [docs/index/](index/README.md) |
-| **`agent/`** | The answer-generation brain: guard → one grounded search → loop if incomplete → LLM dispatch → validated `Answer`. | [docs/agent/](agent/README.md) |
+| **`agent/`** | The answer-generation brain: guard → gather (name, search, pick, read) → answer → second look if incomplete → LLM dispatch → validated `Answer`. | [docs/agent/](agent/README.md) |
 | **`app/`** | The Gradio web app (the Hugging Face Space): serving, concurrency, and the live grey reasoning trace. | [docs/app/](app/README.md) |
 | **`eval/`** | The measurement layer: static answer checks, retrieval metrics, and LLM-as-judge — wired into CI and the live answer path. | [docs/eval/](eval/README.md) |
 | **`scripts/`** | The command-line + CI surface: build the index, generate synthetic data, evaluate, calibrate, and smoke-test. | [docs/scripts/](scripts/README.md) |

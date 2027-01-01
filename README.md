@@ -85,10 +85,11 @@ answers) → embed locally with `bge-small-en-v1.5` on CPU into Neon Postgres
 ```
 question
   → guard            prompt-injection + off-topic rejection
-  → retrieve         hybrid per-kind (dense + keyword, RRF, interleaved)
+  → name             which concept is this about? (short LLM call → queries)
+  → search           hybrid per-kind (dense + keyword, RRF), for each query
+  → pick + read      which pages help (short LLM call), then their passages
   → answer           context-only, exact citations, statically-checked code
-                       something missing? → the model names it, and the
-                       agent loop searches on from what was already found
+                       something missing? → the same again, for that part
   → stream + verify  shown from the index at once, then revalidated live
 ```
 
@@ -116,14 +117,17 @@ Each choice is a trade-off decided against measurements, not assumed:
   index held the real page content an ablation put it at 0.81 with vs 0.79
   without, with MRR unchanged at 0.62. That didn't justify a ~90 MB model and
   0.3–0.5 s per query, so it was **removed**.
-- **The agent decides if one search was enough.** Every question gets one search.
-  In the same call the model either answers or lists what is missing, and only
-  then does the agent loop continue, from what was already found. An answer with
-  no citations also continues.
-- **An agent loop that stops when it stops learning.** The planner drives the
-  tools within budgets; a step that surfaces no new section or referral counts
-  as no progress, and after two in a row the loop answers — cutting the
-  redundant-search latency a weak free-tier planner would otherwise rack up.
+- **Understand the question before searching.** People describe a symptom, the
+  documentation names a concept. A short LLM call names it (general vocabulary,
+  no API names, so the answer still comes from the documentation), and a second
+  one picks the pages that help.
+- **Read the page, not the chunk that matched.** The right page was usually
+  found while the passage that answers was not in the context. The closest
+  passages of the picked pages now go to the model, without link targets and
+  without the repeats of alias pages.
+- **The agent decides if it found enough.** In the same call the model either
+  answers or lists what is missing, and only that is looked up again. This
+  replaced a regex router and a planner loop.
 - **Stale-while-revalidate self-healing, plus provider/model failover.**
   Answers never block on the network: the index serves instantly and
   revalidates in the background, healing drifted pages in place; if an LLM
