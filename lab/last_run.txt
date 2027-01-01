@@ -1473,3 +1473,1118 @@ app_once        0.867        0.878          -         -      3.5    65.4   0.0  
 
 steps by kind (found / answered):
 app_once        list 0.867/0.878
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4376.19it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.accelerator.is_available, torch.Tensor.to); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.functional_collectives); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet18); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.clip_grad_norm_, scaler.update); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.device_mesh.init_device_mesh); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Sequential, torch.nn.Linear); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.profiler.profile); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.share_memory_); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset, torch.utils.data.DataLoader); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.is_contiguous); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.v2.Compose); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader, torch.Generator); regenerating once
+app_once: 40/40 answered in 451s, judged in 135s, $0.00 so far
+[grounded] dropped 1 citation(s) not in the provided context
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.hooks.RemovableHandle); regenerating once
+[route] looking again, missing: ['built-in Sampler classes DataLoader list', 'SequentialSampler RandomSampler WeightedRandomSampler SubsetRandomSampler']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.device); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributions.LogitRelaxedBernoulli); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.detection.fasterrcnn_resnet50_fpn, torchvision.models.feature_extraction.create_feature_extractor, torchvision.ops.feature_pyramid_network.FeaturePyramidNetwork); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: weights.meta["categories"]); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.func.functional_call); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.save); regenerating once
+[grounded] static checks failed (parses: code block 0: positional argument follows keyword argument (line 5); symbols: symbols listed but not in answer: torch.distributed.tensor.parallel.ColwiseParallel, torch.distributed.tensor.parallel.RowwiseParallel); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.profiler.profile); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader, torch.Generator); regenerating once
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] nvidia/nemotron-3-ultra-550b-a55b:free rate-limited; trying next model
+app: 40/40 answered in 475s, judged in 527s, $0.00 so far
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+app_loop: 0/40 answered in 1082s, judged in 0s, $0.00 so far
+    d01 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d02 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d03 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d04 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d05 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d06 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d07 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d08 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d09 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d10 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d11 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d12 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d13 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d14 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d15 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d16 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d17 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d18 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d19 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d20 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d21 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d22 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d23 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d24 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d25 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d26 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d27 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d28 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d29 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d30 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d31 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d32 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d33 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d34 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d35 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d36 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d37 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d38 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d39 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d40 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. )
+single_old: 0/40 answered in 375s, judged in 0s, $0.00 so far
+    d01 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d02 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d03 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d04 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d05 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d06 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d07 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d08 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d09 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d10 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d11 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d12 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d13 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d14 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d15 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d16 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d17 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d18 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d19 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d20 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d21 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d22 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d23 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d24 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d25 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d26 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d27 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d28 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d29 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d30 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d31 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d32 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d33 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d34 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d35 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d36 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d37 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d38 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d39 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+    d40 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Rate limit exceeded: free-models-per-day-high-balance. 
+
+design          steps found  steps answ.  grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+app_once        0.888        0.891          -         -      3.4    79.2   0.0        +0 -0 p=1.000
+app             0.882        0.842          -         -      3.4    81.7   0.0        +4 -5 p=1.000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/TorchDocsAgent/TorchDocsAgent/lab/agents.py", line 276, in <module>
+    run()
+  File "/home/runner/work/TorchDocsAgent/TorchDocsAgent/lab/agents.py", line 237, in main
+    report(results)
+  File "/home/runner/work/TorchDocsAgent/TorchDocsAgent/lab/agents.py", line 260, in report
+    f"{mean(r['calls'] for r in ok):<7.1f}{median(r['seconds'] for r in ok):<7.1f}"
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/statistics.py", line 432, in mean
+    raise StatisticsError('mean requires at least one data point')
+statistics.StatisticsError: mean requires at least one data point
