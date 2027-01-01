@@ -27,7 +27,7 @@ from statistics import mean, median
 from eval.run_retrieval import group_rank
 from lab.search import OUT, load
 from lab.stats import sign_test
-from lab.variants import low
+from lab.variants import _concepts, low
 
 JUDGE = "openai/gpt-oss-120b"
 METER: ContextVar[dict | None] = ContextVar("meter", default=None)
@@ -194,6 +194,7 @@ def main() -> None:
     results, answer_models = {}, os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"]
 
     for name in a.designs:
+        _concepts.cache_clear()  # every design pays for its own calls
         started = time.time()
         with ThreadPoolExecutor(WORKERS) as ex:
             rows = list(ex.map(lambda q, n=name: copy_context().run(run_one, n, q), questions))

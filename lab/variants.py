@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import cache, lru_cache
 
@@ -204,15 +205,21 @@ def _allow_no_thinking() -> None:
     llm._price_cap = with_reasoning
 
 
+@contextmanager
+def thinking(on: bool):
+    _allow_no_thinking()
+    token = THINK.set(on)
+    try:
+        yield
+    finally:
+        THINK.reset(token)
+
+
 def _llm_json(prompt: str, system: str, think: bool = True):
     from agent.llm import _raw_completion
 
-    _allow_no_thinking()
-    token = THINK.set(think)
-    try:
+    with thinking(think):
         raw = _raw_completion(prompt, system=system)
-    finally:
-        THINK.reset(token)
     found = re.search(r"[\[{].*[\]}]", raw, re.S)
     try:
         return json.loads(found.group(0)) if found else None
@@ -254,8 +261,9 @@ CONCEPT = (
 @lru_cache(4096)
 def _concepts(question: str, think: bool = True) -> tuple[str, ...]:
     got = _llm_json(question, CONCEPT, think)
-    print(f"[concept think={think}] {question[:90]} => {got}", flush=True)
-    return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
+    texts = [x.get("query") if isinstance(x, dict) else x for x in got or []
+             ] if isinstance(got, list) else []
+    return tuple(str(x) for x in texts[:3] if x)
 
 
 def concept_query(question: str, base, n: int = 20, think: bool = True) -> list[dict]:

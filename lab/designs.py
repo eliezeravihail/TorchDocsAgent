@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from lab.agents import pmap
-from lab.variants import _llm_json, low
+from lab.variants import _llm_json, concept_query, llm_pick, low, pin_symbol, thinking
 
 
 def best(query: str, k: int) -> list[dict]:
@@ -56,7 +56,7 @@ WRITE = (
 )
 
 
-def write(q: str, sections: list[dict]):
+def write(q: str, sections: list[dict], think: bool = True):
     """Like answer_from_sections, with the instructions above."""
     import agent.grounded as g
     from lab.agents import METER
@@ -65,7 +65,9 @@ def write(q: str, sections: list[dict]):
         return g.answer_from_sections(q, sections)
     if (m := METER.get()) is not None:
         m["sections"] = list(sections)
-    answer = g.answer_question(f"{g.build_context(sections)}\n\n---\n\nQuestion: {q}", system=WRITE)
+    with thinking(think):
+        answer = g.answer_question(f"{g.build_context(sections)}\n\n---\n\nQuestion: {q}",
+                                   system=WRITE)
     return g.validate_citations(answer, sections)
 
 
@@ -127,8 +129,8 @@ def take_turns(lists: list[list[dict]], n: int) -> list[dict]:
     return out[:n]
 
 
-def plan(q: str) -> list[dict]:
-    got = _llm_json(q, PLAN)
+def plan(q: str, think: bool = True) -> list[dict]:
+    got = _llm_json(q, PLAN, think)
     return [x for x in got if isinstance(x, dict)][:5] if isinstance(got, list) else []
 
 
@@ -139,10 +141,10 @@ def plan_once(q):
 
 
 def rounds(q, max_rounds: int = 3, show: int = 40, size: int = 450, keep: int = 12,
-           wide: bool = False):
+           wide: bool = False, think: bool = True, think_write: bool = True):
     """Plan -> search in parallel -> review (pick what helps, name what is missing) ->
     search only for the missing -> ... -> answer from what was picked."""
-    needs = plan(q)
+    needs = plan(q, think)
     kept: list[dict] = []
     queries, tried = [q, *_queries(needs)], set()
     for _ in range(max_rounds):
@@ -154,7 +156,7 @@ def rounds(q, max_rounds: int = 3, show: int = 40, size: int = 450, keep: int = 
                      kept + take_turns(gather(queries), show)}.values())
         wanted = "\n".join(f"- {n.get('need', '')}" for n in needs) or f"- {q}"
         got = _llm_json(f"Question: {q}\n\nNeeded:\n{wanted}\n\nSections:\n"
-                        f"{_snippets(pool, size)}", REVIEW)
+                        f"{_snippets(pool, size)}", REVIEW, think)
         if not isinstance(got, dict):
             kept = kept or pool[:keep]
             break
@@ -163,7 +165,7 @@ def rounds(q, max_rounds: int = 3, show: int = 40, size: int = 450, keep: int = 
         missing = [m for m in got.get("missing") or [] if isinstance(m, dict)]
         needs += missing
         queries = _queries(missing)
-    return write(q, widen(kept) if wide else kept)
+    return write(q, widen(kept) if wide else kept, think_write)
 
 
 def widen(sections: list[dict], top: int = 6, limit: int = 5000) -> list[dict]:
@@ -190,7 +192,34 @@ def widen(sections: list[dict], top: int = 6, limit: int = 5000) -> list[dict]:
     return out
 
 
+def found_by_concept(q: str, k: int = 10) -> list[dict]:
+    """Winner of 06: name the concept, search, let the model pick. Two short calls."""
+    return llm_pick(q, concept_query(q, low, think=False)[:30], think=False, size=600)[:k]
+
+
+def concept_grounded(q):
+    """Winner of 06 with today's answer prompt."""
+    from agent.grounded import answer_from_sections
+
+    return answer_from_sections(q, pin_symbol(q, found_by_concept(q))[:10])
+
+
+def concept_write(q, k=10, think=True, wide=False):
+    sections = pin_symbol(q, found_by_concept(q, k))[:k]
+    return write(q, widen(sections) if wide else sections, think)
+
+
 DESIGNS = {
+    "c_grounded": (None, concept_grounded),
+    "c_write": (None, concept_write),
+    "c_write_nothink": (None, lambda q: concept_write(q, think=False)),
+    "c_write14": (None, lambda q: concept_write(q, k=14)),
+    "c_write_wide": (None, lambda q: concept_write(q, wide=True)),
+    "f_rounds1": (None, lambda q: rounds(q, max_rounds=1, think=False)),
+    "f_rounds2": (None, lambda q: rounds(q, max_rounds=2, think=False)),
+    "f_rounds3": (None, lambda q: rounds(q, max_rounds=3, think=False)),
+    "f_rounds2_nothink": (None, lambda q: rounds(q, max_rounds=2, think=False,
+                                                 think_write=False)),
     "today": (None, today),
     "single_old": (None, single),
     "single": (best, single),
