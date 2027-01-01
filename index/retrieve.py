@@ -308,7 +308,11 @@ def _interleave_pools(
 
 # --- reading the pages that were found --------------------------------------
 
-_LINK = re.compile(r"\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()\n]|\([^()\n]*\))*\)")
+# the link text may hold one pair of brackets: [[source]](url)
+_LINK = re.compile(
+    r"\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\((?:[^()\n]|\([^()\n]*\))*\)"
+)
+_PERMALINK = re.compile(r"\[#\]\(#[^()\n]*\)")
 
 
 def plain_text(markdown: str) -> str:
@@ -319,9 +323,10 @@ def plain_text(markdown: str) -> str:
     """
     parts = re.split(r"(```.*?```)", markdown, flags=re.S)
     for i in range(0, len(parts), 2):
+        parts[i] = _PERMALINK.sub("", parts[i])
         for _ in range(3):  # nested: [[int](url)](url)
             parts[i] = _LINK.sub(r"\1", parts[i])
-        parts[i] = re.sub(r"\[source\]|\[#\]|(?<=\w)#(?=\s|$)", "", parts[i])
+        parts[i] = parts[i].replace("[source]", "")
     return "".join(parts)
 
 

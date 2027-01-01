@@ -39,7 +39,8 @@ def look_again(question: str, missing: list[str], provider=None, client=None) ->
 def merge(first: list[dict], more: list[dict]) -> list[dict]:
     """First round, then what the second adds; a page may appear in both with other passages."""
     texts = {s["content"] for s in first}
-    return first + [s for s in {s["content"]: s for s in more}.values() if s["content"] not in texts]
+    new = {s["content"]: s for s in more if s["content"] not in texts}
+    return first + list(new.values())
 
 
 def answer_routed(

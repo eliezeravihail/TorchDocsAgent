@@ -235,3 +235,60 @@ def test_retrieve_without_conn_borrows_and_returns_pool_connection(monkeypatch):
 
     assert [r["chunk_key"] for r in results] == ["d1"]
     assert returned["n"] == 1  # connection was returned to the pool exactly once
+
+
+def test_plain_text_drops_link_targets_but_not_code():
+    from index.retrieve import plain_text
+
+    signature = (
+        "f(*x: [Optional](https://docs.python.org/3/typing.html#typing.Optional "
+        '"(in Python v3.15)")[[int](https://d/int.html#int "(in Python v3.15)")]*)'
+        "[[source]](../_modules/f.html)[#](#f \"Link\")"
+    )
+    assert plain_text(signature) == "f(*x: Optional[int]*)"
+    code = "```\nx[0](y)  # [a](b)\n```"
+    assert plain_text(code) == code
+
+
+def _chunk_row(key, url, text, position, dist, heading="H"):
+    from index.retrieve import POINTER_COLUMNS
+
+    values = {"chunk_key": key, "url": url, "heading_path": heading, "content": text, "part": 0}
+    return (*(values.get(c.strip(), "") for c in POINTER_COLUMNS.split(",")), position, dist)
+
+
+def _read(rows, picked, **kw):
+    from index.retrieve import read_pages
+
+    conn = SimpleNamespace(
+        execute=lambda sql, params=None: SimpleNamespace(fetchall=lambda: rows)
+    )
+    return read_pages([{"chunk_key": k, "url": u, "anchor": ""} for k, u in picked], ["q"],
+                      conn=conn, embed_fn=_emb, **kw)
+
+
+def test_read_pages_takes_picked_then_closest_and_keeps_the_page_order():
+    rows = [
+        _chunk_row("a1", "A", "one " * 20, 1, 0.9),
+        _chunk_row("a2", "A", "two " * 20, 2, 0.1),
+        _chunk_row("a3", "A", "three " * 20, 3, 0.5),
+        _chunk_row("a4", "A", "four " * 20, 4, 0.8),
+    ]
+    [section] = _read(rows, [("a3", "A")], budget=205)
+    text = section["content"]
+    assert "two" in text and "three" in text and "one" not in text and "four" not in text
+    assert text.index("two") < text.index("three") and text.count("## H") == 1
+
+
+def test_read_pages_takes_a_passage_repeated_on_an_alias_page_once():
+    rows = [
+        _chunk_row("a1", "A", "same [text](https://a)", 1, 0.1),
+        _chunk_row("b1", "B", "same [text](https://b)", 2, 0.1),
+        _chunk_row("b2", "B", "only here", 3, 0.2),
+    ]
+    a, b = _read(rows, [("a1", "A"), ("b1", "B")])
+    assert a["content"] == "## H\n\nsame text" and b["content"] == "## H\n\nonly here"
+
+
+def test_read_pages_with_nothing_picked():
+    assert _read([], []) == []
