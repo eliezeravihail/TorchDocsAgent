@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextvars import ContextVar
 from functools import cache, lru_cache
 
 from index.retrieve import (
@@ -184,10 +185,34 @@ def low(question: str) -> list[dict]:
 # --- a cheap LLM -------------------------------------------------------------
 
 
-def _llm_json(prompt: str, system: str):
+THINK: ContextVar[bool] = ContextVar("think", default=True)
+
+
+@cache
+def _allow_no_thinking() -> None:
+    """Small helper calls can switch the model's hidden reasoning off: much faster."""
+    import agent.llm as llm
+
+    plain = llm._price_cap
+
+    def with_reasoning(client):
+        extra = plain(client)
+        if THINK.get():
+            return extra
+        return {"extra_body": {**extra.get("extra_body", {}), "reasoning": {"enabled": False}}}
+
+    llm._price_cap = with_reasoning
+
+
+def _llm_json(prompt: str, system: str, think: bool = True):
     from agent.llm import _raw_completion
 
-    raw = _raw_completion(prompt, system=system)
+    _allow_no_thinking()
+    token = THINK.set(think)
+    try:
+        raw = _raw_completion(prompt, system=system)
+    finally:
+        THINK.reset(token)
     found = re.search(r"[\[{].*[\]}]", raw, re.S)
     try:
         return json.loads(found.group(0)) if found else None
@@ -227,14 +252,15 @@ CONCEPT = (
 
 
 @lru_cache(4096)
-def _concepts(question: str) -> tuple[str, ...]:
-    got = _llm_json(question, CONCEPT)
+def _concepts(question: str, think: bool = True) -> tuple[str, ...]:
+    got = _llm_json(question, CONCEPT, think)
+    print(f"[concept think={think}] {question[:90]} => {got}", flush=True)
     return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
 
 
-def concept_query(question: str, base, n: int = 20) -> list[dict]:
+def concept_query(question: str, base, n: int = 20, think: bool = True) -> list[dict]:
     """Search for the concept behind the question, next to its own words."""
-    lists = [base(q)[:n] for q in (question, *_concepts(question))]
+    lists = [base(q)[:n] for q in (question, *_concepts(question, think))]
     return dedup(fuse(lists))
 
 
@@ -253,10 +279,11 @@ PICK = (
 )
 
 
-def llm_pick(question: str, cands: list[dict]) -> list[dict]:
+def llm_pick(question: str, cands: list[dict], think: bool = True,
+             size: int = 300) -> list[dict]:
     menu = "\n".join(f"{i}. {p['page_title']} | {p['heading_path']} | "
-                     f"{' '.join(p['content'][:300].split())}" for i, p in enumerate(cands))
-    got = _llm_json(f"Question: {question}\n\nPages:\n{menu}", PICK) or []
+                     f"{' '.join(p['content'][:size].split())}" for i, p in enumerate(cands))
+    got = _llm_json(f"Question: {question}\n\nPages:\n{menu}", PICK, think) or []
     first = [cands[i] for i in dict.fromkeys(got) if isinstance(i, int) and 0 <= i < len(cands)]
     keys = {p["chunk_key"] for p in first}
     return first + [p for p in cands if p["chunk_key"] not in keys]
@@ -304,6 +331,14 @@ SEARCH = {
     "llm_concept_dense": _v(lambda q: concept_query(q, lambda x: dedup(dense(x, 50)))),
     "llm_concept_pick": _v(lambda q: llm_pick(q, concept_query(q, low)[:30])),
     "llm_concept_pick50": _v(lambda q: llm_pick(q, concept_query(q, low, n=30)[:50])),
+    "llm_fast": _v(lambda q: concept_query(q, low, think=False)),
+    "llm_fast_pick": _v(lambda q: llm_pick(q, concept_query(q, low, think=False)[:30],
+                                           think=False)),
+    "llm_slow_fastpick": _v(lambda q: llm_pick(q, concept_query(q, low)[:30], think=False)),
+    "llm_fast_pick600": _v(lambda q: llm_pick(q, concept_query(q, low, think=False)[:30],
+                                              think=False, size=600)),
+    # the same on today's per-kind search, to see if its guarantee still matters
+    "llm_fast_perkind": _v(lambda q: concept_query(q, lambda x: by_kind(x, bm25), think=False)),
     "low_top50": lambda q, k: low(q)[:50],
     "concept_top50": lambda q, k: concept_query(q, low, n=50)[:50],
     "llm_pick": _v(lambda q: llm_pick(q, candidates(q))),
