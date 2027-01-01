@@ -6448,3 +6448,33 @@
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.lcm.html", "gloss": "Computes the element-wise least common multiple for two integer-typed tensors.", "source": "2632bd4fe34d"}
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.lcm_.html", "gloss": "Computes the element-wise least common multiple for two integer tensors in place, modifying the input tensor.", "source": "8003ecd43e6e"}
 {"url": "https://docs.pytorch.org/docs/stable/generated/torch.ldexp.html", "gloss": "Multiplies a tensor of mantissas by two raised to the power of a tensor of exponents for floating-point manipulation.", "source": "5c873f295eb0"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.ldexp_.html", "gloss": "Computes the in-place version of torch.ldexp to scale tensors by powers of two.", "source": "5bd8384fa1b2"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.le.html", "gloss": "Computes element-wise less-than-or-equal comparison between two tensors or a tensor and a scalar.", "source": "96658879ceab"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.lerp.html", "gloss": "Performs a linear interpolation between two tensors based on a provided weight.", "source": "b60c641b0ece"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.less.html", "gloss": "Computes element-wise less-than comparison between tensors as an alias for torch.lt.", "source": "9b031b1f52bd"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.less_equal.html", "gloss": "Computes element-wise less-than-or-equal comparison as an alias for torch.le.", "source": "de43702ced8c"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.lgamma.html", "gloss": "Computes the natural logarithm of the absolute value of the gamma function for each element.", "source": "43ca39b9b171"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.cholesky.html", "gloss": "Computes the Cholesky decomposition of a symmetric or Hermitian positive-definite matrix.", "source": "6095ac7cfbff"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.cholesky_ex.html", "gloss": "Computes the Cholesky decomposition of a matrix without error checking, returning LAPACK error codes.", "source": "d73e1bd5af04"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.cond.html", "gloss": "Computes the condition number of a matrix to measure the numerical stability of linear systems.", "source": "3ba7f48091da"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.cross.html", "gloss": "Computes the cross product of two 3-dimensional vectors or batches of vectors.", "source": "d63040f8d3cc"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.det.html", "gloss": "Computes the determinant of a square matrix or a batch of square matrices.", "source": "e42c7935d1a2"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.diagonal.html", "gloss": "Extracts the diagonal of a matrix as an alias for torch.diagonal.", "source": "770bfc1cac1d"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.eig.html", "gloss": "Computes the full eigenvalue decomposition of a square diagonalizable matrix.", "source": "068a8161a33c"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.eigh.html", "gloss": "Computes the eigenvalue decomposition of a real symmetric or complex Hermitian matrix.", "source": "435736ef1794"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.eigvals.html", "gloss": "Computes the eigenvalues of a square matrix or batch of matrices.", "source": "85c83a92ae00"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.eigvalsh.html", "gloss": "Computes the eigenvalues of a real symmetric or complex Hermitian matrix.", "source": "fec50e6dad16"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.householder_product.html", "gloss": "Computes the first few columns of a product of Householder reflection matrices.", "source": "cb2c56742902"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.inv.html", "gloss": "Computes the inverse of a square invertible matrix or batch of matrices.", "source": "4a5653f6185d"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.inv_ex.html", "gloss": "Computes the inverse of a square matrix along with error codes for non-invertible inputs.", "source": "67d515060b52"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.ldl_factor.html", "gloss": "Computes a compact LDL factorization of a symmetric or Hermitian matrix.", "source": "f34214e9b9de"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.ldl_factor_ex.html", "gloss": "Computes the LDL factorization of a matrix and returns error codes without throwing exceptions.", "source": "d2108155490b"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.ldl_solve.html", "gloss": "Solves a system of linear equations using a precomputed LDL factorization.", "source": "d9d554e70585"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.lstsq.html", "gloss": "Computes the least-squares solution to a system of linear equations.", "source": "faca4b98f855"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.lu.html", "gloss": "Computes the LU decomposition with partial pivoting for a matrix.", "source": "8c9dd49bf969"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.lu_factor.html", "gloss": "Computes a compact LU factorization with partial pivoting for solving linear systems.", "source": "c8f51fa1fb1b"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.lu_factor_ex.html", "gloss": "Computes a compact LU factorization while optionally returning error codes instead of throwing exceptions.", "source": "c263572d06f9"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.lu_solve.html", "gloss": "Solves a square system of linear equations using a precomputed LU decomposition.", "source": "269811c81bc5"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.matmul.html", "gloss": "Performs matrix multiplication as an alias for torch.matmul.", "source": "627896c94457"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.matrix_exp.html", "gloss": "Computes the matrix exponential of a square matrix or batch of matrices.", "source": "96831eb461c3"}
+{"url": "https://docs.pytorch.org/docs/stable/generated/torch.linalg.matrix_norm.html", "gloss": "Computes various matrix norms such as the Frobenius norm over specified dimensions.", "source": "295f92b25c60"}
