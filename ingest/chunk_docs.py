@@ -28,6 +28,12 @@ HEADERLINK_RE = re.compile(r"\[[^\]]*\]\(#([^)\s\"]+)[^)]*\)")
 # to every part — the serialized-story recap — and all parts share the
 # section's URL+anchor, so citations stay exact.
 CHUNK_TARGET_CHARS = 2000
+# api chunks get text prepended before embedding (index/embed.indexed_text), so
+# their own content must leave room for it under MAX_EMBED_CHARS or the tail is
+# cut from the vector. Every api chunk carries symbol + synopsis + heading; the
+# page's LEAD chunk also carries the gloss and the questions, so it is smaller.
+API_CHUNK_CHARS = 1600
+API_LEAD_CHUNK_CHARS = 1000
 _FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 # A fenced block as markdownify writes it: both fences alone on their line.
 # Stricter than _FENCE_RE so an inline ``` in prose can't hide real headings.
@@ -141,26 +147,33 @@ def _hard_split(atom: str, limit: int) -> list[str]:
     return [p.strip("\n") for p in parts if p.strip()]
 
 
-def split_oversized(text: str, limit: int | None = None) -> list[str]:
+def split_oversized(
+    text: str, limit: int | None = None, first_limit: int | None = None
+) -> list[str]:
     """Cut oversized section text into parts at natural seams.
 
     Greedy paragraph packing: whole paragraphs (and whole code fences) are
     accumulated until the next one would overflow the limit; only an atom
     that alone exceeds the limit is cut inside (at line boundaries).
+    `first_limit` gives the first part a smaller budget than the rest.
     """
     if limit is None:
         limit = CHUNK_TARGET_CHARS
-    if len(text) <= limit:
+    budget = first_limit or limit  # budget of the part being filled
+    if len(text) <= budget:
         return [text]
     pieces: list[str] = []
-    for atom in _atoms(text):
-        pieces.extend(_hard_split(atom, limit) if len(atom) > limit else [atom])
+    for i, atom in enumerate(_atoms(text)):
+        # the opening atom lands in the first part, so it obeys that budget
+        cap = budget if i == 0 else limit
+        pieces.extend(_hard_split(atom, cap) if len(atom) > cap else [atom])
     parts: list[str] = []
     current = ""
     for piece in pieces:
-        if current and len(current) + 2 + len(piece) > limit:
+        if current and len(current) + 2 + len(piece) > budget:
             parts.append(current)
             current = piece
+            budget = limit
         else:
             current = f"{current}\n\n{piece}" if current else piece
     if current:
@@ -226,6 +239,8 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
     Oversized sections are cut into parts (split_oversized); every part keeps
     the section's heading_path (its embedded "synopsis") and URL+anchor (its
     citation), and carries a `part` ordinal that makes its identity unique.
+    The first chunk under a heading is the page's `lead`: it alone carries the
+    LLM enrichment, so one page's chunks don't all match the same question.
     Sections that share both anchor and heading path (two "Example" headings
     under one parent) are told apart by `occurrence`, their order on the page.
     """
@@ -235,13 +250,17 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
     # api pages only: tutorials/guides already retrieve well, and their first
     # sentence is prose anyway — the synopsis is the terse pages' rescue line
     synopsis = page_synopsis(body) if kind == "api" else ""
-    for section in split_by_heading(body):
-        if not section.text:
-            continue
+    sections = [s for s in split_by_heading(body) if s.text]
+    # the preamble (breadcrumbs, badges) is the lead only if there is nothing else
+    lead = next((s for s in sections if s.heading_path), sections[0] if sections else None)
+    limit = min(API_CHUNK_CHARS, CHUNK_TARGET_CHARS) if kind == "api" else CHUNK_TARGET_CHARS
+    for section in sections:
+        is_api_lead = kind == "api" and section is lead
+        first_limit = min(API_LEAD_CHUNK_CHARS, limit) if is_api_lead else None
         identity = (section.anchor, " > ".join(section.heading_path))
         occurrence = seen.get(identity, 0)
         seen[identity] = occurrence + 1
-        for part, content in enumerate(split_oversized(section.text)):
+        for part, content in enumerate(split_oversized(section.text, limit, first_limit)):
             units.append(
                 {
                     "url": meta["url"],
@@ -255,6 +274,7 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
                     "part": part,
                     "occurrence": occurrence,
                     "synopsis": synopsis,
+                    "lead": section is lead and part == 0,
                     "content": content,
                 }
             )

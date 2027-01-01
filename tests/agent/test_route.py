@@ -2,6 +2,7 @@
 
 from agent.route import answer_routed, needs_loop
 from agent.schemas import Answer, Citation
+from eval.run_router import load_questions, router_metrics
 
 # --- the heuristic -----------------------------------------------------------
 
@@ -16,6 +17,7 @@ LOOP_QUESTIONS = [
     "Train a sequence model end to end on my own data",
     "How is conv2d implemented?",
     "What happens under the hood when I call backward()?",
+    "Which is better for sparse gradients, SGD or Adam?",
 ]
 
 GROUNDED_QUESTIONS = [
@@ -24,6 +26,7 @@ GROUNDED_QUESTIONS = [
     "What does torch.gather do?",
     "How do I move a tensor to the GPU?",
     "Why is my loss NaN after a few steps?",
+    "How do I make my model run faster?",
 ]
 
 
@@ -35,6 +38,10 @@ def test_multi_source_shapes_go_to_the_loop():
 def test_usage_questions_stay_single_shot():
     for q in GROUNDED_QUESTIONS:
         assert not needs_loop(q), f"expected grounded for: {q!r}"
+
+
+def test_accuracy_floor_on_the_labelled_set():
+    assert router_metrics(load_questions())["accuracy"] >= 0.9
 
 
 # --- dispatch and escalation -------------------------------------------------

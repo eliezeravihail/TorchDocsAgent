@@ -107,3 +107,15 @@ def test_answer_from_sections_regenerates_on_failed_static_check():
         client=_scripted_anthropic_client([bad, good]),
     )
     assert "torch.optim.SGD" in answer.answer_md
+
+
+def test_full_page_gets_a_larger_context_budget_than_a_section():
+    from agent.grounded import FULL_PAGE_CHAR_LIMIT, SECTION_CHAR_LIMIT, build_context
+
+    content = "x" * (SECTION_CHAR_LIMIT * 2)
+    section = {"url": "u", "content": content}
+    assert content not in build_context([section])
+    assert content in build_context([{**section, "full_page": True}])
+    assert "truncated" in build_context(
+        [{"url": "u", "content": "x" * (FULL_PAGE_CHAR_LIMIT + 1), "full_page": True}]
+    )

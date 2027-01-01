@@ -32,20 +32,24 @@ GROUNDED_SYSTEM = (
 # is made VISIBLE (marker + log) so the model can referral out instead of
 # silently answering from a truncated view.
 SECTION_CHAR_LIMIT = 2500
+# a page the planner explicitly asked to read in full (read_page, max 2 per
+# question) — at the section budget the model would see only its opening
+FULL_PAGE_CHAR_LIMIT = 12000
 SEARCH_URL = "https://docs.pytorch.org/docs/stable/search.html?q="
 
 
 def _section_body(section: dict) -> str:
     content = section.get("content", "")
-    if len(content) <= SECTION_CHAR_LIMIT:
+    limit = FULL_PAGE_CHAR_LIMIT if section.get("full_page") else SECTION_CHAR_LIMIT
+    if len(content) <= limit:
         return content
     print(
         f"[grounded] section {section.get('url', '')} truncated for context "
-        f"({len(content)} → {SECTION_CHAR_LIMIT} chars)",
+        f"({len(content)} → {limit} chars)",
         flush=True,
     )
     marker = "\n… [section truncated — see the source URL for the rest]"
-    return content[:SECTION_CHAR_LIMIT] + marker
+    return content[:limit] + marker
 
 
 def build_context(sections: list[dict]) -> str:

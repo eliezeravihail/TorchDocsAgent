@@ -48,7 +48,7 @@ The repo **is** the Space: the YAML header above configures it, `app.py` is the 
 
 | secret | purpose |
 |---|---|
-| `NEON_URL` | Postgres connection string (holds vectors + pointers) |
+| `NEON_URL` | Postgres connection string (holds vectors, pointers and chunk text) |
 | `TORCHDOCS_PROVIDER` | LLM provider, e.g. `openai-compat` (OpenRouter) |
 | `OPENAI_COMPAT_BASE_URL` | e.g. `https://openrouter.ai/api/v1` |
 | `OPENAI_COMPAT_API_KEY` | your OpenRouter key |
@@ -120,8 +120,10 @@ Each choice is a trade-off decided against measurements, not assumed:
 - **Cost-aware routing.** A zero-LLM-call heuristic sends only multi-source
   questions (catalog / compare / recipe / internals) to the expensive agent
   loop and everything else to a single-shot pass — the loop's measured value is
-  real only there (coverage **0.57 vs 0.13** single-shot). It fails open: a
-  misrouted question still gets a correct, if slower, answer.
+  real only there (coverage **0.42 vs 0.17** single-shot; n=6, catalog questions
+  only). An answer
+  that comes back with no citations escalates to the loop. Held-out routing
+  accuracy is 0.80 (n=20).
 - **An agent loop that stops when it stops learning.** The planner drives the
   tools within budgets; a step that surfaces no new section or referral counts
   as no progress, and after two in a row the loop answers — cutting the

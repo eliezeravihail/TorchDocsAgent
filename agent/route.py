@@ -4,14 +4,14 @@ Why: the agent loop costs ~5-13 LLM calls per question (planner rounds + the
 answer + a possible repair). On the deployment's models that is minutes of
 wall-clock — unacceptable for the common case. But the loop's value is real
 only for MULTI-SOURCE questions (catalog / compare / recipe / internals),
-where it assembles pages one search can't: measured agentic coverage 0.567 vs
-0.133 single-shot. A usage question ("how do I use SGD with momentum?") is
-answered by ONE retrieval pass + ONE generation — backed by the hybrid
-per-kind RRF retrieval (recall@8 ~0.81 on real content).
+where it assembles pages one search can't: measured agentic coverage 0.42 vs
+0.17 single-shot (n=6, catalog questions only). A usage question ("how do I use
+SGD with momentum?") is answered by ONE retrieval pass + ONE generation — backed
+by the hybrid per-kind RRF retrieval (recall@8 0.79 over 100 questions).
 
 So: a zero-LLM-call heuristic sends multi-source shapes to the loop and
 everything else to the grounded single-shot path. The heuristic is allowed to
-be imperfect because it fails open in both directions — a misrouted simple
+be imperfect (held-out accuracy 0.80, n=20, eval/router_v1.jsonl). A misrouted simple
 question still gets a correct (slower) loop answer, and a grounded answer
 that ends up with NO citations escalates to the loop instead of shipping an
 unsourced reply.
@@ -37,21 +37,29 @@ from agent.schemas import Answer
 _LOOP_PATTERNS = (
     # catalog: "what/which optimizers exist / are there / are supported / can I use"
     r"\b(what|which)\b.{0,60}\b(exist|are there|are available|are supported|"
-    r"does .{0,30}(support|offer|provide)|can i (use|choose))\b",
-    r"\blist (all|the|every)\b",
+    r"are offered|ships? with|does .{0,30}(support|offer|provide)|"
+    r"can i (use|choose|pass))\b",
+    r"\b(list|show me) (all|every)\b|\blist the\b",
+    r"\bwhat are (my|the) (choices|options)\b|\boverview of\b.{0,20}\bavailable\b",
     r"\ball (the|of the|available)\b.{0,40}\b(options|kinds|types|ways|functions|"
     r"losses|optimizers|schedulers|layers|transforms)\b",
-    # compare: "difference between X and Y", "X vs Y", "should I use X or Y"
-    r"\b(difference|differences) between\b",
+    # compare: "difference between X and Y", "X vs Y", "which is better, X or Y"
+    r"\b(difference|differences) between\b|\bdiffers? from\b",
     r"\bvs\.?\b|\bversus\b|\bcompared? (to|with)\b|\bpros and cons\b|\btrade-?offs?\b",
+    r"^compare\b",
     r"\bshould i (use|pick|choose)\b.{0,40}\bor\b",
+    r"\bbetter\b.{0,60}\b(or|than)\b|\bprefer\b.{0,40}\bover\b",
     # recipe: assemble a working thing end-to-end from several pages
-    r"\b(build|create|write|design|make|train)\b.{0,50}\b(model|network|cnn|rnn|"
-    r"transformer|classifier|detector|gan|autoencoder|pipeline)\b",
-    r"\bend[- ]to[- ]end\b|\bfrom scratch\b|\bstep[- ]by[- ]step\b",
+    # ("make my model faster" is a performance question, not a recipe)
+    r"\b(build|create|write|design|make(?! (my|the|this)\b)|train)\b.{0,50}\b"
+    r"(model|network|cnn|rnn|transformer|classifier|detector|gan|autoencoder|pipeline)\b",
+    r"\bend[- ]to[- ]end\b|\bfrom scratch\b|\bstep[- ]by[- ]step\b|\bwalk me through\b",
+    r"\b(complete|full|whole)\b.{0,40}\bpipeline\b",
+    r"\bfrom\b.{0,40}\bto\b.{0,20}\b(evaluation|inference|deploy\w*)\b",
     # internals: the ask_source path lives in the loop
-    r"\bhow (is|are)\b.{0,40}\bimplemented\b",
-    r"\bsource code\b|\bunder the hood\b|\binternals\b",
+    r"\bhow (is|are)\b.{0,40}\bimplemented\b|\bhow is it (written|implemented)\b",
+    r"\bsource code\b|\bunder the hood\b|\binternals\b|\binternally\b",
+    r"\bcodebase\b|\bdispatcher\b",
 )
 _LOOP_RE = re.compile("|".join(f"(?:{p})" for p in _LOOP_PATTERNS), re.IGNORECASE)
 

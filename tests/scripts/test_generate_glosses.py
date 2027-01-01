@@ -2,7 +2,16 @@
 
 import json
 
-from scripts.generate_glosses import GLOSS_MAX_CHARS, batch_prompt, parse_glosses
+from ingest.crawl import save_page
+from scripts.generate_glosses import (
+    GLOSS_MAX_CHARS,
+    api_pages,
+    batch_prompt,
+    compact,
+    page_excerpt,
+    parse_glosses,
+    pending_pages,
+)
 
 
 def _page(url, title="T", excerpt="Applies a linear transformation."):
@@ -48,3 +57,45 @@ def test_parse_glosses_truncates_runaway_gloss():
 def test_parse_glosses_garbage_is_empty_not_crash():
     assert parse_glosses("no json here", 3) == {}
     assert parse_glosses("[not valid json]", 3) == {}
+
+
+def test_pending_pages_regenerates_when_the_source_text_changed(tmp_path):
+    path = tmp_path / "glosses.jsonl"
+    pages = [{"url": u, "source": "new"} for u in ("a", "b", "c", "d")]
+    assert pending_pages(pages, path) == pages  # no file yet
+    rows = [
+        {"url": "a", "gloss": "g", "source": "new"},  # up to date
+        {"url": "b", "gloss": "g", "source": "old"},  # page text changed
+        {"url": "c", "gloss": "g"},  # row from before sources were recorded
+    ]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert [p["url"] for p in pending_pages(pages, path)] == ["b", "c", "d"]
+
+
+def test_compact_keeps_the_latest_row_per_url(tmp_path):
+    path = tmp_path / "glosses.jsonl"
+    path.write_text('{"url": "a", "gloss": "old"}\n{"url": "b", "gloss": "x"}\n'
+                    '{"url": "a", "gloss": "new"}\n')
+    compact(path)
+    rows = [json.loads(x) for x in path.read_text().splitlines()]
+    assert {r["url"]: r["gloss"] for r in rows} == {"a": "new", "b": "x"} and len(rows) == 2
+
+
+def test_page_excerpt_ignores_link_targets():
+    a = page_excerpt("Linear [[source]](https://github.com/x/blob/v2.1/l.py#L1) applies")
+    b = page_excerpt("Linear [[source]](https://github.com/x/blob/v2.2/l.py#L9) applies")
+    assert a == b and "github" not in a
+
+
+def test_api_pages_skips_stubs_and_utility_pages(tmp_path):
+    base = "https://docs.pytorch.org/docs/stable/"
+    text = "Applies an affine linear transformation to the incoming data. " * 2
+    for name, body in {
+        "generated/torch.nn.Linear": text,
+        "generated/torch.nn.Stub": "Redirecting…",
+        "genindex": text,
+    }.items():
+        save_page(f"{base}{name}.html", "core", f"<main><p>{body}</p></main>", tmp_path)
+    pages = api_pages(tmp_path)
+    assert [p["url"] for p in pages] == [f"{base}generated/torch.nn.Linear.html"]
+    assert pages[0]["source"]

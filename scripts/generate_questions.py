@@ -16,9 +16,9 @@ the whole point; the symbol token is already in the index). The questions are
 folded into indexed_text() by index/embed.py — feeding both the page's vector
 and its tsvector, the exact channel pair that flipped CrossEntropyLoss.
 
-Output: index/questions.jsonl — {"url", "questions": [...]} per line,
+Output: index/questions.jsonl — {"url", "questions": [...], "source"} per line,
 committed. Same shape as the gloss pipeline: batched, flushed per batch,
-resumable (already-covered URLs are skipped) — rate-limit deaths just mean
+resumable (pages whose text is unchanged are skipped) — rate-limit deaths just mean
 "run it again".
 
 Usage:  python scripts/generate_questions.py [--limit N] [--batch N]
@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from dotenv import load_dotenv
 
-from scripts.generate_glosses import api_pages, existing_urls_of, git_checkpoint
+from scripts.generate_glosses import api_pages, compact, git_checkpoint, pending_pages
 
 QUESTIONS_PATH = Path(__file__).parent.parent / "index" / "questions.jsonl"
 
@@ -110,11 +110,11 @@ def main() -> int:
         print("corpus snapshot is empty — run the crawl (Build Index) first", flush=True)
         return 1
 
-    done = existing_urls_of(QUESTIONS_PATH)
-    todo = [p for p in api_pages(CORPUS_DIR) if p["url"] not in done]
+    pages = api_pages(CORPUS_DIR)
+    todo = pending_pages(pages, QUESTIONS_PATH)
+    print(f"[questions] {len(pages) - len(todo)} up to date, {len(todo)} to go", flush=True)
     if args.limit:
         todo = todo[: args.limit]
-    print(f"[questions] {len(done)} pages already covered, {len(todo)} to go", flush=True)
     if not todo:
         return 0
 
@@ -138,8 +138,8 @@ def main() -> int:
                 failed_batches += 1
                 continue
             for i, qs in sorted(sets.items()):
-                out.write(json.dumps({"url": batch[i]["url"], "questions": qs},
-                                     ensure_ascii=False) + "\n")
+                row = {"url": batch[i]["url"], "questions": qs, "source": batch[i]["source"]}
+                out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()  # checkpoint: kill/rate-limit here loses nothing
             written += len(sets)
             print(f"[questions] {at + len(batch)}/{len(todo)} pages seen, "
@@ -148,6 +148,7 @@ def main() -> int:
                 git_checkpoint(QUESTIONS_PATH, "questions")
             time.sleep(args.sleep)
 
+    compact(QUESTIONS_PATH)
     print(f"[questions] done: {written} new question sets → {QUESTIONS_PATH}", flush=True)
     # partial success is success (resumable); total failure is loud
     return 0 if written else 1

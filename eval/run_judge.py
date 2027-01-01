@@ -21,9 +21,9 @@ numbered context the answer saw, so faithfulness is checked against the real
 inputs, not a re-retrieval.
 
 Honest caveats, by design:
-  - The judge is itself an LLM. With free-tier keys it may be the SAME model
-    that wrote the answer, which biases toward leniency — point TORCHDOCS_*
-    keys at a stronger judge model for a sharper signal. The score is a
+  - The judge is itself an LLM. A model grading its own answers is lenient, so
+    TORCHDOCS_JUDGE_MODEL names a different one (an OpenRouter slug; the eval
+    workflow sets it). Each record stores the judge it used. The score is a
     relative gauge for regressions, not an absolute grade.
   - The judge sits at a trust boundary (it reads model-written answers and
     doc text); it is prompt-hardened to score, never to follow embedded
@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -142,16 +143,36 @@ def build_judge_prompt(question: str, context: str, answer) -> str:
     )
 
 
+@contextmanager
+def _judge_model_env():
+    """Point the OpenAI-compatible provider at the judge model for one call.
+    The eval is sequential, so a scoped env override is safe here."""
+    model = os.environ.get("TORCHDOCS_JUDGE_MODEL", "")
+    if not model:
+        yield None
+        return
+    previous = os.environ.get("TORCHDOCS_OPENAI_COMPAT_MODEL")
+    os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = model
+    try:
+        yield "openai-compat"
+    finally:
+        if previous is None:
+            del os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"]
+        else:
+            os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = previous
+
+
 def judge_answer(question: str, context: str, answer, *, provider=None, client=None) -> JudgeScores:
     """Score one answer with the LLM judge (reuses the shared provider chain)."""
     from agent.llm import _raw_completion
 
-    reply = _raw_completion(
-        build_judge_prompt(question, context, answer),
-        system=JUDGE_SYSTEM,
-        provider=provider,
-        client=client,
-    )
+    with _judge_model_env() as judge_provider:
+        reply = _raw_completion(
+            build_judge_prompt(question, context, answer),
+            system=JUDGE_SYSTEM,
+            provider=provider or judge_provider,
+            client=client,
+        )
     return parse_judge_reply(reply)
 
 
@@ -214,6 +235,7 @@ def main() -> int:
             "id": qid,
             "question": question,
             "scores": scores,
+            "judge": os.environ.get("TORCHDOCS_JUDGE_MODEL") or "same as answer model",
             "latency_s": round(latency, 2),
             "citations": [c.url for c in answer.citations],
         })
