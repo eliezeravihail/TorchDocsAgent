@@ -9,7 +9,7 @@ true dense rank ~3,400 post-gloss). The literature's index-side answer
 turning question→document matching into question→question matching — paid
 once at index time, not per query like HyDE.
 
-What: for every api-kind page in the corpus snapshot, ask an LLM for a few
+What: for every page in the corpus snapshot, ask an LLM for a few
 short questions a user would ask that this page answers — phrased in everyday
 task vocabulary, mostly WITHOUT naming the symbol (the vocabulary bridge is
 the whole point; the symbol token is already in the index). The questions are
@@ -39,8 +39,8 @@ from dotenv import load_dotenv
 
 from scripts.generate_glosses import (
     FAILURE_PAUSE,
-    api_pages,
     compact,
+    doc_pages,
     git_checkpoint,
     pending_pages,
 )
@@ -52,8 +52,8 @@ QUESTION_MAX_CHARS = 160
 
 # The LLM copies the example into the index, so it must never be an eval question.
 SYSTEM = (
-    "You write search-bridging questions for PyTorch documentation reference "
-    f"pages. For each numbered page (symbol/title + excerpt) write "
+    "You write search-bridging questions for PyTorch documentation "
+    f"pages (reference, tutorial or guide). For each numbered page (symbol/title + excerpt) write "
     f"{QUESTIONS_PER_PAGE} distinct short questions (8-20 words) a PyTorch "
     "user would ask that THIS page answers. Phrase them the way users talk "
     "about the TASK, in everyday ML vocabulary; at most one question may name "
@@ -117,7 +117,7 @@ def main() -> int:
         print("corpus snapshot is empty — run the crawl (Build Index) first", flush=True)
         return 1
 
-    pages = api_pages(CORPUS_DIR)
+    pages = doc_pages(CORPUS_DIR)
     todo = pending_pages(pages, QUESTIONS_PATH)
     print(f"[questions] {len(pages) - len(todo)} up to date, {len(todo)} to go", flush=True)
     if args.limit:

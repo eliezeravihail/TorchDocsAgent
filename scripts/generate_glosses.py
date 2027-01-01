@@ -9,7 +9,7 @@ plain-language context line to each chunk before embedding; it cut retrieval
 failures by ~49% on their benchmark, and it improves BOTH channels here since
 indexed_text() also feeds the tsvector.
 
-What: for every api-kind page in the corpus snapshot, ask an LLM for a 1-2
+What: for every page in the corpus snapshot, ask an LLM for a 1-2
 sentence gloss — what it is, what a user is trying to do when they need it,
 in everyday ML vocabulary ("fully-connected layer" for Linear). Batched
 (BATCH pages per call) so the 3.6K-page corpus fits in a few hundred calls;
@@ -43,10 +43,11 @@ from dotenv import load_dotenv
 GLOSSES_PATH = Path(__file__).parent.parent / "index" / "glosses.jsonl"
 
 SYSTEM = (
-    "You write search glosses for PyTorch documentation reference pages. For "
-    "each numbered page (symbol/title + excerpt) write ONE sentence, 15-35 "
-    "words, in plain English: what it is/computes and what a user is trying "
-    "to do when they need it. Use everyday ML vocabulary and likely "
+    "You write search glosses for PyTorch documentation pages. For each "
+    "numbered page (symbol/title + excerpt) write ONE sentence, 15-35 words, "
+    "in plain English. Reference page: what it is/computes and what a user is "
+    "trying to do when they need it. Tutorial or guide: what it teaches, on "
+    "which task or model, and say that it is a tutorial or guide. Use everyday ML vocabulary and likely "
     "paraphrases a user would search with (e.g. 'fully-connected layer' for "
     "Linear, 'multi-class classification loss on raw logits' for "
     "CrossEntropyLoss) — do not just restate the symbol name. Reply with a "
@@ -71,9 +72,8 @@ def source_hash(excerpt: str) -> str:
     return hashlib.sha256(excerpt.encode()).hexdigest()[:12]
 
 
-def api_pages(corpus_dir: Path) -> list[dict]:
-    """Every api page in the snapshot: {url, title, excerpt, source}. Core first."""
-    from ingest.chunk_docs import page_kind
+def doc_pages(corpus_dir: Path) -> list[dict]:
+    """Every page in the snapshot: {url, title, excerpt, source}. Core first."""
     from ingest.crawl import load_page
     from ingest.discover import is_utility_page
 
@@ -81,7 +81,7 @@ def api_pages(corpus_dir: Path) -> list[dict]:
     stubs = 0
     for path in sorted(corpus_dir.rglob("*.md")):
         meta, body = load_page(path)
-        if page_kind(meta["url"]) != "api" or is_utility_page(meta["url"]):
+        if is_utility_page(meta["url"]):
             continue
         excerpt = page_excerpt(body)
         if len(excerpt) < MIN_EXCERPT_CHARS or excerpt.startswith("Redirecting"):
@@ -96,7 +96,7 @@ def api_pages(corpus_dir: Path) -> list[dict]:
             }
         )
     if stubs:
-        print(f"[enrich] skipped {stubs} empty/stub api pages", flush=True)
+        print(f"[enrich] skipped {stubs} empty/stub pages", flush=True)
     # the measured misses are all core-torch pages — gloss those first so a
     # partial (rate-limited) run still covers the pages that matter most
     pages.sort(key=lambda p: (0 if "/docs/stable/" in p["url"] else 1, p["url"]))
@@ -219,7 +219,7 @@ def main() -> int:
         print("corpus snapshot is empty — run the crawl (Build Index) first", flush=True)
         return 1
 
-    pages = api_pages(CORPUS_DIR)
+    pages = doc_pages(CORPUS_DIR)
     todo = pending_pages(pages, GLOSSES_PATH)
     print(f"[gloss] {len(pages) - len(todo)} up to date, {len(todo)} to go", flush=True)
     if args.limit:

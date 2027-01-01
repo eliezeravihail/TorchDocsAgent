@@ -174,3 +174,17 @@ def test_iter_corpus_units_skips_utility_pages(tmp_path):
         save_page(f"https://docs.pytorch.org/docs/stable/{name}.html", "core", HTML, tmp_path)
     urls = {u["url"] for u in iter_corpus_units(tmp_path)}
     assert urls == {"https://docs.pytorch.org/docs/stable/optim.html"}
+
+
+def test_a_tutorial_lead_chunk_leaves_room_for_its_enrichment(monkeypatch):
+    from index import embed
+    from ingest.chunk_docs import chunk_page
+
+    url = "https://docs.pytorch.org/tutorials/beginner/x_tutorial.html"
+    monkeypatch.setattr(embed, "load_glosses", lambda: {url: "GLOSS " + "g" * 200})
+    monkeypatch.setattr(embed, "load_questions", lambda: {url: ["QUESTION " + "q" * 480]})
+    para = "This tutorial trains a small model on a toy dataset, step by step. " * 4
+    units = chunk_page({"url": url, "title": "X"}, "# X\n\n" + "\n\n".join([para] * 20))
+    texts = [embed.indexed_text(u) for u in units]
+    assert "GLOSS" in texts[0] and not any("GLOSS" in t for t in texts[1:])
+    assert len(texts[0]) <= embed.MAX_EMBED_CHARS

@@ -83,7 +83,7 @@ def _questions_stamp() -> str:
 # one-time full re-embed (dims same, so the row-skip check would otherwise keep
 # stale vectors) — or when chunk BOUNDARIES change, since content_hash is
 # page-level and can't see that. v9: gloss + questions only on the page's
-# lead chunk, and api chunks sized so the prepended text fits the vector. v8:
+# lead chunk, and chunks sized so the prepended text fits the vector. v8:
 # code comments no longer split sections, and repeated sections keep separate
 # rows. v7: QuOTE-style hypothetical questions
 # join the indexed text (v6 fixed synopsis extraction to read the Sphinx <dl> description line). The

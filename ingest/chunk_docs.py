@@ -28,12 +28,12 @@ HEADERLINK_RE = re.compile(r"\[[^\]]*\]\(#([^)\s\"]+)[^)]*\)")
 # to every part — the serialized-story recap — and all parts share the
 # section's URL+anchor, so citations stay exact.
 CHUNK_TARGET_CHARS = 2000
-# api chunks get text prepended before embedding (index/embed.indexed_text), so
+# Chunks get text prepended before embedding (index/embed.indexed_text), so
 # their own content must leave room for it under MAX_EMBED_CHARS or the tail is
-# cut from the vector. Every api chunk carries symbol + synopsis + heading; the
-# page's LEAD chunk also carries the gloss and the questions, so it is smaller.
+# cut from the vector. Every api chunk carries symbol + synopsis + heading; a
+# page's LEAD chunk (any kind) also carries the gloss and the questions.
 API_CHUNK_CHARS = 1600
-API_LEAD_CHUNK_CHARS = 1000
+LEAD_CHUNK_CHARS = 1000
 _FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
 # A fenced block as markdownify writes it: both fences alone on their line.
 # Stricter than _FENCE_RE so an inline ``` in prose can't hide real headings.
@@ -255,8 +255,7 @@ def chunk_page(meta: dict, body: str) -> list[dict]:
     lead = next((s for s in sections if s.heading_path), sections[0] if sections else None)
     limit = min(API_CHUNK_CHARS, CHUNK_TARGET_CHARS) if kind == "api" else CHUNK_TARGET_CHARS
     for section in sections:
-        is_api_lead = kind == "api" and section is lead
-        first_limit = min(API_LEAD_CHUNK_CHARS, limit) if is_api_lead else None
+        first_limit = min(LEAD_CHUNK_CHARS, limit) if section is lead else None
         identity = (section.anchor, " > ".join(section.heading_path))
         occurrence = seen.get(identity, 0)
         seen[identity] = occurrence + 1
