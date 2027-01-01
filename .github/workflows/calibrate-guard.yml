@@ -15,14 +15,14 @@ on:
         default: "BAAI/bge-small-en-v1.5"
       provider:
         description: "translate provider for the non-English borderline probes.
-          openai-compat = paid llama-3.3-70b (no daily cap); falls through to the other."
+          openai-compat = paid hy4.1-flash (no daily cap); falls through to the other."
         type: choice
         options: [openai-compat, gemini]
         default: openai-compat
       llm:
         description: "OpenRouter slugs for translation (fallback chain)"
         type: string
-        default: "meta-llama/llama-3.3-70b-instruct,openrouter/free"
+        default: "tencent/hy4.1-flash,openrouter/free"
 
 permissions:
   contents: read

@@ -45,9 +45,10 @@ GEMINI_MODEL = os.environ.get("TORCHDOCS_GEMINI_MODEL", "gemini-2.5-flash")
 ANTHROPIC_MODEL = os.environ.get("TORCHDOCS_ANTHROPIC_MODEL", "claude-sonnet-5")
 # any OpenAI-compatible host (OpenRouter, DeepInfra, Nebius, ...) — see .env.example.
 # comma-separated → fallback chain: if one model is rate-limited/gone, try the next.
-# OpenRouter's router over whatever is free right now. Pinned ":free" slugs get
-# retired, and then every call 404s before falling through to another provider.
-DEFAULT_COMPAT_MODELS = "openrouter/free"
+# A cheap paid model first, then OpenRouter's router over whatever is free right
+# now. Avoid pinned ":free" slugs: they get retired, and then every call 404s
+# before falling through.
+DEFAULT_COMPAT_MODELS = "tencent/hy4.1-flash,openrouter/free"
 OPENAI_COMPAT_MODEL = os.environ.get("TORCHDOCS_OPENAI_COMPAT_MODEL", DEFAULT_COMPAT_MODELS)
 
 
