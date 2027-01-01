@@ -197,6 +197,67 @@ def found_by_concept(q: str, k: int = 10) -> list[dict]:
     return llm_pick(q, concept_query(q, low, think=False)[:30], think=False, size=600)[:k]
 
 
+def read_pages(q: str, picked: list[dict], pages: int = 6, limit: int = 4500) -> list[dict]:
+    """Read the picked pages instead of one chunk of each: the page's list of sections,
+    the picked chunk, and the chunks of the page closest to the question. Finding the right
+    page is not enough when the part that answers is further down."""
+    from index.db import get_pool
+    from lab.variants import POINTER_COLUMNS, _concepts, _rows, _vec
+
+    urls = list(dict.fromkeys(p["url"] for p in picked))[:pages]
+    near: dict[str, float] = {}
+    rows: dict[str, list[dict]] = {u: [] for u in urls}
+    for r in _rows(f"select {POINTER_COLUMNS}, id from chunks where url = any(%(u)s) order by id",
+                   {"u": urls}):
+        rows[r["url"]].append(r)
+    with get_pool().connection() as conn:
+        for text in (q, *_concepts(q, False)):
+            for key, d in conn.execute("select chunk_key, embedding <=> %s::vector from chunks "
+                                       "where url = any(%s)", (_vec(text), urls)).fetchall():
+                near[key] = min(near.get(key, 9), d)
+    first = {p["chunk_key"]: i for i, p in enumerate(picked)}
+    out = []
+    for u in urls:
+        names = list(dict.fromkeys(r["heading_path"].split(" > ")[-1] for r in rows[u]))
+        outline = f"Sections of this page: {'; '.join(names)}"[:1200] if len(names) > 2 else ""
+        size, keep = 0, []
+        for r in sorted(rows[u], key=lambda r: (r["chunk_key"] not in first, near[r["chunk_key"]])):
+            if keep and size + len(r["content"]) > limit:
+                continue
+            keep.append(r)
+            size += len(r["content"])
+        keep.sort(key=lambda r: r["score"])  # the order of the page
+        text = "\n\n".join(f"## {r['heading_path'].split(' > ')[-1]}\n{r['content']}" for r in keep)
+        lead = next((p for p in picked if p["url"] == u), rows[u][0])
+        out.append({**lead, "content": f"{outline}\n\n{text}".strip(), "full_page": True})
+    return out
+
+
+def r_grounded(q):
+    from agent.grounded import answer_from_sections
+
+    return answer_from_sections(q, read_pages(q, pin_symbol(q, found_by_concept(q))[:10]))
+
+
+def r_write(q, pages=6, think=True):
+    return write(q, read_pages(q, pin_symbol(q, found_by_concept(q))[:10], pages), think)
+
+
+def r_check(q, final=None):
+    """Answer, or say what is missing; then one more search for exactly that."""
+    from agent.grounded import answer_from_sections
+
+    sections = read_pages(q, pin_symbol(q, found_by_concept(q))[:10])
+    answer = answer_from_sections(q, sections, check_coverage=True)
+    if answer.citations and not answer.missing:
+        return answer
+    have = {s["url"] for s in sections}
+    lists = pmap(lambda m: read_pages(m, [p for p in found_by_concept(f"{m} (for: {q})", 4)
+                                          if p["url"] not in have], 2), answer.missing[:3] or [q])
+    sections = list({s["url"]: s for s in [*sections, *(s for x in lists for s in x)]}.values())
+    return answer_from_sections(q, sections)
+
+
 def concept_grounded(q):
     """Winner of 06 with today's answer prompt."""
     from agent.grounded import answer_from_sections
@@ -210,6 +271,11 @@ def concept_write(q, k=10, think=True, wide=False):
 
 
 DESIGNS = {
+    "r_grounded": (None, r_grounded),
+    "r_write": (None, r_write),
+    "r_write_nothink": (None, lambda q: r_write(q, think=False)),
+    "r_write8": (None, lambda q: r_write(q, pages=8)),
+    "r_check": (None, r_check),
     "c_grounded": (None, concept_grounded),
     "c_write": (None, concept_write),
     "c_write_nothink": (None, lambda q: concept_write(q, think=False)),
