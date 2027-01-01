@@ -68,6 +68,10 @@ def load(name: str) -> list[dict]:
     path = Path(__file__).parent / f"sets/{name}_dev.jsonl"
     rows = [json.loads(x) for x in
             (path if path.exists() else ROOT / f"eval/questions_{name}.jsonl").open()]
+    if name == "v0":  # the 13 questions the per-kind pools were built for (July)
+        wanted = {r["id"]: r["expected"] for r in
+                  map(json.loads, (ROOT / "eval/retrieval_v0.jsonl").open())}
+        rows = [{**r, "expected": wanted.get(r["id"])} for r in rows]
     for r in rows:
         if "parts" in r:
             r["expected"], r["type"] = [p["pages"] for p in r["parts"]], r["kind"]
