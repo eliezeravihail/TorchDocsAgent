@@ -62,4 +62,4 @@ The page was found but the passage was not in the context: page-level recall had
 | concept + pick, chunks only | deepseek-v4.1-flash | 0.70 | 0.84 | 4.6 |
 | concept + pick + read (one round) | particle-1, free, no reasoning | **0.89** | see below | – |
 
-None of the 25 questions without an answer in the docs got an invented one, in any flow.
+The 25 questions without an answer in the docs: every flow said so for all of them, except the single search, which invented 2 answers in one of its two runs.
