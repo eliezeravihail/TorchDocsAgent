@@ -1,0 +1,1327 @@
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6626.49it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['prime-intellect/intellect-4:free']
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['prime-intellect/intellect-4:free']
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.RandomHorizontalFlip, torchvision.transforms.RandomVerticalFlip); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: Tensor.to); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.broadcast, torch.distributed.scatter, torch.distributed.gather, torch.distributed.all_gather); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 29 column 58 [type=json_invalid, input_value='{\n  "answer_md": "PyTor...org/docs/stable/notes/m', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.signal.windows.nuttall); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 19 column 12 [type=json_invalid, input_value='{\n  "answer_md": "Combi...": "id5",\n      "title', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.stack); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 4 column 33 [type=json_invalid, input_value='{\n  "answer_md": "Pin i....cuda.memory.reset_peak', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[grounded] static checks failed (symbols: symbols listed but not in answer: optimizer.step(), optimizer.zero_grad(), scheduler.step()); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Parameter); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 29 column 69 [type=json_invalid, input_value='{\n  "answer_md": "**Shr...able/notes/amp_examples', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.max_memory_allocated); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 13 column 67 [type=json_invalid, input_value='{\n  "answer_md": "The d...stable/generated/torch.', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.tv_tensors.BoundingBoxFormat); regenerating once
+c_grounded: 29/40 answered in 919s, judged in 114s, $0.00 so far
+    d01 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d11 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d14 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 19 column 12 [type=json_i
+    d15 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d19 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d21 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d22 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d23 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 4 column 33 [type=json_in
+    d26 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d31 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 29 column 69 [type=json_i
+    d33 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 13 column 67 [type=json_i
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 7 column 3 [type=json_invalid, input_value='{\n  "answer_md": "PyTor...stributedSampler",\n   ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.alexnet); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.IterableDataset); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] dropped 1 citation(s) not in the provided context
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 1424 [type=json_invalid, input_value='{\n  "answer_md": "Use a...*Paint over the picture', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.register_hook); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.func.jvp); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.v2.functional.to_dtype); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.get_total_norm_); regenerating once
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 36 column 7 [type=json_invalid, input_value='{\n  "answer_md": "PyTor...x-mark-dirty",\n      "', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.v2.Compose); regenerating once
+r_grounded: 29/40 answered in 946s, judged in 102s, $0.00 so far
+    d03 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d04 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 7 column 3 [type=json_inva
+    d06 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d11 GenerationError: raw completion failed across all providers: LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d21 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 1424 [type=json_
+    d23 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d24 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d25 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d28 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d34 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d36 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 36 column 7 [type=json_in
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 434 [type=json_invalid, input_value='{\n  "answer_md": "The b...th` and shape parameter', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 16 column 38 [type=json_invalid, input_value='{\n  "answer_md": "The o...ttps://docs.pytorch.org', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 3042 [type=json_invalid, input_value='{\n  "answer_md": "## Wh...ecause it does not have', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+r_write: 10/40 answered in 892s, judged in 42s, $0.00 so far
+    d01 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d03 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d04 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d05 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d06 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d07 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d09 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d10 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 434 [type=json_i
+    d11 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d12 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d15 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d16 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d18 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d19 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d20 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d21 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d22 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d23 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d25 GenerationError: raw completion failed across all providers: LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+    d26 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d27 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d28 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d29 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d30 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d31 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d33 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 16 column 38 [type=json_i
+    d34 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d35 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d36 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 3042 [type=json_
+    d39 GenerationError: all providers failed (openai-compat): LLM call failed across 1 model(s): Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.InterpolationMode); regenerating once
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a string at line 2 column 265 [type=json_invalid, input_value='{\n  "answer_md": "You c..._hook(hook(module, args', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free rate-limited; trying next model
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
+[llm] prime-intellect/intellect-4:free error: BadRequestError: Error code: 400 - Reasoning is mandatory for this endpoint and cannot be disabled.
