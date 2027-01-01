@@ -499,11 +499,17 @@ def test_append_default_models_keeps_the_configured_chain_first(monkeypatch):
     assert len(models) == len(set(models))
 
 
-def test_price_cap_is_sent_to_openrouter_only():
+def test_request_options():
     from types import SimpleNamespace
 
-    from agent.llm import MAX_PRICE, _price_cap
+    from agent.llm import MAX_PRICE, MAX_TOKENS, QUICK_MAX_TOKENS, _request_options
 
     openrouter = SimpleNamespace(base_url="https://openrouter.ai/api/v1/")
-    assert _price_cap(openrouter) == {"extra_body": {"provider": {"max_price": MAX_PRICE}}}
-    assert _price_cap(SimpleNamespace(base_url="https://api.deepinfra.com/v1")) == {}
+    other = SimpleNamespace(base_url="https://api.deepinfra.com/v1")
+    cap = {"provider": {"max_price": MAX_PRICE}}
+    assert _request_options(openrouter) == {"max_tokens": MAX_TOKENS, "extra_body": cap}
+    assert _request_options(openrouter, quick=True) == {
+        "max_tokens": QUICK_MAX_TOKENS,
+        "extra_body": {**cap, "reasoning": {"enabled": False}},
+    }
+    assert _request_options(other) == {"max_tokens": MAX_TOKENS}  # OpenRouter's own fields
