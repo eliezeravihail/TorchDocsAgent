@@ -1,0 +1,268 @@
+"""The search variants under test. Each is a function (question, k) -> pointers.
+
+All of them read the same index. They differ in how candidates are found
+(channels), ordered (fusion, reranking) and picked for the k places (selection).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from functools import cache, lru_cache
+
+from index.retrieve import (
+    HNSW_EF_SEARCH,
+    KINDS,
+    POINTER_COLUMNS,
+    extract_symbol,
+    is_exact_api,
+    retrieve,
+)
+
+KEYS = [c.strip() for c in POINTER_COLUMNS.split(",")]
+
+
+@lru_cache(4096)
+def _vec(text: str) -> str:
+    from index.embed import embed_query
+
+    return str(embed_query(text))
+
+
+def _rows(sql: str, params: dict) -> list[dict]:
+    from index.db import get_pool
+
+    with get_pool().connection() as conn:
+        conn.execute(f"set hnsw.ef_search = {HNSW_EF_SEARCH}")
+        return [dict(zip([*KEYS, "score"], r, strict=True))
+                for r in conn.execute(sql, params).fetchall()]
+
+
+def dense(query: str, n: int, kind: str | None = None) -> list[dict]:
+    where = "where kind = %(kind)s" if kind else ""
+    return _rows(f"select {POINTER_COLUMNS}, embedding <=> %(v)s::vector as d from chunks {where} "
+                 "order by d limit %(n)s", {"v": _vec(query), "n": n, "kind": kind})
+
+
+def keyword(query: str, n: int, kind: str | None = None, any_word: bool = True) -> list[dict]:
+    """Full-text search. any_word: rank by the words that match, not require all."""
+    where = "and kind = %(kind)s" if kind else ""
+    ts = "plainto_tsquery('english', %(q)s)"
+    if any_word:
+        ts = f"to_tsquery('simple', replace({ts}::text, '&', '|'))"
+    return _rows(f"select {POINTER_COLUMNS}, ts_rank_cd(tsv, t, 1) as s from chunks, {ts} t "
+                 f"where tsv @@ t {where} order by s desc limit %(n)s",
+                 {"q": query, "n": n, "kind": kind})
+
+
+@cache
+def _bm25():
+    """BM25 over the index's own tsvectors (word rarity counts, unlike ts_rank)."""
+    import math
+    from collections import defaultdict
+
+    from index.db import get_pool
+
+    with get_pool().connection() as conn:
+        rows = conn.execute("select chunk_key, tsv::text from chunks").fetchall()
+    postings, length = defaultdict(list), {}
+    for key, tsv in rows:
+        total = 0
+        for word, places in re.findall(r"'((?:[^']|'')*)':([\dA-D,]+)", tsv):
+            tf = places.count(",") + 1
+            total += tf
+            postings[word].append((key, tf))
+        length[key] = total
+    avg = sum(length.values()) / len(length)
+    idf = {w: math.log(1 + (len(length) - len(p) + .5) / (len(p) + .5))
+           for w, p in postings.items()}
+    return postings, length, avg, idf
+
+
+def bm25(query: str, n: int, kind: str | None = None) -> list[dict]:
+    from collections import defaultdict
+
+    from index.db import get_pool
+
+    postings, length, avg, idf = _bm25()
+    with get_pool().connection() as conn:
+        words = conn.execute("select tsvector_to_array(to_tsvector('english', %s))",
+                             (query,)).fetchone()[0]
+    scores = defaultdict(float)
+    for w in words:
+        for key, tf in postings.get(w, ()):
+            scores[key] += idf[w] * tf * 2.2 / (tf + 1.2 * (.25 + .75 * length[key] / avg))
+    top = sorted(scores, key=scores.get, reverse=True)[:n * (4 if kind else 1)]
+    found = {p["chunk_key"]: p for p in _rows(
+        f"select {POINTER_COLUMNS}, 0 from chunks where chunk_key = any(%(k)s)", {"k": top})}
+    return [found[k] for k in top if not kind or found[k]["kind"] == kind][:n]
+
+
+def fuse(lists: list[list[dict]], weights: list[float] | None = None, c: int = 60) -> list[dict]:
+    """Weighted reciprocal rank fusion."""
+    score, item = {}, {}
+    for ranking, w in zip(lists, weights or [1.0] * len(lists), strict=True):
+        for rank, p in enumerate(ranking, 1):
+            key = p["chunk_key"]
+            item[key] = p
+            score[key] = score.get(key, 0) + w / (c + rank)
+    return [item[key] for key in sorted(score, key=score.get, reverse=True)]
+
+
+def dedup(ranked: list[dict], per_page: int = 1) -> list[dict]:
+    """At most per_page chunks of a page; the rest go to the end of the list."""
+    count, keep, rest = {}, [], []
+    for p in ranked:
+        count[p["url"]] = count.get(p["url"], 0) + 1
+        (keep if count[p["url"]] <= per_page else rest).append(p)
+    return keep + rest
+
+
+def pin_symbol(question: str, ranked: list[dict]) -> list[dict]:
+    """An exact symbol in the question puts its reference page first (as today)."""
+    if not (symbol := extract_symbol(question)):
+        return ranked
+    found = [p for p in retrieve(question, k=20) if is_exact_api(p, symbol)][:1]
+    keys = {p["chunk_key"] for p in found}
+    return found + [p for p in ranked if p["chunk_key"] not in keys]
+
+
+def interleave(pools: list[list[dict]]) -> list[dict]:
+    out, seen = [], set()
+    for i in range(max(map(len, pools), default=0)):
+        for pool in pools:
+            if i < len(pool) and pool[i]["chunk_key"] not in seen:
+                seen.add(pool[i]["chunk_key"])
+                out.append(pool[i])
+    return out
+
+
+def by_kind(question: str, words, n: int = 20, per_page: int = 1) -> list[dict]:
+    """Today's design (a pool per kind, in turns) with another keyword channel."""
+    pools = []
+    for kind in KINDS:
+        d = dense(question, n, kind)
+        pools.append((d[0]["score"] if d else 9, dedup(fuse([d, words(question, n, kind)]),
+                                                       per_page)))
+    return interleave([p for _, p in sorted(pools, key=lambda x: x[0])])
+
+
+def one_pool(question: str, words, n: int = 50, w: float = 1.0) -> list[dict]:
+    """All kinds compete in one ranking."""
+    return dedup(fuse([dense(question, n), words(question, n)], [1.0, w]))
+
+
+# --- reranking: a small model reads question and text together ---------------
+
+
+@cache
+def _cross(model: str):
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(model, device="cpu", max_length=512)
+
+
+def rerank(question: str, cands: list[dict], model: str, prior: float = 0.0) -> list[dict]:
+    texts = [f"{p['page_title']} | {p['heading_path']}\n{p['content'][:1500]}" for p in cands]
+    scores = _cross(model).predict([(question, t) for t in texts], show_progress_bar=False)
+    order = sorted(range(len(cands)), key=lambda i: -float(scores[i]))
+    ranked = [cands[i] for i in order]
+    # prior > 0 mixes in the order before reranking, so one bad score can't sink a page
+    return fuse([ranked, cands], [1.0, prior]) if prior else ranked
+
+
+def candidates(question: str, n: int = 30) -> list[dict]:
+    """A wide, varied list for a reranker: both channels, one chunk per page."""
+    return by_kind(question, bm25, n=20)[:n]
+
+
+# --- a cheap LLM -------------------------------------------------------------
+
+
+def _llm_json(prompt: str, system: str):
+    from agent.llm import _raw_completion
+
+    raw = _raw_completion(prompt, system=system)
+    found = re.search(r"[\[{].*[\]}]", raw, re.S)
+    try:
+        return json.loads(found.group(0)) if found else None
+    except json.JSONDecodeError:
+        return None
+
+
+REWRITE = (
+    "You turn a question about PyTorch into search queries for its documentation. The "
+    "user may not know the official names. Reply with ONLY a json list of 3 short English "
+    "queries: first the exact API names most likely to answer it, then the question in the "
+    "documentation's own words, then a different angle on it."
+)
+
+
+@lru_cache(4096)
+def _queries(question: str) -> tuple[str, ...]:
+    got = _llm_json(question, REWRITE)
+    return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
+
+
+def multi_query(question: str, base, n: int = 20) -> list[dict]:
+    lists = [base(q)[:n] for q in (question, *_queries(question))]
+    return dedup(fuse(lists, [1.5] + [1.0] * (len(lists) - 1)))
+
+
+PICK = (
+    "You choose documentation pages. Given a question and numbered pages, reply with ONLY "
+    "a json list of the numbers of the pages that help answer it, the most useful first, "
+    "at most 8."
+)
+
+
+def llm_pick(question: str, cands: list[dict]) -> list[dict]:
+    menu = "\n".join(f"{i}. {p['page_title']} | {p['heading_path']} | "
+                     f"{' '.join(p['content'][:300].split())}" for i, p in enumerate(cands))
+    got = _llm_json(f"Question: {question}\n\nPages:\n{menu}", PICK) or []
+    first = [cands[i] for i in dict.fromkeys(got) if isinstance(i, int) and 0 <= i < len(cands)]
+    keys = {p["chunk_key"] for p in first}
+    return first + [p for p in cands if p["chunk_key"] not in keys]
+
+
+def _and(q, n, kind=None):
+    return keyword(q, n, kind, any_word=False)
+
+
+MINILM = "cross-encoder/ms-marco-MiniLM-L6-v2"
+ETTIN17 = "cross-encoder/ettin-reranker-17m-v1"
+ETTIN32 = "cross-encoder/ettin-reranker-32m-v1"
+
+
+def _v(ranker):
+    return lambda q, k: pin_symbol(q, ranker(q))[:k]
+
+
+SEARCH = {
+    "base": lambda q, k: retrieve(q, k=k),
+    "base_k12": lambda q, k: retrieve(q, k=12),
+    # ceilings: is the page anywhere in a long list? (a miss = the search never saw it)
+    "base_top50": lambda q, k: retrieve(q, k=50, pool=50),
+    "bm25_top50": lambda q, k: by_kind(q, bm25, n=50)[:50],
+    # one change at a time on today's design
+    "dedup": _v(lambda q: by_kind(q, _and)),
+    "dedup2": _v(lambda q: by_kind(q, _and, per_page=2)),
+    "dense_only": _v(lambda q: dedup(dense(q, 50))),
+    "anyword": _v(lambda q: by_kind(q, keyword)),
+    "bm25": _v(lambda q: by_kind(q, bm25)),
+    "onepool_bm25": _v(lambda q: one_pool(q, bm25)),
+    "onepool_bm25_low": _v(lambda q: one_pool(q, bm25, w=0.5)),
+    # reranking
+    "minilm": _v(lambda q: rerank(q, candidates(q), MINILM)),
+    "minilm_mix": _v(lambda q: rerank(q, candidates(q), MINILM, prior=1.0)),
+    "ettin17": _v(lambda q: rerank(q, candidates(q), ETTIN17)),
+    "ettin17_mix": _v(lambda q: rerank(q, candidates(q), ETTIN17, prior=1.0)),
+    "ettin32": _v(lambda q: rerank(q, candidates(q), ETTIN32)),
+    "ettin32_mix": _v(lambda q: rerank(q, candidates(q), ETTIN32, prior=1.0)),
+    # a cheap LLM call before or after the search
+    "llm_multi": _v(lambda q: multi_query(q, lambda x: by_kind(x, bm25))),
+    "llm_multi_old": _v(lambda q: multi_query(q, lambda x: retrieve(x, k=20))),
+    "llm_pick": _v(lambda q: llm_pick(q, candidates(q))),
+    "llm_multi_pick": _v(
+        lambda q: llm_pick(q, multi_query(q, lambda x: by_kind(x, bm25))[:30])),
+}
