@@ -26,8 +26,8 @@ from statistics import mean, median
 
 from eval.run_retrieval import group_rank
 from lab.search import OUT, load
-from lab.variants import low
 from lab.stats import sign_test
+from lab.variants import low
 
 JUDGE = "openai/gpt-oss-120b"
 METER: ContextVar[dict | None] = ContextVar("meter", default=None)
