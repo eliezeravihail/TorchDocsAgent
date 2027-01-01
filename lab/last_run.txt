@@ -1458,3 +1458,18 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/statistics.py", line 432, in mean
     raise StatisticsError('mean requires at least one data point')
 statistics.StatisticsError: mean requires at least one data point
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11071.46it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: Tensor.to); regenerating once
+app_once: 6/6 answered in 74s, judged in 21s, $0.00 so far
+
+design          steps found  steps answ.  grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+app_once        0.867        0.878          -         -      3.5    65.4   0.0        +0 -0 p=1.000
+
+steps by kind (found / answered):
+app_once        list 0.867/0.878
