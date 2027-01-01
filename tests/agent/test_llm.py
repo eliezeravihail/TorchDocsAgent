@@ -486,3 +486,14 @@ def test_openai_compat_does_not_stream_without_a_sink():
     answer = answer_question("q", provider="openai-compat", client=client)
     assert answer.answer_md == "Use SGD."
     assert not client.requests[0].get("stream")
+
+
+def test_append_default_models_keeps_the_configured_chain_first(monkeypatch):
+    from agent.llm import DEFAULT_COMPAT_MODELS, _compat_models, append_default_models
+
+    monkeypatch.setenv("TORCHDOCS_OPENAI_COMPAT_MODEL", "old/retired:free,openrouter/free")
+    append_default_models()
+    models = _compat_models()
+    assert models[:2] == ["old/retired:free", "openrouter/free"]
+    assert set(DEFAULT_COMPAT_MODELS.split(",")) <= set(models)
+    assert len(models) == len(set(models))

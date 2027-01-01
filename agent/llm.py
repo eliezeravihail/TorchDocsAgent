@@ -58,6 +58,18 @@ def _compat_models() -> list[str]:
     raw = os.environ.get("TORCHDOCS_OPENAI_COMPAT_MODEL") or OPENAI_COMPAT_MODEL
     return [m.strip() for m in raw.split(",") if m.strip()]
 
+
+def append_default_models() -> None:
+    """Keep the configured chain first, then add the built-in defaults to it.
+
+    The web app calls this at startup: a deployment variable outlives the models
+    it names, and a chain of retired slugs would otherwise leave the app with no
+    OpenRouter model at all. The evals don't, so they measure what they name.
+    """
+    models = [*_compat_models(), *DEFAULT_COMPAT_MODELS.split(",")]
+    os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = ",".join(dict.fromkeys(models))
+
+
 SYSTEM = (
     "You are a PyTorch documentation assistant. Answer the user's question in "
     "clear markdown, embedding short illustrative code snippets where helpful. "

@@ -27,10 +27,12 @@ from collections import defaultdict, deque
 import gradio as gr
 from dotenv import load_dotenv
 
+from agent.llm import append_default_models
 from agent.route import answer_routed
 from agent.schemas import Answer
 
 load_dotenv()
+append_default_models()
 
 INTRO = (
     "# 🔥 TorchDocs Agent\n"
