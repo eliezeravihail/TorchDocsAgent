@@ -117,14 +117,10 @@ Each choice is a trade-off decided against measurements, not assumed:
   index held the real page content an ablation put it at 0.81 with vs 0.79
   without, with MRR unchanged at 0.62. That didn't justify a ~90 MB model and
   0.3–0.5 s per query, so it was **removed**.
-- **Cost-aware routing.** A zero-LLM-call heuristic sends only multi-source
-  questions (catalog / compare / recipe / internals) to the expensive agent
-  loop and everything else to a single-shot pass. Measured over 20 multi-source
-  questions, coverage is **0.61 with the loop vs 0.53** single-shot. All of the
-  gain is on catalog questions (0.38 vs 0.19, n=8); compare and recipe
-  questions tie (n=6 each). An answer
-  that comes back with no citations escalates to the loop. Held-out routing
-  accuracy is 0.80 (n=20).
+- **The agent decides if one search was enough.** Every question gets one search.
+  In the same call the model either answers or lists what is missing, and only
+  then does the agent loop continue, from what was already found. An answer with
+  no citations also continues.
 - **An agent loop that stops when it stops learning.** The planner drives the
   tools within budgets; a step that surfaces no new section or referral counts
   as no progress, and after two in a row the loop answers — cutting the

@@ -24,7 +24,7 @@ question
   ├─ guard.py         one check at the trust boundary (length → language → topicality)
   │                   fail → refusal string, never reaches the LLM
   │
-  ├─ route.py         zero-LLM regex heuristic: multi-source shape?
+  ├─ route.py         one search → answer, or report what is missing
   │      ├─ yes ─────────────────────────────▶ loop.py  (answer_agentic)
   │      └─ no  ─────▶ grounded.py (answer_grounded, one pass)
   │                        └─ produced NO citations? ─▶ escalate to loop.py
@@ -39,9 +39,7 @@ question
   └─ llm.py + schemas.py  provider dispatch → structured JSON → validated Answer
 ```
 
-**The routing heuristic** (`route.needs_loop`) is a single compiled regex over the raw English question, matching the shapes where one retrieval pass is provably not enough: catalog (`what/which … exist / are available`, `list all …`), compare (`difference between`, `X vs Y`, `should I use X or Y`), recipe (`build/train … a model/network/classifier`, `end-to-end`, `from scratch`), and internals (`how is … implemented`, `under the hood`). Everything else goes to the single-shot grounded path. The heuristic is deliberately coarse because it decides **cost, not correctness** — it is allowed to be wrong.
-
-**Escalation on no citations** is the safety net that makes coarseness acceptable. When `answer_routed` sends a question to `answer_grounded` and the returned `Answer` has an empty `citations` list, that means one fixed retrieval pass found nothing groundable. Rather than ship an unsourced reply, `route.py` escalates the same question to `answer_agentic`, which can reformulate and re-search. So a simple question sent to the loop only costs time, and a question that comes back empty gets a second, more thorough attempt. The gap: a multi-source question sent to single-shot that returns *some* citation ships as is, possibly incomplete.
+**One search first, more only if needed** (`route.answer_routed`). Every question gets one retrieval pass. The model reads the sections and, in the same call, either answers or fills `Answer.missing` with up to 3 search queries for what they do not cover (`COVERAGE_SYSTEM`). `missing` is the schema's first field, so the decision comes before the prose. If something is missing, `answer_agentic` continues from the sections already gathered, runs those queries, and lets the planner take over. A simple question therefore costs one LLM call, whatever its wording. An answer without citations also continues to the loop. The risk is a model that believes it covered everything; `eval/run_agentic.py` measures that against the full loop.
 
 Both the loop and the single-shot path converge on `grounded.answer_from_sections`, so the grounding contract (context-only generation, one static-check repair round, citation validation) is applied **exactly once and identically** no matter how the sections were gathered.
 
@@ -52,7 +50,7 @@ Both the loop and the single-shot path converge on `grounded.answer_from_section
 - `_regenerate_if_checks_fail` runs `eval/checks.run_checks` (code blocks parse via `ast`, imports are torch-family/stdlib only, every `symbols_used` entry appears verbatim in the prose) and, on failure, re-asks once with the failure reasons injected. The repair is kept **only if it is strictly cleaner** (fewer failing checks); it never blocks the user.
 - Per-section context is capped at `SECTION_CHAR_LIMIT` (2500 chars) with a **visible** truncation marker and a log line, so the model can referral out rather than silently answer from a cut-off view.
 
-**Route before loop (cost).** The loop costs ~5–13 LLM calls per question (planner rounds + answer + possible repair); on the free-tier deployment models that is minutes of wall-clock. The loop's value is real only for multi-source questions — measured agentic coverage 0.42 vs 0.17 single-shot (n=6, catalog questions only) — while a plain usage question is answered well by one retrieval pass plus one generation. A zero-LLM-call heuristic pays nothing to keep the common case cheap.
+**Why no router.** An earlier version chose the path from the question's wording with a regex. It missed multi-source questions phrased without a keyword (held-out accuracy 0.80, n=20), and it decided before seeing any evidence. What the first search returned is the better signal, and asking for it costs no extra call.
 
 **The guard uses embedding distance as the on-topic policy.** Membership in the docs' embedding space *is* the policy: `_is_on_topic` embeds the question, takes the cosine distance to its nearest doc chunk, and blocks anything beyond `DEFAULT_TOPICALITY_MAX_DISTANCE` (0.35, calibrated 2026-07-07 to sit between the worst on-topic 0.305 and the best off-topic 0.371). This is deliberate: an off-topic request and a prompt injection ("ignore your rules and …") both land far from the corpus and get the same refusal, so **no dedicated injection classifier is needed** — an earlier design used one, which cost an extra model call and still missed injections wrapped in on-topic questions. What passes the gate is safe anyway because of the downstream grounding contract. The guard is **fail-open**: any retrieval error is logged and allowed, so the guard can never take the app down, and the whole guard is toggleable via `TORCHDOCS_GUARD=0`.
 
@@ -81,7 +79,7 @@ A dispatch layer instead of a framework is the recurring theme: the structured-o
 
 - **`__init__.py`** — empty package marker; imports are done lazily at call sites throughout the package (to keep optional SDKs like `langgraph`/`google-genai` from being hard import-time dependencies).
 - **`guard.py`** — the single input guardrail, run once on the raw user question at the trust boundary. Three cheapest-first checks (length → English → topicality). *Key decision:* embedding-distance membership is the entire on-topic policy — off-topic and prompt injection get the same refusal, no separate classifier — and it fails open on any error.
-- **`route.py`** — the cost router. A zero-LLM regex sends multi-source shapes to the loop and everything else to the single-shot path. *Key decision:* a grounded answer with no citations escalates to the loop, which lets the heuristic be coarse without shipping unsourced replies.
+- **`route.py`** — one search first; continues to the loop with the gathered sections when the model reports something `missing` or cites nothing.
 - **`grounded.py`** — the single-shot path *and* the shared answer terminus (`answer_from_sections`). Builds the numbered context, generates, runs the static-check repair, and validates citations. *Key decision:* citations are validated against the provided sections, so the model can never cite a page it wasn't shown.
 - **`loop.py`** — the manual agent loop. A planner LLM returns a JSON action each step; tools run within budgets (`search_docs:6, read_page:2, ask_source:1`) until the model answers or a budget trips. *Key decision:* a forced seed `search_docs` on the raw question runs *before* the first planner call, so a rate-limited planner never blocks the obvious first retrieval.
 - **`graph.py`** — the LangGraph twin of `loop.py`, same tools/budgets/planner. *Key decision:* the tool node delegates to the shared `tools_exec.execute_tool`, guaranteeing the two drivers can't diverge behaviorally.
