@@ -53,7 +53,7 @@ section).
 | `content` | Raw section text, **served at answer time** so hydration needs no live fetch |
 
 A second tiny table, `index_meta` (key/value), stores the live `embed_recipe` so the
-build can detect a recipe change and force a full re-embed.
+diagnostics can tell a stale or half-built index from a live one.
 
 **Indexes.** `chunks_embedding_idx` is HNSW with `vector_cosine_ops` (approximate
 nearest-neighbour for the dense channel); `chunks_tsv_idx` is a GIN index over the
@@ -193,17 +193,12 @@ The pass, step by step:
   model size and 2× the build time — no measurable gain, so the cheaper model stays. The
   `_MODEL_DIMS` table remains so a future swap is a one-line change plus an automatic
   rebuild.
-- **`EMBED_RECIPE` versioning.** `indexed_text()` embeds far more than raw body: symbol
-  + synopsis + Contextual-Retrieval gloss + QuOTE-style hypothetical questions + heading
-  + content (see `retrieval-gaps-and-improvements.md` for *why* — descriptive questions
-  live in a different region of embedding space than terse reference pages). When that
-  *shape* changes, the row-skip check would otherwise keep stale vectors, so the recipe
-  string (`v8-<model>-g<gloss_stamp>-q<questions_stamp>`) is stored in `index_meta`; any
-  change forces a one-time full re-embed. The gloss/question **content stamps** are
-  hashes of the committed enrichment files, so editing an enrichment file (or its first
-  arrival) forces the re-embed by itself — no manual version bump to forget. Folding the
-  model tag in means even a same-dims model swap re-embeds and `index_meta` stays honest
-  about which model's vectors are live.
+- **Incremental embedding.** `indexed_text()` embeds far more than raw body: symbol +
+  synopsis + gloss + hypothetical questions + heading + content (see
+  `retrieval-gaps-and-improvements.md` for *why*). `row_hash()` fingerprints all of it,
+  per chunk, so a new gloss or an edited page re-embeds only the chunks it touches.
+  `EMBED_RECIPE` (`v10-<model>`) is part of the hash: bumping it, or changing the model,
+  re-embeds everything.
 - **`content_hash` skip-unchanged.** A chunk whose `(chunk_key, content_hash)` already
   matches the DB is skipped; every batch commits, so a build is resumable and CI-safe
   (kill it anytime, re-run continues). This is the chat-langchain record-manager lesson.
@@ -248,7 +243,7 @@ The model is loaded exactly once via a double-checked lock (`_model()`), not
   `get_meta`/`set_meta` recipe helpers.
 - **`embed.py`** — the batch index build. `indexed_text()` assembles what actually gets
   embedded and tsvector'd (symbol + synopsis + gloss + questions + heading + body);
-  `EMBED_RECIPE` and the enrichment stamps drive full-re-embed decisions; `build_index()`
+  `row_hash()` decides which chunks are re-embedded; `build_index()`
   walks the snapshot, skips unchanged chunks, upserts new/changed ones in committing
   batches, backfills `content`, purges stale rows, and stamps the recipe. Local model
   loading and `embed_texts`/`embed_query` live here too.

@@ -74,9 +74,8 @@ def _due(url: str) -> bool:
 def _live_units(url: str) -> list[dict]:
     """The page as it looks RIGHT NOW, chunked exactly like the index build.
 
-    The page-level content_hash is computed the same way the crawl does
-    (sha256 of the markdown body — ingest/crawl.save_page), so the healed rows
-    carry the hash the next crawl will compute and be correctly skipped by it.
+    A healed row stores index.embed.row_hash() like a build does, so the next
+    build skips it if the crawl sees the same text.
     """
     import hashlib
 
@@ -123,7 +122,7 @@ def refresh_pages(urls: list[str], conn=None) -> set[str]:
         return changed
 
     from index.db import get_pool
-    from index.embed import chunk_key, embed_texts, indexed_text
+    from index.embed import chunk_key, embed_texts, indexed_text, row_hash
 
     ctx = nullcontext(conn) if conn is not None else get_pool().connection()
     try:
@@ -152,7 +151,7 @@ def refresh_pages(urls: list[str], conn=None) -> set[str]:
                     for (key, unit), text, vector in zip(drifted, texts, vectors, strict=True):
                         cur.execute(
                             _HEAL,
-                            (unit["content"], unit["content_hash"], str(vector), text, key),
+                            (unit["content"], row_hash(unit), str(vector), text, key),
                         )
                 conn.commit()
                 changed.add(url)

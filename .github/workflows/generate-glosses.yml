@@ -9,7 +9,7 @@ name: Generate glosses
 #      post-gloss)
 # Both are batched and resumable: already-covered URLs are skipped and partial
 # progress is committed even on failure — re-run to fill gaps. After they
-# land, run Build Index (the changed recipe stamp forces the one-time full
+# land, run Build Index with skip_crawl (it re-embeds only the chunks they touch; not the full
 # re-embed), then Eval retrieval to measure the effect.
 on:
   workflow_dispatch:

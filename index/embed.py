@@ -6,7 +6,7 @@ cost — the whole corpus embeds in minutes on a CI runner's CPU, and the same
 model embeds queries at answer time.
 
 Overnight/CI-safe by construction:
-- resumable: a chunk whose (chunk_key, content_hash) is already in the DB is
+- incremental and resumable: a chunk whose row_hash() is already in the DB is
   skipped, and every batch commits — kill it anytime, re-run continues;
 - content is embedded and indexed (tsvector) but never stored.
 """
@@ -61,38 +61,22 @@ def load_questions() -> dict[str, list[str]]:
     return {row["url"]: row["questions"] for row in rows}
 
 
-def _enrichment_stamp(path: Path) -> str:
-    """Content hash of a committed enrichment file (glosses / questions) —
-    folded into the recipe below, so any content change (or first arrival)
-    forces the one-time full re-embed itself; no manual version bump to
-    forget."""
-    if not path.exists():
-        return "none"
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+# Bump the version when vectors must be rebuilt for a reason row_hash() can't see
+# (e.g. a different pooling or truncation). Changes to the indexed text itself -
+# a new gloss, edited docs, other chunk boundaries - need no bump: row_hash()
+# covers the text, so exactly the affected chunks are re-embedded. The model tag
+# makes a same-dims model swap re-embed everything (a dims change also rebuilds
+# the table, see index/db.ensure_schema).
+_MODEL_TAG = EMBED_MODEL.split("/")[-1]
+EMBED_RECIPE = f"v10-{_MODEL_TAG}"
 
 
-def _gloss_stamp() -> str:
-    return _enrichment_stamp(GLOSSES_PATH)
-
-
-def _questions_stamp() -> str:
-    return _enrichment_stamp(QUESTIONS_PATH)
-
-
-# bump the version prefix when indexed_text()'s SHAPE changes → forces a
-# one-time full re-embed (dims same, so the row-skip check would otherwise keep
-# stale vectors) — or when chunk BOUNDARIES change, since content_hash is
-# page-level and can't see that. v9: gloss + questions only on the page's
-# lead chunk, and chunks sized so the prepended text fits the vector. v8:
-# code comments no longer split sections, and repeated sections keep separate
-# rows. v7: QuOTE-style hypothetical questions
-# join the indexed text (v6 fixed synopsis extraction to read the Sphinx <dl> description line). The
-# model tag is folded in so swapping models is itself a recipe change: a
-# same-dims swap (e.g. two 768d models) still forces a re-embed, and index_meta
-# stays honest about which model's vectors are live (a dims change also
-# rebuilds the table outright — see index/db.ensure_schema). The gloss and
-# question stamps do the same for enrichment-content changes.
-EMBED_RECIPE = f"v9-{EMBED_MODEL.split('/')[-1]}-g{_gloss_stamp()}-q{_questions_stamp()}"
+def row_hash(unit: dict) -> str:
+    """Fingerprint of everything a chunk's row is built from (stored in the
+    content_hash column). A row with the same hash needs no re-embedding."""
+    parts = (EMBED_RECIPE, indexed_text(unit), unit["content"],
+             unit.get("page_title", ""), unit.get("source_link", ""))
+    return hashlib.sha256("\0".join(parts).encode()).hexdigest()
 
 
 def chunk_key(unit: dict) -> str:
@@ -229,6 +213,29 @@ on conflict (chunk_key) do update set
 """
 
 
+def _adopt_v9_rows(conn, units: list[dict]) -> None:
+    """One-time move to row_hash() without re-embedding the whole index.
+
+    v9 stored a page-level hash. A non-lead chunk carries no gloss or questions,
+    so if its page and content are unchanged its v9 vector is already right and
+    only the hash is rewritten. Lead chunks are left to re-embed. Safe to delete
+    once the live index is on v10.
+    """
+    rows = conn.execute("select chunk_key, content_hash, content from chunks").fetchall()
+    old = {key: (page_hash, content) for key, page_hash, content in rows}
+    params = [
+        (row_hash(u), key)
+        for u in units
+        if not u.get("lead", True)
+        and old.get(key := chunk_key(u)) == (u["content_hash"], u["content"])
+    ]
+    for batch in batches(params, 500):
+        with conn.cursor() as cur:
+            cur.executemany("update chunks set content_hash = %s where chunk_key = %s", batch)
+        conn.commit()
+    print(f"[embed] v9 → v10: kept the vectors of {len(params)} unchanged chunks")
+
+
 def _backfill_content(conn, units: list[dict]) -> None:
     """Populate `content` for rows that predate the column (all of them on the
     first run after it shipped). The embed loop only writes new/changed chunks,
@@ -270,12 +277,11 @@ def build_index(index_version: str, corpus_dir: Path = CORPUS_DIR, embed_fn=None
         ensure_schema(conn)
         from index.db import get_meta, set_meta
 
+        if (get_meta(conn, "embed_recipe") or "").startswith(f"v9-{_MODEL_TAG}-"):
+            _adopt_v9_rows(conn, units)
         known = existing_hashes(conn)
         db_keys = set(known)  # real rows in the DB, used for the stale purge below
-        if get_meta(conn, "embed_recipe") != EMBED_RECIPE:
-            print(f"[embed] embed recipe changed → full re-embed ({EMBED_RECIPE})")
-            known = {}  # ignore existing hashes so every chunk is re-embedded once
-        todo = [u for u in units if known.get(chunk_key(u)) != u["content_hash"]]
+        todo = [u for u in units if known.get(chunk_key(u)) != row_hash(u)]
         print(f"[embed] {len(units)} chunks in snapshot, {len(todo)} new/changed to embed")
 
         done = 0
@@ -294,7 +300,7 @@ def build_index(index_version: str, corpus_dir: Path = CORPUS_DIR, embed_fn=None
                             unit["library"],
                             unit["kind"],
                             unit["source_link"],
-                            unit["content_hash"],
+                            row_hash(unit),
                             index_version,
                             unit.get("part", 0),
                             str(vector),
@@ -312,8 +318,6 @@ def build_index(index_version: str, corpus_dir: Path = CORPUS_DIR, embed_fn=None
 
         # purge rows whose chunk no longer exists in the snapshot (renamed
         # headings, deleted pages) — dead pointers must not win retrieval.
-        # Purge off db_keys, not `known`: a recipe bump zeroes `known`, and
-        # purging off it would silently never delete anything.
         live_keys = {chunk_key(u) for u in units}
         stale = [k for k in db_keys if k not in live_keys]
         for batch in batches(stale, 500):
@@ -322,8 +326,8 @@ def build_index(index_version: str, corpus_dir: Path = CORPUS_DIR, embed_fn=None
         if stale:
             print(f"[embed] purged {len(stale)} stale chunks")
 
-        # stamp the recipe only after a full pass, so a mid-run death re-forces
-        # the full re-embed next time instead of leaving mixed vector recipes
+        # stamped only after a full pass, so eval/diagnose_retrieval can tell a
+        # half-finished build from a live one
         set_meta(conn, "embed_recipe", EMBED_RECIPE)
         conn.commit()
 

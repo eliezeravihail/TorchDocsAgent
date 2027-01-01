@@ -2,8 +2,8 @@
 
 No live Postgres or embedding model: connect()/ensure_schema/get_meta/set_meta
 and iter_corpus_units are faked, and embed_fn is injected. The behaviour worth
-pinning is the stale-chunk purge — especially that a recipe bump (which forces
-a full re-embed) still purges deleted chunks, the bug this test guards.
+pinning: only chunks whose row_hash() changed are embedded, and deleted chunks
+are always purged.
 """
 
 from types import SimpleNamespace
@@ -12,7 +12,7 @@ import pytest
 
 import index.db as db
 import index.embed as embed
-from index.embed import EMBED_RECIPE, build_index, chunk_key
+from index.embed import EMBED_RECIPE, build_index, chunk_key, row_hash
 
 
 def _unit(url, chash="h1"):
@@ -87,27 +87,42 @@ def _patch(monkeypatch, conn, units, recipe):
     monkeypatch.setattr(embed, "iter_corpus_units", lambda corpus_dir=None: iter(units))
 
 
-def test_recipe_change_still_purges_stale_chunks(monkeypatch):
+def test_changed_chunk_is_reembedded_and_stale_purged(monkeypatch):
     live = _unit("https://docs.pytorch.org/docs/stable/a.html")
-    conn = FakeConn([(chunk_key(live), "h1"), ("STALE_KEY", "hX")])
-    _patch(monkeypatch, conn, [live], recipe="old-recipe")  # != EMBED_RECIPE → full re-embed
+    conn = FakeConn([(chunk_key(live), "other-hash"), ("STALE_KEY", "hX")])
+    _patch(monkeypatch, conn, [live], recipe="old-recipe")
 
     result = build_index("v1", embed_fn=lambda texts: [[0.0, 0.0]] * len(texts))
 
-    assert "STALE_KEY" in conn.deleted  # regression: purge must run even on a recipe bump
-    assert conn.upserts  # recipe change re-embeds the live chunk
+    assert "STALE_KEY" in conn.deleted
+    assert len(conn.upserts) == 1 and row_hash(live) in conn.upserts[0]
     assert result["snapshot_chunks"] == 1
 
 
 def test_unchanged_chunk_not_reembedded_and_stale_purged(monkeypatch):
     live = _unit("https://docs.pytorch.org/docs/stable/a.html")
-    conn = FakeConn([(chunk_key(live), "h1"), ("STALE_KEY", "hX")])
-    _patch(monkeypatch, conn, [live], recipe=EMBED_RECIPE)  # same recipe → incremental
+    conn = FakeConn([(chunk_key(live), row_hash(live)), ("STALE_KEY", "hX")])
+    _patch(monkeypatch, conn, [live], recipe=EMBED_RECIPE)
 
     build_index("v1", embed_fn=lambda texts: [[0.0, 0.0]] * len(texts))
 
-    assert conn.upserts == []  # live chunk unchanged (same hash) → nothing re-embedded
+    assert conn.upserts == []  # same row_hash → nothing re-embedded
     assert "STALE_KEY" in conn.deleted
+
+
+def test_v9_rows_are_adopted_only_when_their_vector_is_still_right():
+    url = "https://docs.pytorch.org/docs/stable/a.html"
+    units = [
+        {**_unit(url), "anchor": name, "lead": name == "lead"}
+        for name in ("lead", "same", "edited", "page_changed")
+    ]
+    stored = {"edited": ("h1", "old body"), "page_changed": ("h0", "body text")}
+    rows = [(chunk_key(u), *stored.get(u["anchor"], ("h1", "body text"))) for u in units]
+    conn = FakeConn(rows)
+
+    embed._adopt_v9_rows(conn, units)
+
+    assert conn.backfilled == [(row_hash(units[1]), chunk_key(units[1]))]
 
 
 def test_backfill_content_updates_only_rows_missing_content():
