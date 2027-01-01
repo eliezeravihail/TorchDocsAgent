@@ -297,6 +297,12 @@ def llm_pick(question: str, cands: list[dict], think: bool = True,
     return first + [p for p in cands if p["chunk_key"] not in keys]
 
 
+def winner(question: str, base, n: int = 30, ded: bool = True, own: bool = True) -> list[dict]:
+    queries = (([question] if own else []) + list(_concepts(question, False))) or [question]
+    ranked = fuse([base(q)[:20] for q in queries])
+    return llm_pick(question, (dedup(ranked) if ded else ranked)[:n], think=False, size=600)
+
+
 def _and(q, n, kind=None):
     return keyword(q, n, kind, any_word=False)
 
@@ -347,6 +353,18 @@ SEARCH = {
                                               think=False, size=600)),
     # the same on today's per-kind search, to see if its guarantee still matters
     "llm_fast_perkind": _v(lambda q: concept_query(q, lambda x: by_kind(x, bm25), think=False)),
+    # which parts of the winner are needed? (the same calls, one thing removed at a time)
+    "win": _v(lambda q: winner(q, low)),
+    "win_again": _v(lambda q: winner(q, low)),  # the noise of the model itself
+    "win_dense": _v(lambda q: winner(q, lambda x: dedup(dense(x, 50)))),
+    "win_sql": _v(lambda q: winner(q, lambda x: one_pool(x, keyword, w=0.5))),
+    "win_sql_and": _v(lambda q: winner(q, lambda x: one_pool(x, _and, w=0.5))),
+    "win_perkind": _v(lambda q: winner(q, lambda x: retrieve(x, k=20))),
+    "win_nodedup": _v(lambda q: winner(q, lambda x: fuse([dense(x, 50), bm25(x, 50)],
+                                                         [1, .5]), ded=False)),
+    "win_noquestion": _v(lambda q: winner(q, low, own=False)),
+    "win_50": _v(lambda q: winner(q, low, n=50)),
+    "win_20": _v(lambda q: winner(q, low, n=20)),
     "low_top50": lambda q, k: low(q)[:50],
     "concept_top50": lambda q, k: concept_query(q, low, n=50)[:50],
     "llm_pick": _v(lambda q: llm_pick(q, candidates(q))),

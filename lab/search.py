@@ -42,7 +42,7 @@ def main() -> None:
 
         try:
             one(questions[0])  # load models outside the timing
-            with ThreadPoolExecutor(8 if name.startswith("llm") else 2) as ex:
+            with ThreadPoolExecutor(8 if name.startswith(("llm", "win")) else 2) as ex:
                 found = list(ex.map(one, questions))
         except Exception as exc:  # noqa: BLE001 - one broken variant must not stop the others
             print(f"{name:<20}failed: {type(exc).__name__}: {exc}", flush=True)
