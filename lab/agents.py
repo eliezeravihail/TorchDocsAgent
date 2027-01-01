@@ -200,6 +200,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--model", default=os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"])
     p.add_argument("--judge", default=JUDGE)
+    p.add_argument("--no-judge", action="store_true")
     p.add_argument("--no-reasoning", action="store_true")
     p.add_argument("--no-ground", action="store_true", help="skip the grounding check")
     a = p.parse_args()
@@ -212,7 +213,7 @@ def main() -> None:
     questions = []
     for s in a.set.split(","):
         path = Path(__file__).parent / f"sets/{s}_dev.jsonl"
-        rows = ([json.loads(x) for x in path.open()] if s == "absent" else load(s))
+        rows = [json.loads(x) for x in path.open()] if s == "absent" else load(s)
         questions += [{**q, "set": s} for q in (rows[:a.limit] if a.limit else rows)]
     results, answer_models = {}, os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"]
 
@@ -225,7 +226,10 @@ def main() -> None:
         os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = a.judge
         ok = [r for r in rows if "error" not in r]
         with ThreadPoolExecutor(WORKERS) as ex:
-            list(ex.map(lambda r: judge(r, not a.no_ground), ok))
+            if not a.no_judge:
+                list(ex.map(lambda r: judge(r, not a.no_ground), ok))
+            for r in ok:
+                r.pop("_sections", None)
         os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] = answer_models
         results[name] = rows
         (OUT / f"agents_{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -242,13 +246,16 @@ def fmt(x) -> str:
 
 
 def report(results: dict[str, list[dict]]) -> None:
-    sets = [s for s in ("steps", "gap") if any(r["set"] == s for r in next(iter(results.values())))]
+    sets = [s for s in ("steps", "gap", "v1", "v2", "agentic_v2") if any(r["set"] == s for r in next(iter(results.values())))]
     head = "".join(f"{s + ' found':<13}{s + ' answ.':<13}" for s in sets)
     print(f"\n{'design':<16}{head}{'grounded':<10}{'refused':<9}{'calls':<7}{'sec':<7}"
           f"{'cent/100q':<11}p(answ.) vs first")
     first = None
     for name, rows in results.items():
         ok = [r for r in rows if "error" not in r]
+        if not ok:
+            print(f"{name:<16}no answers")
+            continue
         now = {r["id"]: r.get("answered") for r in ok}
         first = first or now
         pairs = [(now[i], first[i]) for i in now

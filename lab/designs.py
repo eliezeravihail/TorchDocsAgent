@@ -287,23 +287,20 @@ def app_once(q):
     return answer_from_sections(q, gather(q))
 
 
-def app_loop(q):
-    """The planner loop as the second look, as in PR 122."""
+def found_only(q):
+    """Gathering alone (two short calls), to measure the search on large sets."""
     from agent.gather import gather
-    from agent.grounded import answer_from_sections
-    from agent.loop import answer_agentic
+    from agent.schemas import Answer
+    from lab.agents import METER
 
-    sections = gather(q)
-    answer = answer_from_sections(q, sections, check_coverage=True)
-    if answer.citations and not answer.missing:
-        return answer
-    return answer_agentic(q, sections=sections, missing=answer.missing)
+    METER.get()["sections"] = gather(q)
+    return Answer(answer_md="(not written)")
 
 
 DESIGNS = {
     "app": (None, app),
     "app_once": (None, app_once),
-    "app_loop": (None, app_loop),
+    "found_only": (None, found_only),
     "r_grounded": (None, r_grounded),
     "r_write": (None, r_write),
     "r_write_nothink": (None, lambda q: r_write(q, think=False)),
