@@ -85,11 +85,10 @@ answers) → embed locally with `bge-small-en-v1.5` on CPU into Neon Postgres
 ```
 question
   → guard            prompt-injection + off-topic rejection
-  → route            zero-LLM cost heuristic:
-                       simple        → single-shot grounded answer
-                       multi-source  → agentic tool loop
   → retrieve         hybrid per-kind (dense + keyword, RRF, interleaved)
   → answer           context-only, exact citations, statically-checked code
+                       something missing? → the model names it, and the
+                       agent loop searches on from what was already found
   → stream + verify  shown from the index at once, then revalidated live
 ```
 
