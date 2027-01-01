@@ -497,3 +497,13 @@ def test_append_default_models_keeps_the_configured_chain_first(monkeypatch):
     assert models[:2] == ["old/retired:free", "openrouter/free"]
     assert set(DEFAULT_COMPAT_MODELS.split(",")) <= set(models)
     assert len(models) == len(set(models))
+
+
+def test_price_cap_is_sent_to_openrouter_only():
+    from types import SimpleNamespace
+
+    from agent.llm import MAX_PRICE, _price_cap
+
+    openrouter = SimpleNamespace(base_url="https://openrouter.ai/api/v1/")
+    assert _price_cap(openrouter) == {"extra_body": {"provider": {"max_price": MAX_PRICE}}}
+    assert _price_cap(SimpleNamespace(base_url="https://api.deepinfra.com/v1")) == {}

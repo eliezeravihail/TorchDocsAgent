@@ -395,6 +395,19 @@ def _compat_client(client, timeout: float):
     return cached
 
 
+# USD per million tokens. Providers of one model differ more than tenfold in
+# price on OpenRouter; its router mostly picks cheap ones, this makes it a limit.
+# A request no provider can serve under it fails, and the chain moves on.
+MAX_PRICE = {"prompt": 0.20, "completion": 0.60}
+
+
+def _price_cap(client) -> dict:
+    """Extra request kwargs: the price cap, for OpenRouter only (its own field)."""
+    if "openrouter.ai" not in str(getattr(client, "base_url", "")):
+        return {}
+    return {"extra_body": {"provider": {"max_price": MAX_PRICE}}}
+
+
 def _compat_complete(client, messages, *, retries: int = 3, json_mode: bool = False):
     """Run the model fallback chain with retries; return (response, json_mode).
 
@@ -413,7 +426,7 @@ def _compat_complete(client, messages, *, retries: int = 3, json_mode: bool = Fa
             kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
             try:
                 response = client.chat.completions.create(
-                    model=model, messages=messages, **kwargs
+                    model=model, messages=messages, **kwargs, **_price_cap(client)
                 )
                 if not getattr(response, "choices", None):
                     # OpenRouter can return HTTP 200 whose body carries an
@@ -598,7 +611,9 @@ def _stream_compat(client, messages, *, json_mode: bool) -> str:
     sink = answer_stream_sink.get()
     model = _skip_cooling(_compat_models(), "model")[0]
     kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
-    stream = client.chat.completions.create(model=model, messages=messages, stream=True, **kwargs)
+    stream = client.chat.completions.create(
+        model=model, messages=messages, stream=True, **kwargs, **_price_cap(client)
+    )
     buf, last = [], ""
     for chunk in stream:
         choices = getattr(chunk, "choices", None)

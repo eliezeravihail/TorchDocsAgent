@@ -4,10 +4,10 @@ Why: the agent loop costs ~5-13 LLM calls per question (planner rounds + the
 answer + a possible repair). On the deployment's models that is minutes of
 wall-clock — unacceptable for the common case. But the loop's value is real
 only for MULTI-SOURCE questions (catalog / compare / recipe / internals),
-where it assembles pages one search can't: measured agentic coverage 0.42 vs
-0.17 single-shot (n=6, catalog questions only). A usage question ("how do I use
+where it assembles pages one search can't: measured agentic coverage 0.61 vs
+0.53 single-shot (n=20), all of it from catalog questions (0.38 vs 0.19, n=8). A usage question ("how do I use
 SGD with momentum?") is answered by ONE retrieval pass + ONE generation — backed
-by the hybrid per-kind RRF retrieval (recall@8 0.79 over 100 questions).
+by the hybrid per-kind RRF retrieval (recall@8 0.88 over 100 questions).
 
 So: a zero-LLM-call heuristic sends multi-source shapes to the loop and
 everything else to the grounded single-shot path. The heuristic is allowed to

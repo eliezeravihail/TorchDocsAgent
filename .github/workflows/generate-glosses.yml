@@ -43,7 +43,7 @@ on:
 permissions:
   contents: write
 
-concurrency: generate-glosses # two writers would duplicate enrichment lines
+concurrency: build-index # Build Index writes the same enrichment files
 
 jobs:
   glosses:
