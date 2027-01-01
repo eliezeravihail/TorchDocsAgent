@@ -100,6 +100,21 @@ def bm25(query: str, n: int, kind: str | None = None) -> list[dict]:
     return [found[k] for k in top if not kind or found[k]["kind"] == kind][:n]
 
 
+_LINK = re.compile(r"\[((?:[^\[\]\\]|\\.)*)\]\((?:[^()\n]|\([^()\n]*\))*\)")
+
+
+@lru_cache(20000)
+def clean(text: str) -> str:
+    """The text without link targets: a signature in the reference is mostly
+    "(https://docs.python.org/3/...)", which costs room and says nothing."""
+    parts = re.split(r"(```.*?```)", text, flags=re.S)  # leave code alone
+    for i in range(0, len(parts), 2):
+        for _ in range(3):  # nested: [[int](url)](url)
+            parts[i] = _LINK.sub(r"\1", parts[i])
+        parts[i] = re.sub(r"\[source\]|\[#\]|(?<=\w)#(?=\s|$)", "", parts[i])
+    return "".join(parts)
+
+
 def fuse(lists: list[list[dict]], weights: list[float] | None = None, c: int = 60) -> list[dict]:
     """Weighted reciprocal rank fusion."""
     score, item = {}, {}
