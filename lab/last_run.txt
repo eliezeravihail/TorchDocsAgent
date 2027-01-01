@@ -1,0 +1,37 @@
+
+set gap, 80 questions, k=8
+variant             recall  MRR     better  worse   p      sec    by type
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4893.65it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+base                0.375   0.229   0       0       1.000  0.06   api=0.30  concept=0.50  guide=0.34
+dense_only          0.362   0.218   4       5       1.000  0.04   api=0.22  concept=0.46  guide=0.41
+onepool_bm25        0.463   0.295   13      6       0.167  0.02   api=0.44  concept=0.50  guide=0.45
+onepool_bm25_low    0.438   0.267   10      5       0.302  0.02   api=0.37  concept=0.50  guide=0.45
+low_w25             0.412   0.252   8       5       0.581  0.02   api=0.33  concept=0.46  guide=0.45
+low_top50           0.762   0.281   32      1       0.000  0.02   api=0.70  concept=0.75  guide=0.83
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['deepseek/deepseek-v4.1-flash', 'tencent/hy4.1-flash']
+concept_top50       0.963   0.589   47      0       0.000  3.17   api=0.96  concept=0.96  guide=0.97
+llm_multi           0.525   0.339   19      7       0.029  2.79   api=0.56  concept=0.38  guide=0.62
+llm_concept         0.775   0.519   33      1       0.000  0.30   api=0.70  concept=0.75  guide=0.86
+llm_concept_dense   0.762   0.501   34      3       0.000  0.04   api=0.70  concept=0.71  guide=0.86
+llm_pick            0.625   0.573   23      3       0.000  9.61   api=0.52  concept=0.62  guide=0.72
+llm_concept_pick    0.925   0.868   44      0       0.000  7.82   api=0.93  concept=0.92  guide=0.93
+llm_concept_pick50  0.925   0.842   44      0       0.000  11.44  api=0.93  concept=0.92  guide=0.93
+
+set steps, 40 questions, k=8
+variant             recall  MRR     better  worse   p      sec    by type
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4798.31it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+base                0.569   0.406   0       0       1.000  0.06   compare=0.55  compose=0.64  howworks=0.67  list=0.40
+dense_only          0.715   0.414   8       1       0.039  0.04   compare=0.84  compose=0.80  howworks=0.67  list=0.52
+onepool_bm25_low    0.668   0.494   10      3       0.092  0.02   compare=0.78  compose=0.71  howworks=0.71  list=0.48
+low_top50           0.809   0.501   14      0       0.000  0.02   compare=0.97  compose=0.87  howworks=0.71  list=0.66
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['deepseek/deepseek-v4.1-flash', 'tencent/hy4.1-flash']
+concept_top50       0.973   0.550   22      0       0.000  3.96   compare=1.00  compose=0.96  howworks=1.00  list=0.96
+llm_multi           0.665   0.456   13      6       0.167  2.68   compare=0.82  compose=0.47  howworks=0.86  list=0.70
+llm_concept         0.774   0.509   14      5       0.064  0.32   compare=0.94  compose=0.69  howworks=0.76  list=0.78
+llm_pick            0.758   0.713   12      1       0.003  12.67  compare=0.86  compose=0.83  howworks=0.71  list=0.60
+llm_concept_pick    0.925   0.910   19      0       0.000  11.01  compare=0.96  compose=0.86  howworks=1.00  list=0.94
+llm_concept_pick50  0.923   0.863   18      1       0.000  8.29   compare=0.86  compose=0.89  howworks=1.00  list=0.96
