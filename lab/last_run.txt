@@ -1,0 +1,965 @@
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4228.77it/s]
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['deepseek/deepseek-v4.1-flash', 'tencent/hy4.1-flash']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.SymInt); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.accelerator.device_count, torch.backends.mps.is_built, torch.xpu, torch.mtia, torch.cpu); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.save); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.no_grad); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.load_state_dict, torch.save, torch.nn.Module.train, torch.nn.Module.eval); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.autograd); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.autograd.Function); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.transpose); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.lr_scheduler.StepLR); regenerating once
+[grounded] static checks failed (parses: code block 0: ':' expected after dictionary key (line 6)); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.memory.reset_peak_host_memory_stats, torch.cuda.memory.reset_accumulated_host_memory_stats); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.Adam); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.CrossEntropyLoss); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader, torch.utils.data.TensorDataset, torch.nn.Module.train); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Conv2d, torch.nn.Module); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.to); regenerating once
+[grounded] static checks failed (imports: disallowed import: hta); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset, torch.multiprocessing); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.parallel.DistributedDataParallel); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: LocalTensorMode); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset, torch.utils.data.IterableDataset); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.init_process_group); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.MSELoss); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.export.export); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.compiler.is_compiling); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.compiler.precompile.Capture, torch.compiler.PrecompileError); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.tv_tensors.Mask, torch.Tensor); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.BatchNorm1d, torch.var); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.fsdp.FullyShardedDataParallel); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.float16, torch.bfloat16); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet50); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: FullyShardedDataParallel); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.hub.load_state_dict_from_url, torch.hub.download_url_to_file); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchaudio.pipelines.Wav2Vec2FABundle); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.tv_tensors.BoundingBoxFormat); regenerating once
+single_old: 145/145 answered in 55s, judged in 91s
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['deepseek/deepseek-v4.1-flash', 'tencent/hy4.1-flash']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.ProcessGroup); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.feature_extraction.create_feature_extractor); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.register_forward_pre_hook); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models); regenerating once
+[grounded] dropped 1 citation(s) not in the provided context
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet50.ResNet50_Weights); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.clip_grad_norm_); regenerating once
+[grounded] static checks failed (parses: code block 0: positional argument follows keyword argument (line 5)); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset, torch.utils.data.TensorDataset); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.detection.maskrcnn_resnet50_fpn); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.is_leaf); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.BatchNorm1d); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.Optimizer, torch.optim.SGD); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.Adagrad, torch.optim.Rprop, torch.optim.SGD, torch.optim.AdamW, torch.optim.functional); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.autograd, Tensor); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.v2); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.amp.GradScaler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Generator); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.clip_grad_value_); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler, torch.autocast); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Dropout, torch.nn.BatchNorm2d); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.save); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.retains_grad, torch.Tensor.register_hook); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.parameter.Buffer); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.attention.bias.causal_upper_left); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.is_contiguous); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.parallel.DistributedDataParallel); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader, torch.cuda.memory._record_memory_history, torch.cuda.memory._snapshot, torch.cuda.memory._dump_snapshot); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.get_num_threads); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.grad); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Conv1d, torch.nn.Conv3d); regenerating once
+[grounded] static checks failed (parses: code block 0: invalid syntax (line 2)); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.compiler.is_compiling); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.Normalize); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.fx.symbolic_trace); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.io.decode_image); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.algorithms.ddp_comm_hooks.powerSGD_hook.powerSGD_hook); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: at::native::cpu_fallback); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.amp.GradScaler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchaudio.functional.pitch_shift); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: tune.choice, ChoiceParameter, SearchSpace); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet50); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.RMSprop); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.load); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.fsdp.FullyShardedDataParallel); regenerating once
+c_grounded: 145/145 answered in 68s, judged in 108s
+[grounded] dropped 1 citation(s) not in the provided context
+[grounded] dropped 5 citation(s) not in the provided context
+c_write: 145/145 answered in 76s, judged in 95s
+[grounded] dropped 1 citation(s) not in the provided context
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+c_write_nothink: 145/145 answered in 46s, judged in 78s
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[grounded] dropped 1 citation(s) not in the provided context
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 2 model(s): Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.)
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] provider openai-compat failed (GenerationError: schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid)
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] openai/gpt-oss-120b error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+c_write14: 142/145 answered in 328s, judged in 156s
+    d04 GenerationError: all providers failed (openai-compat): schema validation failed after repair: 1 validation error for Answer
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_inva
+    d12 GenerationError: all providers failed (openai-compat): LLM call failed across 2 model(s): Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retr
+    e09 GenerationError: raw completion failed across all providers: LLM call failed across 2 model(s): Error code: 402 - This request would exceed your available credits given your current in-flight requests
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 2 model(s): Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.)
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[grounded] dropped 1 citation(s) not in the provided context
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 2 model(s): Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.)
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] tencent/hy4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] answered by fallback model tencent/hy4.1-flash
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+[llm] deepseek/deepseek-v4.1-flash error: APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
