@@ -1,8 +1,10 @@
 """Agentic benchmark: does the AGENT LOOP assemble complete answers?
 
 Usage:  python -m eval.run_agentic      (needs NEON_URL + an LLM key)
+        TORCHDOCS_AGENTIC_SET=v1 python -m eval.run_agentic   (the old 20-q set)
 
-Catalog / compare / recipe questions (eval/agentic_v1.jsonl) can't be scored
+Catalog / compare / recipe / internals questions (eval/agentic_<set>.jsonl,
+default v2, 75 questions) can't be scored
 by single-shot retrieval — their answer is spread across several pages, which
 is exactly what the agent loop (search → plan → search again → answer) is for.
 So we score the FINISHED answer's CITATIONS against expected_any: each group
@@ -15,8 +17,8 @@ pass). agentic_coverage − single_shot_coverage is the quantified value of the
 loop — if the loop assembles more of the catalog than one search, the number
 shows it; if not, that's an honest negative result.
 
-No LLM judge: coverage is an objective URL/substring match. Results →
-eval/results/agentic_v1.jsonl.
+No LLM judge: coverage is an objective URL/substring match. Means are printed
+per kind and overall. Results → eval/results/agentic_<set>.jsonl.
 """
 
 from __future__ import annotations
@@ -29,16 +31,17 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 EVAL = Path(__file__).parent
-QUESTIONS = EVAL / "agentic_v1.jsonl"
+EVAL_SET = os.environ.get("TORCHDOCS_AGENTIC_SET", "v2")
+QUESTIONS = EVAL / f"agentic_{EVAL_SET}.jsonl"
 
 # The full loop runs many LLM calls per question (plan → search → search →
 # answer) for BOTH the agentic and single-shot paths; on free-tier models the
-# 20-question set blows past a CI timeout on rate-limit backoff alone. LIMIT
+# full set blows past a CI timeout on rate-limit backoff alone. LIMIT
 # runs the first N questions so the loop-vs-single-shot delta is measurable in a
 # bounded run — raise it (or set 0 for all) once a faster provider is wired.
 LIMIT = int(os.environ.get("TORCHDOCS_AGENTIC_LIMIT", "0"))
 # a partial run must not overwrite (masquerade as) the full-set results file
-RESULTS = EVAL / "results" / (f"agentic_v1_first{LIMIT}.jsonl" if LIMIT else "agentic_v1.jsonl")
+RESULTS = EVAL / "results" / f"agentic_{EVAL_SET}{f'_first{LIMIT}' if LIMIT else ''}.jsonl"
 
 
 def citation_haystacks(answer) -> list[str]:
@@ -60,6 +63,22 @@ def answer_coverage(expected_any: list[list[str]], answer) -> float:
     return matched / len(expected_any)
 
 
+def kind_means(records: list[dict]) -> dict[str, tuple[int, float, float]]:
+    """{kind: (n, mean agentic, mean single-shot)}; failed questions are left out."""
+    by_kind: dict[str, list[dict]] = {}
+    for r in records:
+        if "error" not in r:
+            by_kind.setdefault(r["kind"], []).append(r)
+    return {
+        kind: (
+            len(rs),
+            sum(r["agentic_coverage"] for r in rs) / len(rs),
+            sum(r["single_shot_coverage"] for r in rs) / len(rs),
+        )
+        for kind, rs in by_kind.items()
+    }
+
+
 def main() -> int:
     load_dotenv()
     from agent.grounded import answer_grounded
@@ -72,14 +91,15 @@ def main() -> int:
     RESULTS.parent.mkdir(exist_ok=True)
     records, agentic_cov, single_cov = [], [], []
 
-    print(f"{'id':<6}{'kind':<10}{'agentic':<9}{'1-shot':<8}delta")
+    print(f"eval set: {EVAL_SET}  ({len(questions)} questions)")
+    print(f"{'id':<6}{'kind':<11}{'agentic':<9}{'1-shot':<8}delta")
     for q in questions:
         exp = q["expected_any"]
         try:
             a_ans = answer_agentic(q["question"])
             s_ans = answer_grounded(q["question"])
         except Exception as exc:  # noqa: BLE001 — record and continue, never lose the run
-            print(f"{q['id']:<6}{q['kind']:<10}failed: {type(exc).__name__}: {exc}")
+            print(f"{q['id']:<6}{q['kind']:<11}failed: {type(exc).__name__}: {exc}")
             records.append({"id": q["id"], "error": str(exc)})
             continue
         a_c, s_c = answer_coverage(exp, a_ans), answer_coverage(exp, s_ans)
@@ -87,7 +107,7 @@ def main() -> int:
         single_cov.append(s_c)
         delta = a_c - s_c
         flag = "  ✅" if delta > 0 else ("  ⚠️" if delta < 0 else "")
-        print(f"{q['id']:<6}{q['kind']:<10}{a_c:<9.2f}{s_c:<8.2f}{delta:+.2f}{flag}")
+        print(f"{q['id']:<6}{q['kind']:<11}{a_c:<9.2f}{s_c:<8.2f}{delta:+.2f}{flag}")
         records.append(
             {
                 "id": q["id"], "kind": q["kind"], "agentic_coverage": a_c,
@@ -100,6 +120,10 @@ def main() -> int:
         for r in records:
             out.write(json.dumps(r, ensure_ascii=False) + "\n")
     if agentic_cov:
+        print()
+        for kind, (kn, ka, ks) in kind_means(records).items():
+            print(f"{kind:<11}n={kn:<4}agentic={ka:.3f}  single-shot={ks:.3f}  "
+                  f"delta={ka - ks:+.3f}")
         n = len(agentic_cov)
         ma, ms = sum(agentic_cov) / n, sum(single_cov) / n
         print(f"\naggregate over {n}: agentic={ma:.3f}  single-shot={ms:.3f}  "
