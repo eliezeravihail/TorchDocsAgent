@@ -269,8 +269,11 @@ def _raw_completion(
     provider: str | None = None,
     client=None,
     timeout: float = 60.0,
+    quick: bool = False,
 ) -> str:
-    """Plain-text completion (no schema) — for short helper calls like translation.
+    """Plain-text completion (no schema) — for short helper calls.
+
+    quick: no hidden reasoning, short reply (see _request_options).
 
     Every provider's failure is wrapped in GenerationError so callers such as
     the planner (_plan) can catch one exception type and degrade gracefully.
@@ -284,7 +287,8 @@ def _raw_completion(
         for i, p in enumerate(chain):
             try:
                 return _raw_dispatch(
-                    prompt, system=system, provider=p, client=None, timeout=timeout
+                    prompt, system=system, provider=p, client=None, timeout=timeout,
+                    quick=quick,
                 )
             except Exception as exc:  # noqa: BLE001 — resilience across providers
                 last_exc = exc
@@ -292,7 +296,9 @@ def _raw_completion(
                 if i + 1 < len(chain):
                     print(f"[llm] raw provider {p} failed; trying {chain[i + 1]}", flush=True)
         raise GenerationError(f"raw completion failed across all providers: {last_exc}")
-    return _raw_dispatch(prompt, system=system, provider=provider, client=client, timeout=timeout)
+    return _raw_dispatch(
+        prompt, system=system, provider=provider, client=client, timeout=timeout, quick=quick
+    )
 
 
 def _raw_dispatch(
@@ -302,6 +308,7 @@ def _raw_dispatch(
     provider: str,
     client=None,
     timeout: float = 60.0,
+    quick: bool = False,
 ) -> str:
     if provider == "gemini":
         from google import genai
@@ -331,6 +338,7 @@ def _raw_dispatch(
                 {"role": "user", "content": prompt},
             ],
             json_mode=False,
+            quick=quick,
         )
         return response.choices[0].message.content or ""
 
@@ -401,14 +409,31 @@ def _compat_client(client, timeout: float):
 MAX_PRICE = {"prompt": 0.20, "completion": 0.60}
 
 
-def _price_cap(client) -> dict:
-    """Extra request kwargs: the price cap, for OpenRouter only (its own field)."""
-    if "openrouter.ai" not in str(getattr(client, "base_url", "")):
-        return {}
-    return {"extra_body": {"provider": {"max_price": MAX_PRICE}}}
+# The longest reply we accept, hidden reasoning included. Without a limit the host
+# sets aside credit for the longest reply the model could give, for every call in
+# flight, and a few users at once get "402" long before the balance is used up.
+MAX_TOKENS = 8000
+QUICK_MAX_TOKENS = 1000
 
 
-def _compat_complete(client, messages, *, retries: int = 3, json_mode: bool = False):
+def _request_options(client, quick: bool = False) -> dict:
+    """Extra request kwargs: length limit, and OpenRouter's own fields.
+
+    quick switches the model's hidden reasoning off. For short helper calls (name
+    the concept, pick from a list) it changed nothing in quality and took them
+    from several seconds to under one.
+    """
+    options: dict = {"max_tokens": QUICK_MAX_TOKENS if quick else MAX_TOKENS}
+    if "openrouter.ai" in str(getattr(client, "base_url", "")):
+        options["extra_body"] = {"provider": {"max_price": MAX_PRICE}}
+        if quick:
+            options["extra_body"]["reasoning"] = {"enabled": False}
+    return options
+
+
+def _compat_complete(
+    client, messages, *, retries: int = 3, json_mode: bool = False, quick: bool = False
+):
     """Run the model fallback chain with retries; return (response, json_mode).
 
     Walks _compat_models() so a rate-limited or retired model falls through to
@@ -426,7 +451,7 @@ def _compat_complete(client, messages, *, retries: int = 3, json_mode: bool = Fa
             kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
             try:
                 response = client.chat.completions.create(
-                    model=model, messages=messages, **kwargs, **_price_cap(client)
+                    model=model, messages=messages, **kwargs, **_request_options(client, quick)
                 )
                 if not getattr(response, "choices", None):
                     # OpenRouter can return HTTP 200 whose body carries an
@@ -455,6 +480,9 @@ def _compat_complete(client, messages, *, retries: int = 3, json_mode: bool = Fa
                     _set_cooldown(f"model:{model}", MODEL_COOLDOWN_404)
                     print(f"[llm] {model} unavailable (404); trying next model")
                     break
+                if quick and status in (400, 422):
+                    quick = False  # this model cannot run without reasoning
+                    continue
                 if json_mode and status in (400, 422):
                     json_mode = False  # host rejected JSON mode — prompt+repair covers it
                     continue
@@ -612,7 +640,7 @@ def _stream_compat(client, messages, *, json_mode: bool) -> str:
     model = _skip_cooling(_compat_models(), "model")[0]
     kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
     stream = client.chat.completions.create(
-        model=model, messages=messages, stream=True, **kwargs, **_price_cap(client)
+        model=model, messages=messages, stream=True, **kwargs, **_request_options(client)
     )
     buf, last = [], ""
     for chunk in stream:

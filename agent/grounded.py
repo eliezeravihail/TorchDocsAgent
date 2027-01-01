@@ -52,6 +52,8 @@ SEARCH_URL = "https://docs.pytorch.org/docs/stable/search.html?q="
 
 def _section_body(section: dict) -> str:
     content = section.get("content", "")
+    if section.get("passages"):  # chosen to fit a budget already (index.retrieve.read_pages)
+        return content
     limit = FULL_PAGE_CHAR_LIMIT if section.get("full_page") else SECTION_CHAR_LIMIT
     if len(content) <= limit:
         return content
