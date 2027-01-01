@@ -5,9 +5,9 @@ import json
 from ingest.crawl import save_page
 from scripts.generate_glosses import (
     GLOSS_MAX_CHARS,
-    api_pages,
     batch_prompt,
     compact,
+    doc_pages,
     page_excerpt,
     parse_glosses,
     pending_pages,
@@ -87,7 +87,7 @@ def test_page_excerpt_ignores_link_targets():
     assert a == b and "github" not in a
 
 
-def test_api_pages_skips_stubs_and_utility_pages(tmp_path):
+def test_doc_pages_skips_stubs_and_utility_pages(tmp_path):
     base = "https://docs.pytorch.org/docs/stable/"
     text = "Applies an affine linear transformation to the incoming data. " * 2
     for name, body in {
@@ -96,6 +96,14 @@ def test_api_pages_skips_stubs_and_utility_pages(tmp_path):
         "genindex": text,
     }.items():
         save_page(f"{base}{name}.html", "core", f"<main><p>{body}</p></main>", tmp_path)
-    pages = api_pages(tmp_path)
+    pages = doc_pages(tmp_path)
     assert [p["url"] for p in pages] == [f"{base}generated/torch.nn.Linear.html"]
     assert pages[0]["source"]
+
+
+def test_doc_pages_covers_tutorials_and_guides(tmp_path):
+    text = "Learn to train a small image classifier, step by step, from data to accuracy. " * 2
+    for url in ("https://docs.pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html",
+                "https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html"):
+        save_page(url, "x", f"<main><p>{text}</p></main>", tmp_path)
+    assert len(doc_pages(tmp_path)) == 2
