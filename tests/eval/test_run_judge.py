@@ -107,3 +107,16 @@ def test_judge_answer_uses_the_raw_completion_path():
     scores = judge_answer("q?", "[1] ctx", answer, provider="openai-compat", client=FakeCompat())
     assert scores.citation_correctness.score == 4
     assert "q?" in captured["user"] and "[1] ctx" in captured["user"]
+
+
+def test_judge_model_is_scoped_to_the_judge_call(monkeypatch):
+    import os
+
+    from eval.run_judge import _judge_model_env
+
+    monkeypatch.setenv("TORCHDOCS_OPENAI_COMPAT_MODEL", "answerer")
+    monkeypatch.setenv("TORCHDOCS_JUDGE_MODEL", "judge")
+    with _judge_model_env() as provider:
+        assert provider == "openai-compat"
+        assert os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] == "judge"
+    assert os.environ["TORCHDOCS_OPENAI_COMPAT_MODEL"] == "answerer"
