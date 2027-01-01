@@ -119,9 +119,10 @@ Each choice is a trade-off decided against measurements, not assumed:
   0.3–0.5 s per query, so it was **removed**.
 - **Cost-aware routing.** A zero-LLM-call heuristic sends only multi-source
   questions (catalog / compare / recipe / internals) to the expensive agent
-  loop and everything else to a single-shot pass — the loop's measured value is
-  real only there (coverage **0.42 vs 0.17** single-shot; n=6, catalog questions
-  only). An answer
+  loop and everything else to a single-shot pass. Measured over 20 multi-source
+  questions, coverage is **0.61 with the loop vs 0.53** single-shot. All of the
+  gain is on catalog questions (0.38 vs 0.19, n=8); compare and recipe
+  questions tie (n=6 each). An answer
   that comes back with no citations escalates to the loop. Held-out routing
   accuracy is 0.80 (n=20).
 - **An agent loop that stops when it stops learning.** The planner drives the
@@ -147,16 +148,15 @@ oversold — the judge set in particular is still small.
 
 | Metric | Value | How it was measured |
 |---|---|---|
-| Corpus | **18,393 chunks / 4,517 pages** | Indexed pages across `core` (3,435), `vision` (535), `tutorials` (287), `audio` (260); [`eval/index_manifest.jsonl`](eval/index_manifest.jsonl). |
-| Retrieval | **recall@8 0.79**, MRR 0.62 | Hybrid (pgvector + tsvector, RRF) over a 100-question set; [`eval/results/retrieval_v1.jsonl`](eval/results/retrieval_v1.jsonl). |
-| Answer quality | **faithfulness 0.95**, relevance 1.00, citation 0.78 (overall 0.91) | LLM-as-judge on **n=10** (v1 sample) — a relative gauge, not an absolute grade (same-family judge; see [PLAN.md](PLAN.md) M4). |
-| Latency | **p50 ≈ 6 s**, p95 51 s, max 78 s | End-to-end question→answer, n=10. The tail is free-tier LLM rate-limiting, not the retrieval pipeline. |
+| Corpus | **25,501 chunks / 4,713 pages** | Indexed pages across `core` (3,640), `vision` (532), `tutorials` (284), `audio` (257); [`eval/index_manifest.jsonl`](eval/index_manifest.jsonl). |
+| Retrieval | **recall@8 0.88**, MRR 0.66 | Hybrid (pgvector + tsvector, RRF) over a 100-question set; [`eval/results/retrieval_v1.jsonl`](eval/results/retrieval_v1.jsonl). |
+| Answer quality | **faithfulness 0.99**, relevance 1.00, citation 0.95 (overall 0.98) | LLM-as-judge on **n=30**; answers by DeepSeek V4.1 Flash, graded by gpt-oss-120b. A relative gauge, not an absolute grade; [`judge_v1_first30.jsonl`](eval/results/judge_v1_first30.jsonl). |
+| Latency | **p50 2.7 s**, p95 8.7 s, max 10 s | Question→answer on the single-shot path, n=30. |
 
-Two honest caveats worth keeping in view: the reranker was **removed** because
+One caveat worth keeping in view: the reranker was **removed** because
 an ablation showed it barely moved retrieval (recall@8 0.81 with vs 0.79
-without, MRR 0.62 either way — [`retrieval_v1_norerank.jsonl`](eval/results/retrieval_v1_norerank.jsonl)),
-and the latency tail is dominated by a single slow free-tier LLM call, which a
-timeout+failover or a paid provider would cap.
+without, MRR 0.62 either way — [`retrieval_v1_norerank.jsonl`](eval/results/retrieval_v1_norerank.jsonl)).
+That ablation predates the current index.
 
 ## Building the index
 

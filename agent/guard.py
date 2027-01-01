@@ -60,7 +60,11 @@ def looks_english(text: str) -> bool:
 #   on-topic (v0 eval, 15q):     0.143–0.305
 #   borderline ML-adjacent (en): 0.214–0.255  (allowed — the docs can serve them)
 #   off-topic incl. injections:  0.371–0.545  (all blocked at this threshold)
-# 0.35 sits between the worst on-topic (0.305) and the best off-topic (0.371).
+# Re-measured 2027-01-01 on 100 + 100 questions: on-topic max 0.315, but the
+# groups overlap. Only 13 of 100 off-topic questions are farther than 0.35
+# (31 at 0.32); TensorFlow/Keras and React questions land close to the docs. So
+# this is a cheap filter for the far-off, not a topic classifier; the rest are
+# handled by the grounded prompt, which answers only from the docs.
 # Re-run the "Calibrate guard" workflow after major corpus changes.
 DEFAULT_TOPICALITY_MAX_DISTANCE = 0.35
 
