@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-from eval.run_agentic import answer_coverage
+from eval.run_agentic import answer_coverage, kind_means
 
 
 def _answer(*urls):
@@ -37,3 +37,13 @@ def test_alternatives_within_a_group_count():
 
 def test_no_citations_is_zero_not_crash():
     assert answer_coverage([["crossentropyloss"]], _answer()) == 0.0
+
+
+def test_kind_means_groups_by_kind_and_skips_failures():
+    records = [
+        {"kind": "catalog", "agentic_coverage": 1.0, "single_shot_coverage": 0.5},
+        {"kind": "catalog", "agentic_coverage": 0.5, "single_shot_coverage": 0.5},
+        {"kind": "recipe", "agentic_coverage": 0.0, "single_shot_coverage": 1.0},
+        {"id": "n01", "error": "boom"},
+    ]
+    assert kind_means(records) == {"catalog": (2, 0.75, 0.5), "recipe": (1, 0.0, 1.0)}

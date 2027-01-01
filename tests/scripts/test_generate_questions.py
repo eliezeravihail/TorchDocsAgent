@@ -80,7 +80,7 @@ def test_no_eval_question_is_in_the_index_or_the_prompt():
 
     evals = {
         norm(json.loads(line)["question"])
-        for name in ("questions_v0", "questions_v1", "agentic_v1")
+        for name in ("questions_v0", "questions_v1", "questions_v2", "agentic_v1", "agentic_v2")
         for line in Path("eval", f"{name}.jsonl").open()
     }
     indexed = {norm(q) for line in QUESTIONS_PATH.open() for q in json.loads(line)["questions"]}
