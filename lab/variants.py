@@ -190,27 +190,34 @@ def _llm_json(prompt: str, system: str):
         return None
 
 
+# The model must not use what it already knows about PyTorch: a real deployment has
+# documentation the model never saw. So it only sees the question and what the
+# first search returned, and may name only things that appear there.
 REWRITE = (
-    "You turn a question about PyTorch into search queries for its documentation. The "
-    "user may not know the official names. Reply with ONLY a json list of 3 short English "
-    "queries: first the exact API names most likely to answer it, then the question in the "
-    "documentation's own words, then a different angle on it."
+    "You improve a documentation search. You get a question and the headings the first "
+    "search returned. Treat the product as unknown to you: do not name an API, class or "
+    "function unless it appears in the question or the headings. Reply with ONLY a json "
+    "list of 3 short English search queries: the question's core need in a few plain "
+    "words, the same need in other words (synonyms), and one that uses the vocabulary of "
+    "the most relevant headings."
 )
 
 
 @lru_cache(4096)
-def _queries(question: str) -> tuple[str, ...]:
-    got = _llm_json(question, REWRITE)
+def _queries(question: str, headings: str) -> tuple[str, ...]:
+    got = _llm_json(f"Question: {question}\n\nHeadings:\n{headings}", REWRITE)
     return tuple(str(q) for q in got[:3]) if isinstance(got, list) else ()
 
 
 def multi_query(question: str, base, n: int = 20) -> list[dict]:
-    lists = [base(q)[:n] for q in (question, *_queries(question))]
+    first = base(question)[:n]
+    headings = "\n".join(p["heading_path"] or p["page_title"] for p in first[:12])
+    lists = [first] + [base(q)[:n] for q in _queries(question, headings)]
     return dedup(fuse(lists, [1.5] + [1.0] * (len(lists) - 1)))
 
 
 PICK = (
-    "You choose documentation pages. Given a question and numbered pages, reply with ONLY "
+    "You choose documentation pages by what their text says, not by what you know. Given a question and numbered pages, reply with ONLY "
     "a json list of the numbers of the pages that help answer it, the most useful first, "
     "at most 8."
 )
