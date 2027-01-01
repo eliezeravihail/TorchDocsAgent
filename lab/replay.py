@@ -11,8 +11,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from index.retrieve import retrieve
-from lab.variants import POINTER_COLUMNS, _rows, _vec, clean, low
+from lab.variants import POINTER_COLUMNS, _rows, _vec, clean, fuse, interleave
 
 SETS = Path(__file__).parent / "sets"
 
@@ -78,20 +77,67 @@ def shared(q, budget: int, tidy: bool = False):
     return fill(pool, budget, set(), tidy)
 
 
+def _by_query(q, words: bool) -> tuple[list[list[dict]], list[str]]:
+    """Chunks of the picked pages, ranked separately by every query (and its words)."""
+    urls, chunks, picked = pages_of(q)
+    lists = []
+    for text in (q["question"], *q["concepts"]):
+        lists.append(_rows(f"select {POINTER_COLUMNS}, embedding <=> %(v)s::vector as d from "
+                           "chunks where url = any(%(u)s) order by d limit 40",
+                           {"v": _vec(text), "u": urls}))
+        if words:
+            lists.append(_rows(
+                f"select {POINTER_COLUMNS}, ts_rank_cd(tsv, t, 1) as s from chunks, to_tsquery("
+                "'simple', replace(plainto_tsquery('english', %(q)s)::text, '&', '|')) t "
+                "where tsv @@ t and url = any(%(u)s) order by s desc limit 40",
+                {"q": text, "u": urls}))
+    return lists, picked
+
+
+def ranked(q, budget: int, how: str, words: bool = False, keep: int = 99):
+    """Picked chunks first (the best `keep`), then the page chunks by fused rank or in turns."""
+    lists, picked = _by_query(q, words)
+    pool = fuse(lists) if how == "fuse" else interleave(lists)
+    first = [r for k in picked[:keep] for r in pool if r["chunk_key"] == k]
+    keys = {r["chunk_key"] for r in first}
+    return fill(first + [r for r in pool if r["chunk_key"] not in keys], budget, set(), True)
+
+
+def neighbours(q, budget: int):
+    """shared, but each taken chunk brings the one after it on the page."""
+    urls, chunks, picked = pages_of(q)
+    order = {u: [r["chunk_key"] for r in _rows(
+        f"select {POINTER_COLUMNS}, id from chunks where url = %(u)s order by id", {"u": u})]
+        for u in urls}
+    rows = {r["chunk_key"]: r for u in urls for r in chunks[u]}
+    pool = sorted(rows.values(), key=lambda r: (r["chunk_key"] not in picked, r["score"]))
+    out = []
+    for r in pool:
+        out.append(r)
+        at = order[r["url"]].index(r["chunk_key"])
+        if at + 1 < len(order[r["url"]]):
+            out.append(rows[order[r["url"]][at + 1]])
+    return fill(list({r["chunk_key"]: r for r in out}.values()), budget, set(), True)
+
+
 def picked_only(q):
     _, chunks, picked = pages_of(q)
     return [r for rows in chunks.values() for r in rows if r["chunk_key"] in picked]
 
 
+B = 24000
 WAYS = {
-    "today top 8": lambda q: retrieve(q["question"], k=8),
-    "one ranking top 8": lambda q: low(q["question"])[:8],
-    "picked chunks": picked_only,
-    **{f"page {n}x{c}{' tidy' * t}": (lambda q, n=n, c=c, t=t: per_page(q, n, c, t))
-       for t in (False, True)
-       for n, c in ((6, 3000), (6, 4500), (6, 7000), (10, 3000), (4, 7000), (10, 4500))},
-    **{f"shared {b}{' tidy' * t}": (lambda q, b=b, t=t: shared(q, b, t))
-       for t in (False, True) for b in (12000, 18000, 24000, 32000)},
+    "shared tidy": lambda q: shared(q, B, True),
+    "fuse tidy": lambda q: ranked(q, B, "fuse"),
+    "turns tidy": lambda q: ranked(q, B, "turns"),
+    "fuse words tidy": lambda q: ranked(q, B, "fuse", True),
+    "turns words tidy": lambda q: ranked(q, B, "turns", True),
+    "turns keep4 tidy": lambda q: ranked(q, B, "turns", keep=4),
+    "fuse keep4 tidy": lambda q: ranked(q, B, "fuse", keep=4),
+    "fuse keep0 tidy": lambda q: ranked(q, B, "fuse", keep=0),
+    "neighbours tidy": lambda q: neighbours(q, B),
+    "shared 40000 tidy": lambda q: shared(q, 40000, True),
+    "shared 60000 tidy": lambda q: shared(q, 60000, True),
 }
 
 
