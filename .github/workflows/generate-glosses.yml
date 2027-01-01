@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "LLM provider. openai-compat = OpenRouter (hy4.1-flash with credit
+        description: "LLM provider. openai-compat = OpenRouter (deepseek-v4.1-flash with credit
           carries the full corpus); gemini free = 20 req/day per model. A failed
           provider falls through to the other (both keys set)."
         type: choice
@@ -30,11 +30,11 @@ on:
       model:
         description: "OpenRouter slugs (fallback chain) — used when provider
           is openai-compat or as the cross-provider fallback. Primary is PAID
-          hy4.1-flash (spends account credit): the :free tier throttles hard
+          deepseek-v4.1-flash (spends account credit): the :free tier throttles hard
           and made the questions pass crawl for hours; paid removes the cap.
           openrouter/free (whatever is free now) is the fallback."
         type: string
-        default: "tencent/hy4.1-flash,openrouter/free"
+        default: "deepseek/deepseek-v4.1-flash,tencent/hy4.1-flash,openrouter/free"
       limit:
         description: "cover at most N pages per pass this run (0 = all remaining)"
         type: string
