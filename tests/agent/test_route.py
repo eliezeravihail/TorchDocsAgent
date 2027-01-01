@@ -77,25 +77,3 @@ def test_the_first_answer_may_report_missing_but_the_last_may_not(monkeypatch):
     assert grounded.answer_from_sections("q", [SECTION], check_coverage=True).missing == ["more"]
     assert grounded.answer_from_sections("q", [SECTION]).missing == []
     assert grounded.COVERAGE_SYSTEM in seen[0] and grounded.COVERAGE_SYSTEM not in seen[1]
-
-
-def test_the_loop_searches_the_missing_parts_before_planning(monkeypatch):
-    from agent import loop
-
-    queries = []
-
-    def fake_search(q, library=None, kind=None, k=8):
-        queries.append(q)
-        found = {"url": f"https://d/{q}", "anchor": "", "heading_path": q}
-        return {"query": q, "sections": [found], "titles": [q]}
-
-    monkeypatch.setattr("agent.tools.search_docs", fake_search)
-    monkeypatch.setattr(loop, "_plan", lambda *a: {"action": "answer"})
-    got = {}
-    monkeypatch.setattr(
-        "agent.grounded.answer_from_sections",
-        lambda q, s, **kw: got.update(sections=s) or Answer(answer_md="ok"),
-    )
-    loop.answer_agentic("q", sections=[SECTION], missing=["a", "b", "c", "d"])
-    assert queries == ["a", "b", "c"]  # not the raw question again, and capped
-    assert got["sections"][0] == SECTION and len(got["sections"]) == 4

@@ -290,5 +290,15 @@ def test_read_pages_takes_a_passage_repeated_on_an_alias_page_once():
     assert a["content"] == "## H\n\nsame text" and b["content"] == "## H\n\nonly here"
 
 
+def test_read_pages_names_the_sections_it_left_out():
+    rows = [
+        _chunk_row("a1", "A", "shown", 1, 0.1, heading="Page > Normal"),
+        _chunk_row("a2", "A", "left out " * 30, 2, 0.5, heading="Page > Beta"),
+        _chunk_row("a3", "A", "left out too " * 30, 3, 0.6, heading="Page > Beta"),
+    ]
+    [section] = _read(rows, [("a1", "A")], budget=50)
+    assert section["content"] == "## Normal\n\nshown\n\nOther sections of this page: Beta"
+
+
 def test_read_pages_with_nothing_picked():
     assert _read([], []) == []

@@ -17,7 +17,6 @@ from agent.schemas import Answer, Referral
 
 BUDGETS = {"search_docs": 6, "read_page": 2, "ask_source": 1}
 MAX_STEPS = sum(BUDGETS.values()) + 2
-MAX_MISSING = 3  # searches taken from a first attempt's `missing` list
 
 # Stop when the loop stops LEARNING. A weak planner on a slow free-tier model
 # tends to re-issue near-identical searches — each one a full LLM round-trip
@@ -102,42 +101,27 @@ def _humanize(line: str) -> str:
 
 
 def answer_agentic(
-    question: str,
-    provider: str | None = None,
-    client=None,
-    progress=None,
-    sections: list[dict] | None = None,
-    missing: list[str] | None = None,
+    question: str, provider: str | None = None, client=None, progress=None
 ) -> Answer:
-    """Run the tool loop and return a grounded Answer.
-
-    agent/route.py continues a first attempt here: it passes the `sections` of
-    the first search and the queries for what they were `missing`.
-    """
+    """Run the tool loop and return a grounded Answer."""
     from agent.grounded import answer_from_sections
     from agent.tools_exec import do_search, execute_tool
 
     budgets = dict(BUDGETS)
-    first_queries = (missing or [])[:MAX_MISSING] if sections else [question]
-    sections = list(sections or [])
+    sections: list[dict] = []
     referrals: list[Referral] = []
-    seen_urls: set[str] = {s["url"] + s.get("anchor", "") for s in sections}
+    seen_urls: set[str] = set()
     transcript: list[str] = []
 
     def emit_last():  # surface the step we just recorded, in the UI's grey trace
         if progress and transcript:
             progress(_humanize(transcript[-1]))
 
-    if sections:  # the planner must know what the first attempt already has
-        budgets["search_docs"] -= 1
-        titles = [s.get("heading_path", "") for s in sections]
-        transcript.append(f"search_docs({question!r}) → {titles[:5]}")
-    # run the searches we already know we need (the raw question, or what the
-    # first attempt was missing) without spending a planner call on them
-    for query in first_queries:
-        budgets["search_docs"] -= 1
-        do_search(query, None, sections=sections, seen_urls=seen_urls, transcript=transcript)
-        emit_last()
+    # always retrieve once for the raw question — never depend on a (possibly
+    # rate-limited) planner call just to do the obvious first search
+    budgets["search_docs"] -= 1
+    do_search(question, None, sections=sections, seen_urls=seen_urls, transcript=transcript)
+    emit_last()
 
     stagnant = 0
     for _ in range(MAX_STEPS):
