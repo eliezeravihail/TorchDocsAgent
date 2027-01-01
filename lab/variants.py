@@ -172,8 +172,13 @@ def rerank(question: str, cands: list[dict], model: str, prior: float = 0.0) -> 
 
 
 def candidates(question: str, n: int = 30) -> list[dict]:
-    """A wide, varied list for a reranker: both channels, one chunk per page."""
-    return by_kind(question, bm25, n=20)[:n]
+    """The best search so far, as a longer list: one chunk per page."""
+    return low(question)[:n]
+
+
+def low(question: str) -> list[dict]:
+    """Winner of 01-search-channels: one ranking, keywords at half weight."""
+    return one_pool(question, bm25, w=0.5)
 
 
 # --- a cheap LLM -------------------------------------------------------------
@@ -260,6 +265,8 @@ SEARCH = {
     "bm25": _v(lambda q: by_kind(q, bm25)),
     "onepool_bm25": _v(lambda q: one_pool(q, bm25)),
     "onepool_bm25_low": _v(lambda q: one_pool(q, bm25, w=0.5)),
+    "low_w25": _v(lambda q: one_pool(q, bm25, w=0.25)),
+    "low_w75": _v(lambda q: one_pool(q, bm25, w=0.75)),
     # reranking
     "minilm": _v(lambda q: rerank(q, candidates(q), MINILM)),
     "minilm_mix": _v(lambda q: rerank(q, candidates(q), MINILM, prior=1.0)),
@@ -268,9 +275,8 @@ SEARCH = {
     "ettin32": _v(lambda q: rerank(q, candidates(q), ETTIN32)),
     "ettin32_mix": _v(lambda q: rerank(q, candidates(q), ETTIN32, prior=1.0)),
     # a cheap LLM call before or after the search
-    "llm_multi": _v(lambda q: multi_query(q, lambda x: by_kind(x, bm25))),
-    "llm_multi_old": _v(lambda q: multi_query(q, lambda x: retrieve(x, k=20))),
+    "llm_multi": _v(lambda q: multi_query(q, low)),
     "llm_pick": _v(lambda q: llm_pick(q, candidates(q))),
     "llm_multi_pick": _v(
-        lambda q: llm_pick(q, multi_query(q, lambda x: by_kind(x, bm25))[:30])),
+        lambda q: llm_pick(q, multi_query(q, low)[:30])),
 }
