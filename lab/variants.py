@@ -217,7 +217,8 @@ def multi_query(question: str, base, n: int = 20) -> list[dict]:
 
 
 PICK = (
-    "You choose documentation pages by what their text says, not by what you know. Given a question and numbered pages, reply with ONLY "
+    "You choose documentation pages by what their text says, not by what you know. Given "
+    "a question and numbered pages, reply with ONLY "
     "a json list of the numbers of the pages that help answer it, the most useful first, "
     "at most 8."
 )
