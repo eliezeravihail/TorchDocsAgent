@@ -27,12 +27,13 @@ from statistics import mean, median
 from eval.run_retrieval import group_rank
 from lab.search import OUT, load
 from lab.stats import sign_test
-from lab.variants import _concepts, low
+from lab.variants import _allow_no_thinking, _concepts, low
 
 JUDGE = "openai/gpt-oss-120b"
 METER: ContextVar[dict | None] = ContextVar("meter", default=None)
 SEARCH_FN: ContextVar = ContextVar("search_fn", default=None)
-WORKERS = 12
+WORKERS = int(os.environ.get("LAB_WORKERS", "8"))
+SPENT = [0.0]  # USD, judge included
 
 
 def pmap(fn, items):
@@ -55,6 +56,7 @@ def install() -> None:
 
     def counted(*a, **kw):
         response, mode = real_llm(*a, **kw)
+        SPENT[0] += getattr(getattr(response, "usage", None), "cost", 0) or 0
         if (m := METER.get()) is not None:
             u = getattr(response, "usage", None)
             with lock:
@@ -184,6 +186,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=0)
     a = p.parse_args()
     install()
+    _allow_no_thinking()
     low("warm up")  # build the keyword index once, before the threads start
     OUT.mkdir(exist_ok=True)
     questions = []
@@ -207,7 +210,7 @@ def main() -> None:
         results[name] = rows
         (OUT / f"agents_{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         print(f"{name}: {len(ok)}/{len(rows)} answered in {mid - started:.0f}s, "
-              f"judged in {time.time() - mid:.0f}s", flush=True)
+              f"judged in {time.time() - mid:.0f}s, ${SPENT[0]:.2f} so far", flush=True)
         for r in rows:
             if "error" in r:
                 print("   ", r["id"], r["error"][:200])
@@ -239,11 +242,15 @@ def report(results: dict[str, list[dict]]) -> None:
               f"+{up} -{down} p={sign_test(up, down):.3f}")
     print("\nsteps by kind (found / answered):")
     for name, rows in results.items():
-        kinds = sorted({r["kind"] for r in rows if r.get("set") == "steps"})
+        kinds = sorted({r["kind"] for r in rows if r.get("set") == "steps" and "kind" in r})
         print(f"{name:<16}" + "  ".join(
             f"{k} {fmt(score(rows, 'found', set='steps', kind=k))}/"
             f"{fmt(score(rows, 'answered', set='steps', kind=k))}" for k in kinds))
 
 
 if __name__ == "__main__":
-    main()
+    # through the imported module: run as a script this file would exist twice, and the
+    # designs (which import lab.agents) would record into the other copy's variables
+    from lab.agents import main as run
+
+    run()

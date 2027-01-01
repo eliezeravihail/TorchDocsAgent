@@ -197,10 +197,13 @@ def _allow_no_thinking() -> None:
     plain = llm._price_cap
 
     def with_reasoning(client):
-        extra = plain(client)
+        # a ceiling on the reply: without it the host reserves credit for the longest
+        # possible answer of every running call, and parallel runs hit "402"
+        extra = {**plain(client), "max_tokens": 6000 if THINK.get() else 2000}
         if THINK.get():
             return extra
-        return {"extra_body": {**extra.get("extra_body", {}), "reasoning": {"enabled": False}}}
+        return {"extra_body": {**extra.get("extra_body", {}), "reasoning": {"enabled": False}},
+                "max_tokens": extra["max_tokens"]}
 
     llm._price_cap = with_reasoning
 
