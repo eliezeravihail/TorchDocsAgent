@@ -2969,3 +2969,120 @@ app               -       1.000    3.8    145.6  0.0        +0 -0 p=1.000
 
 steps by kind (found / answered):
 app             
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4827.73it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.autocast); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.clip_grad_value_); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: nn.Module.requires_grad_, torchvision.models.resnet18, torch.nn.Linear, torch.optim.SGD); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.float16); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.state_dict); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.Optimizer.load_state_dict); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.utils.clip_grads_with_norm_); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.train, torch.nn.Module.state_dict, torch.save); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.serialization.add_safe_globals, torch.save); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.Tensor.is_leaf); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.to, torch.optim.SGD); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.attention.bias.CausalBias); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader, torch.utils.data.Dataset); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.parallel.DistributedDataParallel); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: PYTORCH_ALLOC_CONF); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.mm, torch.bmm, torch.Tensor.sum); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.memory._snapshot); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.BatchNorm2d); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[llm] provider openai-compat failed (GenerationError: LLM call failed across 1 model(s): Error code: 429 - Provider returned error)
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.SGD, torch.optim.SGD.step); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.nn.Module.load_state_dict, torch.nn.Module.state_dict); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.transforms.Normalize); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.ops.StochasticDepth); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.quantization.MobileNet_V2_QuantizedWeights, torchvision.models.quantization.MobileNet_V3_Large_QuantizedWeights); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchaudio.functional.vad); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchaudio.transforms.ComputeDeltas); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.lr_scheduler.LRScheduler); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.ao.quantization.quantize_fx.prepare_fx, torch.ao.quantization.quantize_fx.convert_fx); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.compile); regenerating once
+[route] looking again, missing: ['selective CPU fallback for MPS backend single operator', 'torch.library fallback MPS device dispatch key']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.library); regenerating once
+app: 80/80 answered in 944s, judged in 268s, $0.00 so far
+
+design          gap found    gap answ.    grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+app             0.863        0.861          -         -      3.4    85.1   0.0        +0 -0 p=1.000
+
+steps by kind (found / answered):
+app             
