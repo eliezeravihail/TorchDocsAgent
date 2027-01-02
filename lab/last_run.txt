@@ -2588,3 +2588,384 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/statistics.py", line 432, in mean
     raise StatisticsError('mean requires at least one data point')
 statistics.StatisticsError: mean requires at least one data point
+
+set v2, 100 questions, k=8
+variant             recall  MRR     better  worse   p      sec    by type
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11717.25it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+base                0.790   0.595   0       0       1.000  0.04   api=0.88  code=0.65  guide=0.73
+
+set agentic_v2, 75 questions, k=8
+variant             recall  MRR     better  worse   p      sec    by type
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11887.13it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+base                0.592   0.624   0       0       1.000  0.04   catalog=0.70  compare=0.52  internals=0.60  recipe=0.53
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11003.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[gather] helper call failed (JSONDecodeError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+found_only: 175/175 answered in 1230s, judged in 0s, $0.00 so far
+
+design          v2 found     v2 answ.     agentic_v2 foundagentic_v2 answ.grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+found_only      0.970          -          0.854          -            -         -      1.9    51.2   0.0        +0 -0 p=1.000
+
+steps by kind (found / answered):
+found_only      
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10692.90it/s]
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Sampler, torch.utils.data.BatchSampler); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.accelerator.current_accelerator, torch.rand); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.futures.Future.value); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributions.Distribution); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.amp.GradScaler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.cuda.amp.GradScaler, torch.amp.GradScaler); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.DataLoader); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.onnx.export); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.lr_scheduler.LRScheduler); regenerating once
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.utils.data.Dataset, torch.utils.data.IterableDataset); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.save); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.get_model, torchvision.models.get_weight); regenerating once
+single_old: 40/40 answered in 183s, judged in 134s, $0.00 so far
+
+design          steps found  steps answ.  grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+single_old      0.569        0.385          -         -      1.3    29.2   0.0        +0 -0 p=1.000
+
+steps by kind (found / answered):
+single_old      compare 0.552/0.583  compose 0.644/0.353  howworks 0.667/0.381  list 0.400/0.279
+[embed] loading BAAI/bge-small-en-v1.5 (first run downloads ~130MB)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10888.04it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] openai-compat base_url=https://openrouter.ai/api/v1 models=['particle-ai/particle-1:free']
+[gather] helper call failed (JSONDecodeError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: ['Hugging Face Trainer gradient_accumulation_steps']
+[route] looking again, missing: sources
+[route] looking again, missing: sources
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet50); regenerating once
+[route] looking again, missing: ['DistributedDataParallel 4-bit gradient compression argument', '4-bit gradient compression PyTorch DDP']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: sources
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: ['PyTorch equivalent of pmap sharding constraints', 'torch.device_put annotation equivalent', 'JAX pmap sharding constraints in PyTorch']
+[route] looking again, missing: ['Weights & Biases sweep configuration PyTorch', 'wandb sweep learning rate search space']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchvision.models.resnet50); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[route] looking again, missing: sources
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[route] looking again, missing: ['PyTorch release schedule next version', 'PyTorch upcoming version features guarantee']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free rate-limited; trying next model
+[gather] helper call failed (GenerationError), skipped
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: sources
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: ['torch.nn.RetentionLayer', 'RetentionLayer parameters retentive network PyTorch']
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.optim.SGD); regenerating once
+[route] looking again, missing: ['torchvision.models.yolov8', 'YOLOv8 COCO weights torchvision']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: ['torchaudio pretrained pipeline Hebrew speech recognition', 'torchaudio VoxPopuli ASR Hebrew', 'torchaudio pipelines word error rate benchmark']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Rate limit exceeded: free-models-per-min. 
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[route] looking again, missing: ['PyTorch ONNX TensorRT calibration configuration', 'ONNX exporter TensorRT INT8 calibrator Jetson', 'TensorRT builder precision modes FP16 INT8']
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.distributed.fsdp.fully_shard); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torchaudio.pipelines); regenerating once
+[llm] particle-ai/particle-1:free error: RateLimitError: Error code: 429 - Provider returned error
+[grounded] static checks failed (symbols: symbols listed but not in answer: torch.onnx.export); regenerating once
+app: 25/25 answered in 494s, judged in 84s, $0.00 so far
+
+design          grounded  refused  calls  sec    cent/100q  p(answ.) vs first
+app               -       1.000    3.8    145.6  0.0        +0 -0 p=1.000
+
+steps by kind (found / answered):
+app             
