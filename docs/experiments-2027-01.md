@@ -60,6 +60,27 @@ The page was found but the passage was not in the context: page-level recall had
 | one search, then the loop if something is missing | deepseek-v4.1-flash | 0.72 | 0.88 | 7.8 |
 | planned searches with a review after each, 2 rounds | deepseek-v4.1-flash | 0.88 | 0.92 | 34.9 |
 | concept + pick, chunks only | deepseek-v4.1-flash | 0.70 | 0.84 | 4.6 |
-| concept + pick + read (one round) | particle-1, free, no reasoning | **0.89** | see below | – |
+| one search, today's context | particle-1, free, no reasoning | 0.39 | – | – |
+| concept + pick + read (one round) | particle-1, free, no reasoning | **0.89** | – | – |
+| the shipped flow (with the second look) | particle-1, free, no reasoning | – | **0.86** | – |
+
+The paid credit ran out midway, so the last three rows use a free model, the same for all three. Its queueing makes the timing meaningless; the flow's latency with the app's model still has to be measured.
 
 The 25 questions without an answer in the docs: every flow said so for all of them, except the single search, which invented 2 answers in one of its two runs.
+
+## The held-out check
+
+Run once, after the design was final:
+
+| set | n | search alone | the new flow | better / worse |
+|---|---|---|---|---|
+| `questions_v2` | 100 | 0.79 | **0.97** | 18 / 0 |
+| `agentic_v2` (several pages needed) | 75 | 0.59 | **0.85** | 36 / 2 |
+
+Share of the expected pages; both sign tests give p < 0.0001. Search alone returns 8 chunks, the new flow read 4.7 and 6.5 pages on average.
+
+## What is left
+
+- **The second look is unproven.** It ran for few questions, and on the 26 compared there was no difference (4 better, 5 worse). It stays because it is the only way out when the first round finds nothing, and it costs nothing otherwise.
+- **Long contexts still help a little** (0.71 → 0.81 of the facts at 60,000 characters) at 2.5 times the input tokens.
+- **Answers vary between runs** of the same question, mostly in lists: the fact is in the context and the model leaves it out.
