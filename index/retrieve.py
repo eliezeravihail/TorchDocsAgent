@@ -304,3 +304,103 @@ def _interleave_pools(
                 if len(out) == k:
                     break
     return out
+
+
+# --- reading the pages that were found --------------------------------------
+
+# the link text may hold one pair of brackets: [[source]](url)
+_LINK = re.compile(
+    r"\[((?:[^\[\]\\]|\\.|\[[^\[\]]*\])*)\]\((?:[^()\n]|\([^()\n]*\))*\)"
+)
+_PERMALINK = re.compile(r"\[#\]\(#[^()\n]*\)")
+
+
+def plain_text(markdown: str) -> str:
+    """Markdown without link targets; code blocks stay as they are.
+
+    A signature in the reference is mostly "(https://docs.python.org/3/...)": a
+    fifth of what the model was given to read, and it says nothing.
+    """
+    parts = re.split(r"(```.*?```)", markdown, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = _PERMALINK.sub("", parts[i])
+        for _ in range(3):  # nested: [[int](url)](url)
+            parts[i] = _LINK.sub(r"\1", parts[i])
+        parts[i] = parts[i].replace("[source]", "")
+    return "".join(parts)
+
+
+PASSAGES_SQL = f"""
+select {POINTER_COLUMNS}, id, embedding <=> %(vector)s::vector as dist from chunks
+where url = any(%(urls)s)
+"""
+
+
+def read_pages(
+    picked: list[dict], queries: list[str], budget: int = 24_000, conn=None, embed_fn=None
+) -> list[dict[str, Any]]:
+    """One section per picked page, holding the passages that matter to the queries.
+
+    Finding the right page is not enough: the part that answers is often further
+    down than the chunk that matched. So the picked chunks come first, then the
+    chunks of all picked pages closest to any query, up to `budget` characters in
+    total. Passages repeated on alias pages are taken once, and the headings of
+    what was left out are listed. On the development
+    questions the needed facts were in the model's context 0.71 of the time this
+    way, against 0.39 for the picked chunks alone (lab/replay.py).
+    """
+    from contextlib import nullcontext
+
+    from index.db import get_pool
+    from index.embed import embed_query
+
+    embed_fn = embed_fn or embed_query
+    urls = list(dict.fromkeys(p["url"] for p in picked))
+    if not urls:
+        return []
+    n_cols = len(POINTER_COLUMNS.split(","))
+    chunks: dict[str, tuple[float, int, dict]] = {}
+    ctx = nullcontext(conn) if conn is not None else get_pool().connection()
+    with ctx as conn:
+        for query in queries:
+            rows = conn.execute(
+                PASSAGES_SQL, {"vector": str(embed_fn(query)), "urls": urls}
+            ).fetchall()
+            pointers = _rows_to_pointers(rows)
+            for row in rows:
+                best = min(float(row[n_cols + 1]), chunks.get(row[0], (9.0,))[0])
+                chunks[row[0]] = (best, row[n_cols], pointers[row[0]])
+
+    first = {p["chunk_key"] for p in picked}
+    size, seen, taken = 0, set(), {u: [] for u in urls}
+    for _, (_, position, chunk) in sorted(
+        chunks.items(), key=lambda c: (c[0] not in first, c[1][0])
+    ):
+        text = plain_text(chunk["content"]).strip()
+        same = "".join(text.split())[:400]
+        if not text or same in seen or (size and size + len(text) > budget):
+            continue
+        seen.add(same)
+        size += len(text)
+        taken[chunk["url"]].append((position, chunk["heading_path"], text))
+
+    lead = {p["url"]: p for p in reversed(picked)}  # the page's best picked chunk
+    sections = []
+    for url in urls:
+        heading, parts = None, []
+        for _, path, text in sorted(taken[url]):  # back in the order of the page
+            if path != heading:
+                heading = path
+                parts.append(f"## {path.split(' > ')[-1]}")
+            parts.append(text)
+        if parts:
+            # so the model knows what else the page documents: it can name an option
+            # it was not shown, and does not report a partial list as the whole
+            shown = {path for _, path, _ in taken[url]}
+            rest = sorted((pos, c["heading_path"]) for _, pos, c in chunks.values()
+                          if c["url"] == url and c["heading_path"] not in shown)
+            names = dict.fromkeys(path.split(" > ")[-1] for _, path in rest if path)
+            if names:
+                parts.append(f"Other sections of this page: {'; '.join(names)}"[:800])
+            sections.append({**lead[url], "content": "\n\n".join(parts), "passages": True})
+    return sections

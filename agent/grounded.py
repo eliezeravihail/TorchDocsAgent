@@ -27,6 +27,18 @@ GROUNDED_SYSTEM = (
     "torch_version to the version the context documents."
 )
 
+# Added to GROUNDED_SYSTEM for the first answer of a question: the model itself
+# says whether one search was enough (agent/route.py), in the same call.
+COVERAGE_SYSTEM = (
+    " First decide whether the context has the information to answer exactly "
+    "what was asked, all of it. If it does, leave `missing` empty and answer. If "
+    "a part the user asked for is not in the context and another documentation "
+    "search could find it, put 1-3 short English search queries for those parts "
+    "in `missing`, leave answer_md empty and stop. A question that asks for the "
+    "available options, or compares things, needs the docs of each main one. Do "
+    "not ask for more only to add detail the user did not ask for."
+)
+
 # Per-section context budget. A whole page can be far larger than one answer
 # needs, and every section shares the prompt, so we cap each one — but the cut
 # is made VISIBLE (marker + log) so the model can referral out instead of
@@ -40,6 +52,8 @@ SEARCH_URL = "https://docs.pytorch.org/docs/stable/search.html?q="
 
 def _section_body(section: dict) -> str:
     content = section.get("content", "")
+    if section.get("passages"):  # chosen to fit a budget already (index.retrieve.read_pages)
+        return content
     limit = FULL_PAGE_CHAR_LIMIT if section.get("full_page") else SECTION_CHAR_LIMIT
     if len(content) <= limit:
         return content
@@ -107,7 +121,7 @@ def _regenerate_if_checks_fail(user: str, answer: Answer, provider, client) -> A
     except GenerationError:
         return answer  # repair round unreachable → keep the first answer
     if sum(1 for msg in run_checks(regenerated).values() if msg) < len(failures):
-        return regenerated
+        return regenerated.model_copy(update={"missing": []})
     return answer
 
 
@@ -117,8 +131,12 @@ def answer_from_sections(
     referrals: list[Referral] | None = None,
     provider: str | None = None,
     client=None,
+    check_coverage: bool = False,
 ) -> Answer:
     """Generate a grounded answer from already-hydrated sections.
+
+    With `check_coverage` the model may return no answer but `missing`: queries
+    for what the sections do not cover. Otherwise `missing` is always empty.
 
     Shared by the single-shot M2 path and the M3 agent loop — both accumulate
     sections (one pass vs. several tool calls) and end here.
@@ -135,7 +153,11 @@ def answer_from_sections(
         )
 
     user = f"{build_context(sections)}\n\n---\n\nQuestion: {question}"
-    answer = answer_question(user, system=GROUNDED_SYSTEM, provider=provider, client=client)
+    system = GROUNDED_SYSTEM + (COVERAGE_SYSTEM if check_coverage else "")
+    answer = answer_question(user, system=system, provider=provider, client=client)
+    if check_coverage and answer.missing:
+        return answer
+    answer = answer.model_copy(update={"missing": []})
     answer = _regenerate_if_checks_fail(user, answer, provider, client)
     answer = validate_citations(answer, sections)
     if referrals:  # tool-loop referrals (e.g. ask_source) join any the model added
@@ -150,16 +172,10 @@ def _section_titles(sections: list[dict], n: int = 4) -> str:
     return " · ".join(shown)
 
 
-def answer_grounded(
-    question: str,
-    k: int = 8,
-    provider: str | None = None,
-    client=None,
-    retrieve_fn=None,
-    hydrate_fn=None,
-    progress=None,
-) -> Answer:
-    """One retrieval pass → grounded answer with validated citations."""
+def gather_sections(
+    question: str, k: int = 8, retrieve_fn=None, hydrate_fn=None, progress=None
+) -> list[dict]:
+    """One retrieval pass, hydrated to full sections."""
     if retrieve_fn is None:
         from index.retrieve import retrieve as retrieve_fn
 
@@ -176,6 +192,20 @@ def answer_grounded(
         sections = [s for s in (hydrate_fn(p) for p in pointers) if s]
     if progress and sections:
         progress(f"📄 found: {_section_titles(sections)}")
+    return sections
+
+
+def answer_grounded(
+    question: str,
+    k: int = 8,
+    provider: str | None = None,
+    client=None,
+    retrieve_fn=None,
+    hydrate_fn=None,
+    progress=None,
+) -> Answer:
+    """One retrieval pass → grounded answer with validated citations."""
+    sections = gather_sections(question, k, retrieve_fn, hydrate_fn, progress)
     if progress:
         progress("✍️ writing the answer")
     return answer_from_sections(question, sections, provider=provider, client=client)

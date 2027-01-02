@@ -85,11 +85,11 @@ answers) → embed locally with `bge-small-en-v1.5` on CPU into Neon Postgres
 ```
 question
   → guard            prompt-injection + off-topic rejection
-  → route            zero-LLM cost heuristic:
-                       simple        → single-shot grounded answer
-                       multi-source  → agentic tool loop
-  → retrieve         hybrid per-kind (dense + keyword, RRF, interleaved)
+  → name             which concept is this about? (short LLM call → queries)
+  → search           hybrid per-kind (dense + keyword, RRF), for each query
+  → pick + read      which pages help (short LLM call), then their passages
   → answer           context-only, exact citations, statically-checked code
+                       something missing? → the same again, for that part
   → stream + verify  shown from the index at once, then revalidated live
 ```
 
@@ -117,18 +117,17 @@ Each choice is a trade-off decided against measurements, not assumed:
   index held the real page content an ablation put it at 0.81 with vs 0.79
   without, with MRR unchanged at 0.62. That didn't justify a ~90 MB model and
   0.3–0.5 s per query, so it was **removed**.
-- **Cost-aware routing.** A zero-LLM-call heuristic sends only multi-source
-  questions (catalog / compare / recipe / internals) to the expensive agent
-  loop and everything else to a single-shot pass. Measured over 20 multi-source
-  questions, coverage is **0.61 with the loop vs 0.53** single-shot. All of the
-  gain is on catalog questions (0.38 vs 0.19, n=8); compare and recipe
-  questions tie (n=6 each). An answer
-  that comes back with no citations escalates to the loop. Held-out routing
-  accuracy is 0.80 (n=20).
-- **An agent loop that stops when it stops learning.** The planner drives the
-  tools within budgets; a step that surfaces no new section or referral counts
-  as no progress, and after two in a row the loop answers — cutting the
-  redundant-search latency a weak free-tier planner would otherwise rack up.
+- **Understand the question before searching.** People describe a symptom, the
+  documentation names a concept. A short LLM call names it (general vocabulary,
+  no API names, so the answer still comes from the documentation), and a second
+  one picks the pages that help.
+- **Read the page, not the chunk that matched.** The right page was usually
+  found while the passage that answers was not in the context. The closest
+  passages of the picked pages now go to the model, without link targets and
+  without the repeats of alias pages.
+- **The agent decides if it found enough.** In the same call the model either
+  answers or lists what is missing, and only that is looked up again. This
+  replaced a regex router and a planner loop.
 - **Stale-while-revalidate self-healing, plus provider/model failover.**
   Answers never block on the network: the index serves instantly and
   revalidates in the background, healing drifted pages in place; if an LLM
@@ -149,14 +148,18 @@ oversold — the judge set in particular is still small.
 | Metric | Value | How it was measured |
 |---|---|---|
 | Corpus | **25,501 chunks / 4,713 pages** | Indexed pages across `core` (3,640), `vision` (532), `tutorials` (284), `audio` (257); [`eval/index_manifest.jsonl`](eval/index_manifest.jsonl). |
-| Retrieval | **recall@8 0.88**, MRR 0.66 | Hybrid (pgvector + tsvector, RRF) over a 100-question set; [`eval/results/retrieval_v1.jsonl`](eval/results/retrieval_v1.jsonl). |
-| Answer quality | **faithfulness 0.99**, relevance 1.00, citation 0.95 (overall 0.98) | LLM-as-judge on **n=30**; answers by DeepSeek V4.1 Flash, graded by gpt-oss-120b. A relative gauge, not an absolute grade; [`judge_v1_first30.jsonl`](eval/results/judge_v1_first30.jsonl). |
-| Latency | **p50 2.7 s**, p95 8.7 s, max 10 s | Question→answer on the single-shot path, n=30. |
+| Finding the pages, held-out questions | **0.97** of the expected pages (search alone: 0.79) | n=100, never used for tuning; 18 questions better, 0 worse; [`gather_v2.jsonl`](eval/results/gather_v2.jsonl). |
+| … when the answer needs several pages | **0.85** (search alone: 0.59) | n=75, held out; 36 better, 2 worse. |
+| Complex answers | **0.89** of the needed facts in the answer (one search: 0.39) | n=40 development questions, same answering model for both, graded by another model; [`docs/experiments-2027-01.md`](docs/experiments-2027-01.md). |
+| Not in the docs | **25 of 25** said so | Near-topic questions the docs do not answer. |
+| Answer quality | **faithfulness 0.99**, relevance 1.00, citation 0.95 (overall 0.98) | LLM-as-judge on **n=30**; answers by DeepSeek V4.1 Flash, graded by gpt-oss-120b. Measured before the January change. A relative gauge, not an absolute grade; [`judge_v1_first30.jsonl`](eval/results/judge_v1_first30.jsonl). |
+| Latency | **p50 2.7 s**, p95 8.7 s, max 10 s | Question→answer on the single-shot path before the January change, n=30; the new flow adds two short calls, not timed in the app yet. |
 
 One caveat worth keeping in view: the reranker was **removed** because
 an ablation showed it barely moved retrieval (recall@8 0.81 with vs 0.79
 without, MRR 0.62 either way — [`retrieval_v1_norerank.jsonl`](eval/results/retrieval_v1_norerank.jsonl)).
-That ablation predates the current index.
+The January experiments repeated it on the current index with three small
+rerankers: all made the order worse.
 
 ## Building the index
 

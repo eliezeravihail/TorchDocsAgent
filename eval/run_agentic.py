@@ -11,11 +11,10 @@ So we score the FINISHED answer's CITATIONS against expected_any: each group
 is a source a complete answer must ground on; coverage = matched groups /
 groups.
 
-The headline metric is a DELTA, not an absolute: the same questions are also
-run through the single-shot grounded path (answer_grounded, one retrieval
-pass). agentic_coverage − single_shot_coverage is the quantified value of the
-loop — if the loop assembles more of the catalog than one search, the number
-shows it; if not, that's an honest negative result.
+Three paths answer every question: "routed" is what the app runs (one search,
+more only if the model reports something missing), "single_shot" is one search
+only, "agentic" is the full loop every time. Routed should come close to the
+loop on these, and on eval/simple_v1.jsonl it should rarely search on.
 
 No LLM judge: coverage is an objective URL/substring match. Means are printed
 per kind and overall. Results → eval/results/agentic_<set>.jsonl.
@@ -26,13 +25,16 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
+from statistics import mean, median
 
 from dotenv import load_dotenv
 
 EVAL = Path(__file__).parent
 EVAL_SET = os.environ.get("TORCHDOCS_AGENTIC_SET", "v2")
 QUESTIONS = EVAL / f"agentic_{EVAL_SET}.jsonl"
+SIMPLE = EVAL / "simple_v1.jsonl"
 
 # The full loop runs many LLM calls per question (plan → search → search →
 # answer) for BOTH the agentic and single-shot paths; on free-tier models the
@@ -63,20 +65,61 @@ def answer_coverage(expected_any: list[list[str]], answer) -> float:
     return matched / len(expected_any)
 
 
-def kind_means(records: list[dict]) -> dict[str, tuple[int, float, float]]:
-    """{kind: (n, mean agentic, mean single-shot)}; failed questions are left out."""
+PATHS = ("routed", "single_shot", "agentic")
+
+
+def kind_means(records: list[dict]) -> dict[str, dict]:
+    """{kind: {"n", "continued", <path>: mean coverage}}; failures are left out."""
     by_kind: dict[str, list[dict]] = {}
     for r in records:
         if "error" not in r:
             by_kind.setdefault(r["kind"], []).append(r)
+            by_kind.setdefault("ALL", []).append(r)
     return {
-        kind: (
-            len(rs),
-            sum(r["agentic_coverage"] for r in rs) / len(rs),
-            sum(r["single_shot_coverage"] for r in rs) / len(rs),
-        )
+        kind: {
+            "n": len(rs),
+            "continued": mean(r["continued"] for r in rs),
+            **{path: mean(r[f"{path}_coverage"] for r in rs) for path in PATHS},
+        }
         for kind, rs in by_kind.items()
     }
+
+
+def timed(fn, question: str, **kwargs):
+    started = time.perf_counter()
+    return fn(question, **kwargs), round(time.perf_counter() - started, 2)
+
+
+def run_routed(question: str):
+    """What the app runs: (answer, seconds, did it continue past one search?)."""
+    from agent.route import answer_routed
+
+    trace: list[str] = []
+    answer, seconds = timed(answer_routed, question, progress=trace.append)
+    return answer, seconds, any(line.startswith("↻") for line in trace)
+
+
+def run_simple() -> None:
+    """Questions one search should settle: how often does the app search on anyway?"""
+    rows = []
+    for line in SIMPLE.open():
+        q = json.loads(line)
+        try:
+            answer, seconds, continued = run_routed(q["question"])
+        except Exception as exc:  # noqa: BLE001 — record and continue
+            print(f"{q['id']:<6}failed: {type(exc).__name__}: {exc}")
+            continue
+        rows.append({**q, "continued": continued, "seconds": seconds,
+                     "citations": [c.url for c in answer.citations]})
+    (EVAL / "results" / "simple_v1.jsonl").write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    )
+    if rows:
+        seconds = [r["seconds"] for r in rows]
+        print(f"\nsimple questions n={len(rows)}: "
+              f"searched on={mean(r['continued'] for r in rows):.2f}"
+              f"  uncited={mean(not r['citations'] for r in rows):.2f}"
+              f"  median {median(seconds):.1f}s  max {max(seconds):.1f}s")
 
 
 def main() -> int:
@@ -89,46 +132,47 @@ def main() -> int:
         questions = questions[:LIMIT]
         print(f"(limited to first {LIMIT} of the agentic questions)")
     RESULTS.parent.mkdir(exist_ok=True)
-    records, agentic_cov, single_cov = [], [], []
+    records = []
 
     print(f"eval set: {EVAL_SET}  ({len(questions)} questions)")
-    print(f"{'id':<6}{'kind':<11}{'agentic':<9}{'1-shot':<8}delta")
+    print(f"{'id':<6}{'kind':<11}{'routed':<8}{'1-shot':<8}{'loop':<8}searched on")
     for q in questions:
         exp = q["expected_any"]
         try:
-            a_ans = answer_agentic(q["question"])
-            s_ans = answer_grounded(q["question"])
+            routed, routed_s, continued = run_routed(q["question"])
+            single, single_s = timed(answer_grounded, q["question"])
+            loop, loop_s = timed(answer_agentic, q["question"])
         except Exception as exc:  # noqa: BLE001 — record and continue, never lose the run
             print(f"{q['id']:<6}{q['kind']:<11}failed: {type(exc).__name__}: {exc}")
             records.append({"id": q["id"], "error": str(exc)})
             continue
-        a_c, s_c = answer_coverage(exp, a_ans), answer_coverage(exp, s_ans)
-        agentic_cov.append(a_c)
-        single_cov.append(s_c)
-        delta = a_c - s_c
-        flag = "  ✅" if delta > 0 else ("  ⚠️" if delta < 0 else "")
-        print(f"{q['id']:<6}{q['kind']:<11}{a_c:<9.2f}{s_c:<8.2f}{delta:+.2f}{flag}")
-        records.append(
-            {
-                "id": q["id"], "kind": q["kind"], "agentic_coverage": a_c,
-                "single_shot_coverage": s_c,
-                "citations": [c.url for c in a_ans.citations],
-            }
-        )
+        r = {
+            "id": q["id"], "kind": q["kind"], "continued": continued,
+            "routed_coverage": answer_coverage(exp, routed),
+            "single_shot_coverage": answer_coverage(exp, single),
+            "agentic_coverage": answer_coverage(exp, loop),
+            "routed_s": routed_s, "single_shot_s": single_s, "agentic_s": loop_s,
+            "citations": [c.url for c in routed.citations],
+        }
+        records.append(r)
+        print(f"{r['id']:<6}{r['kind']:<11}{r['routed_coverage']:<8.2f}"
+              f"{r['single_shot_coverage']:<8.2f}{r['agentic_coverage']:<8.2f}"
+              f"{'yes' if continued else ''}")
 
     with RESULTS.open("w") as out:
         for r in records:
             out.write(json.dumps(r, ensure_ascii=False) + "\n")
-    if agentic_cov:
-        print()
-        for kind, (kn, ka, ks) in kind_means(records).items():
-            print(f"{kind:<11}n={kn:<4}agentic={ka:.3f}  single-shot={ks:.3f}  "
-                  f"delta={ka - ks:+.3f}")
-        n = len(agentic_cov)
-        ma, ms = sum(agentic_cov) / n, sum(single_cov) / n
-        print(f"\naggregate over {n}: agentic={ma:.3f}  single-shot={ms:.3f}  "
-              f"delta={ma - ms:+.3f}")
-        print("(delta > 0 means the loop assembled more of the answer than one search)")
+    print("\nmean coverage (routed = what the app runs):")
+    for kind, m in kind_means(records).items():
+        print(f"{kind:<11}n={m['n']:<4}routed={m['routed']:.3f}  "
+              f"single-shot={m['single_shot']:.3f}  loop={m['agentic']:.3f}  "
+              f"searched on={m['continued']:.2f}")
+    ok = [r for r in records if "error" not in r]
+    if ok:
+        print("median seconds: " + "  ".join(
+            f"{path}={median(r[f'{path}_s'] for r in ok):.1f}" for path in PATHS))
+    if not LIMIT:
+        run_simple()
     print(f"results → {RESULTS}")
     return 0
 

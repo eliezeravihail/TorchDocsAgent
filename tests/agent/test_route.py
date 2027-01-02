@@ -1,108 +1,79 @@
-"""The question router — shape heuristic, path dispatch, and escalation."""
+"""Gather and answer; look again only for what the model says is missing."""
 
-from agent.route import answer_routed, needs_loop
+import pytest
+
+from agent.route import answer_routed
 from agent.schemas import Answer, Citation
-from eval.run_router import load_questions, router_metrics
 
-# --- the heuristic -----------------------------------------------------------
-
-LOOP_QUESTIONS = [
-    "What loss functions exist for classification?",
-    "Which LR schedulers are available in PyTorch?",
-    "List all the pooling layers",
-    "What's the difference between CrossEntropyLoss and NLLLoss?",
-    "BatchNorm vs LayerNorm — which should I use?",
-    "Should I use Adam or SGD for a transformer?",
-    "How do I build a CNN to classify images?",
-    "Train a sequence model end to end on my own data",
-    "How is conv2d implemented?",
-    "What happens under the hood when I call backward()?",
-    "Which is better for sparse gradients, SGD or Adam?",
-]
-
-GROUNDED_QUESTIONS = [
-    "How do I use torch.optim.SGD with momentum?",
-    "How do I save and load a model checkpoint?",
-    "What does torch.gather do?",
-    "How do I move a tensor to the GPU?",
-    "Why is my loss NaN after a few steps?",
-    "How do I make my model run faster?",
-]
+SECTION = {"url": "https://docs.pytorch.org/x", "anchor": "", "heading_path": "X", "content": "c"}
+CITED = [Citation(url=SECTION["url"])]
 
 
-def test_multi_source_shapes_go_to_the_loop():
-    for q in LOOP_QUESTIONS:
-        assert needs_loop(q), f"expected loop for: {q!r}"
+@pytest.fixture
+def run(monkeypatch):
+    """Route one question with scripted answers; returns (answer, gathered, answered from)."""
+
+    def _run(*answers, sections=(SECTION,)):
+        gathered, used, replies = [], [], list(answers)
+
+        def gather(question, budget=None, **kw):
+            gathered.append(question)
+            extra = {**SECTION, "url": f"https://d/{len(gathered)}", "content": question}
+            return list(sections) if len(gathered) == 1 else [SECTION, extra]
+
+        def answer(question, secs, check_coverage=False, **kw):
+            used.append((secs, check_coverage))
+            return replies.pop(0)
+
+        monkeypatch.setattr("agent.gather.gather", gather)
+        monkeypatch.setattr("agent.grounded.answer_from_sections", answer)
+        return answer_routed("How do I use SGD with momentum?"), gathered, used
+
+    return _run
 
 
-def test_usage_questions_stay_single_shot():
-    for q in GROUNDED_QUESTIONS:
-        assert not needs_loop(q), f"expected grounded for: {q!r}"
+def test_a_covered_question_is_answered_once(run):
+    out, gathered, used = run(Answer(answer_md="first", citations=CITED))
+    assert out.answer_md == "first"
+    assert len(gathered) == 1 and used == [([SECTION], True)]
 
 
-def test_accuracy_floor_on_the_labelled_set():
-    assert router_metrics(load_questions())["accuracy"] >= 0.9
-
-
-# --- dispatch and escalation -------------------------------------------------
-
-
-def _grounded_answer(cited=True):
-    cites = [Citation(url="https://docs.pytorch.org/x")] if cited else []
-    return Answer(answer_md="grounded", citations=cites)
-
-
-def test_simple_question_takes_the_grounded_path(monkeypatch):
-    calls = []
-    monkeypatch.setattr(
-        "agent.grounded.answer_grounded",
-        lambda q, **kw: calls.append("grounded") or _grounded_answer(),
+def test_each_missing_part_is_looked_up_with_the_question_as_context(run):
+    out, gathered, used = run(
+        Answer(answer_md="", missing=["weight decay", "b", "c", "d"]),
+        Answer(answer_md="full", citations=CITED),
     )
-    monkeypatch.setattr(
-        "agent.loop.answer_agentic",
-        lambda q, **kw: calls.append("loop") or Answer(answer_md="loop"),
-    )
-    out = answer_routed("How do I use torch.optim.SGD with momentum?")
-    assert out.answer_md == "grounded"
-    assert calls == ["grounded"]  # the loop was never paid for
+    assert out.answer_md == "full" and len(gathered) == 4  # the first round and 3 parts
+    assert any("weight decay" in g and "SGD with momentum" in g for g in gathered[1:])
+    sections, check = used[1]
+    assert sections[0] == SECTION and sections.count(SECTION) == 1 and not check
 
 
-def test_catalog_question_takes_the_loop(monkeypatch):
-    monkeypatch.setattr(
-        "agent.loop.answer_agentic", lambda q, **kw: Answer(answer_md="loop")
-    )
-
-    def no_grounded(q, **kw):  # pragma: no cover — must not be called
-        raise AssertionError("grounded path must not run for a catalog question")
-
-    monkeypatch.setattr("agent.grounded.answer_grounded", no_grounded)
-    assert answer_routed("What loss functions exist for classification?").answer_md == "loop"
+def test_an_uncited_answer_gets_a_second_look(run):
+    out, gathered, _ = run(Answer(answer_md="trust me"), Answer(answer_md="ok", citations=CITED))
+    assert out.answer_md == "ok" and len(gathered) == 2
 
 
-def test_uncited_grounded_answer_escalates_to_the_loop(monkeypatch):
-    calls = []
-    monkeypatch.setattr(
-        "agent.grounded.answer_grounded",
-        lambda q, **kw: calls.append("grounded") or _grounded_answer(cited=False),
-    )
-    monkeypatch.setattr(
-        "agent.loop.answer_agentic",
-        lambda q, **kw: calls.append("loop") or Answer(answer_md="loop"),
-    )
-    out = answer_routed("How do I use the frobnicate transform?")
-    assert out.answer_md == "loop"  # an unsourced reply must not ship
-    assert calls == ["grounded", "loop"]
+def test_still_nothing_points_to_the_source_code(run):
+    out, _, _ = run(Answer(answer_md="?"), Answer(answer_md="not in the docs"))
+    assert any("github.com" in r.url for r in out.referrals)
 
 
-def test_grounded_path_gets_the_question_verbatim(monkeypatch):
-    # there is no translation step anymore — the guard bounces non-English input
-    # up front, so the router hands the grounded path the question as received
-    seen = {}
+def test_an_empty_search_goes_to_the_second_look(run):
+    out, gathered, used = run(Answer(answer_md="ok", citations=CITED), sections=())
+    assert out.answer_md == "ok" and len(gathered) == 2 and len(used) == 1
 
-    def fake_grounded(q, **kw):
-        seen["question"] = q
-        return _grounded_answer()
 
-    monkeypatch.setattr("agent.grounded.answer_grounded", fake_grounded)
-    answer_routed("how do I use SGD with momentum")
-    assert seen["question"] == "how do I use SGD with momentum"
+def test_the_first_answer_may_report_missing_but_the_last_may_not(monkeypatch):
+    from agent import grounded
+
+    seen = []
+
+    def fake(user, system, provider=None, client=None):
+        seen.append(system)
+        return Answer(answer_md="a", missing=["more"], citations=CITED)
+
+    monkeypatch.setattr(grounded, "answer_question", fake)
+    assert grounded.answer_from_sections("q", [SECTION], check_coverage=True).missing == ["more"]
+    assert grounded.answer_from_sections("q", [SECTION]).missing == []
+    assert grounded.COVERAGE_SYSTEM in seen[0] and grounded.COVERAGE_SYSTEM not in seen[1]

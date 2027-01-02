@@ -3,6 +3,7 @@ from agent.schemas import Answer
 
 def test_round_trip():
     original = {
+        "missing": [],
         "answer_md": "Use `torch.optim.SGD`.\n```python\nimport torch\n```",
         "symbols_used": ["torch.optim.SGD"],
         "torch_version": "2.12",

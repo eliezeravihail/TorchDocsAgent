@@ -1,0 +1,40 @@
+{"id": "s01", "kind": "simple", "question": "How do I use torch.optim.SGD with momentum?"}
+{"id": "s02", "kind": "simple", "question": "How do I train with mixed precision?"}
+{"id": "s03", "kind": "simple", "question": "How do I save my model?"}
+{"id": "s04", "kind": "simple", "question": "How can I move a tensor to the GPU?"}
+{"id": "s05", "kind": "simple", "question": "How do I load a checkpoint on a CPU-only machine?"}
+{"id": "s06", "kind": "simple", "question": "How do I freeze the first layers of a network?"}
+{"id": "s07", "kind": "simple", "question": "What's the way to concatenate two tensors along the batch dimension?"}
+{"id": "s08", "kind": "simple", "question": "How do I make a custom Dataset class?"}
+{"id": "s09", "kind": "simple", "question": "Why is my loss NaN after a few steps?"}
+{"id": "s10", "kind": "simple", "question": "I get 'CUDA out of memory' during validation, what should I do?"}
+{"id": "s11", "kind": "simple", "question": "RuntimeError: mat1 and mat2 shapes cannot be multiplied"}
+{"id": "s12", "kind": "simple", "question": "My model's accuracy is stuck at 10 percent, what is wrong?"}
+{"id": "s13", "kind": "simple", "question": "Why do I get different results every time I run my script?"}
+{"id": "s14", "kind": "simple", "question": "Error: expected all tensors to be on the same device"}
+{"id": "s15", "kind": "simple", "question": "Gradients are None for some of my parameters"}
+{"id": "s16", "kind": "simple", "question": "How do I fix 'one of the variables needed for gradient computation has been modified'?"}
+{"id": "s17", "kind": "simple", "question": "What does the dim argument of softmax do?"}
+{"id": "s18", "kind": "simple", "question": "What is the default learning rate of Adam?"}
+{"id": "s19", "kind": "simple", "question": "What does pin_memory=True change in a DataLoader?"}
+{"id": "s20", "kind": "simple", "question": "What shape should the target be for CrossEntropyLoss?"}
+{"id": "s21", "kind": "simple", "question": "What does ignore_index mean in NLLLoss?"}
+{"id": "s22", "kind": "simple", "question": "How do I set num_workers?"}
+{"id": "s23", "kind": "simple", "question": "Does Conv2d accept a tuple for kernel_size?"}
+{"id": "s24", "kind": "simple", "question": "What values can the reduction argument take?"}
+{"id": "s25", "kind": "simple", "question": "What is a computation graph?"}
+{"id": "s26", "kind": "simple", "question": "Why do we call zero_grad before backward?"}
+{"id": "s27", "kind": "simple", "question": "What does model.eval() actually change?"}
+{"id": "s28", "kind": "simple", "question": "Can you explain broadcasting?"}
+{"id": "s29", "kind": "simple", "question": "What is the purpose of a learning rate scheduler?"}
+{"id": "s30", "kind": "simple", "question": "When is a tensor considered a leaf?"}
+{"id": "s31", "kind": "simple", "question": "What does torch.gather do?"}
+{"id": "s32", "kind": "simple", "question": "What is gradient clipping for?"}
+{"id": "s33", "kind": "simple", "question": "How do I make my model run faster?"}
+{"id": "s34", "kind": "simple", "question": "My training is very slow, how can I speed it up?"}
+{"id": "s35", "kind": "simple", "question": "How do I reduce memory usage during training?"}
+{"id": "s36", "kind": "simple", "question": "How can I use torch.compile to accelerate inference?"}
+{"id": "s37", "kind": "simple", "question": "How do I profile my training loop?"}
+{"id": "s38", "kind": "simple", "question": "What can I do to get better GPU utilization?"}
+{"id": "s39", "kind": "simple", "question": "How do I make data loading less of a bottleneck?"}
+{"id": "s40", "kind": "simple", "question": "How can I quantize a model to make it smaller?"}

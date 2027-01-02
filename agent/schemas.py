@@ -23,6 +23,12 @@ class Referral(BaseModel):
 class Answer(BaseModel):
     """A single docs-grounded answer."""
 
+    # first on purpose: the model decides whether it can answer before it writes
+    missing: list[str] = Field(
+        default_factory=list,
+        description="Search queries for parts of the question the context does not cover. "
+        "Leave empty unless the instructions ask for it.",
+    )
     answer_md: str = Field(description="The answer in markdown; may embed code snippets.")
     symbols_used: list[str] = Field(
         default_factory=list,
